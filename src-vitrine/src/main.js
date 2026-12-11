@@ -211,6 +211,10 @@ const btnWeb = (j, lien) => (lien
   ? h('a', { class: 'btn btn--web', href: lien, target: '_blank', rel: 'noopener' }, h('span', {}, t('btnWebCourt')), ' ', h('small', { dir: 'ltr' }, t('btnWebSous')), cache(j.nom))
   : h('span', { class: 'btn btn--off', 'aria-disabled': 'true' }, h('span', {}, t('btnWebCourt')), ' ', h('small', {}, t('bientot'))));
 
+/** « Bientôt » : on réutilise le mot déjà traduit dans les 46 langues (clé "bientot"), avec une majuscule initiale. */
+const MOT_BIENTOT = () => { const m = t('bientot'); return m.charAt(0).toLocaleUpperCase(langue) + m.slice(1); };
+const estBientot = (j) => j.bientot === true;
+
 const idCarte = (j) => (slug(j) ? `jeu-${slug(j)}` : null);
 
 function carteProd(j, i) {
@@ -229,25 +233,43 @@ function carteProd(j, i) {
 
 const nbTesteurs = (j) => Math.max(0, Number(j.testeurs) || 0);
 
-/** Ordre d'affichage : d'abord les jeux qui cherchent encore des testeurs (du plus proche de l'objectif au plus loin), les complets à la fin. */
+/**
+ * Ordre d'affichage : 1) les jeux « vedette » ("vedette": true), dans l'ordre du fichier ; 2) les autres jeux qui cherchent encore
+ * des testeurs (du plus proche de l'objectif au plus loin) ; 3) les jeux « Bientôt » ; 4) les jeux complets, derrière le séparateur.
+ */
 function trier(jeux, objectif) {
+  const complet = (j) => nbTesteurs(j) >= objectif;
+  const rang = (j) => (j.vedette === true ? 0 : estBientot(j) ? 2 : complet(j) ? 3 : 1);
   return jeux.map((j, i) => ({ j, i })).sort((a, b) => {
-    const ca = nbTesteurs(a.j) >= objectif;
-    const cb = nbTesteurs(b.j) >= objectif;
-    if (ca !== cb) return ca ? 1 : -1;
-    if (!ca && nbTesteurs(a.j) !== nbTesteurs(b.j)) return nbTesteurs(b.j) - nbTesteurs(a.j);
+    const ra = rang(a.j);
+    const rb = rang(b.j);
+    if (ra !== rb) return ra - rb;
+    if (ra === 1 && nbTesteurs(a.j) !== nbTesteurs(b.j)) return nbTesteurs(b.j) - nbTesteurs(a.j);
     return a.i - b.i;
   }).map((x) => x.j);
 }
 
+/** Carte d'un jeu pas encore en test : aucun compteur, aucun lien (ni inscription, ni Play), badge « Bientôt ». */
+function carteBientot(j, i, premier) {
+  return h('article', { class: 'carte carte--bientot' + (banniere(j) ? '' : ' carte--sans-image'), id: idCarte(j), style: `--i:${i}` },
+    media(j, premier, [
+      j.age && h('span', { class: 'badge badge--age', 'aria-label': t('ageMin', { age: j.age }) }, j.age),
+      h('span', { class: 'badge badge--soon' }, MOT_BIENTOT())]),
+    h('div', { class: 'carte__corps' },
+      tete(j, premier),
+      h('div', { class: 'actions' },
+        h('span', { class: 'btn btn--off btn--soon', 'aria-disabled': 'true' }, MOT_BIENTOT()))));
+}
+
 function carte(j, i, objectif) {
+  if (estBientot(j)) return carteBientot(j, i, i === 0);
   const n = nbTesteurs(j);
   const complet = n >= objectif;
   const pct = Math.min(100, Math.round((n / objectif) * 100));
   const reste = Math.max(0, objectif - n);
   const img = banniere(j);
-  // Mise en avant : seulement le 1er jeu qui cherche encore des testeurs, et seulement s'il a une vraie bannière.
-  const une = i === 0 && !complet && !!img;
+  // Mise en avant : la 1re carte de la liste (jeu vedette), seulement si elle a une vraie bannière.
+  const une = i === 0 && !!img;
   const premier = i === 0;
   const lienInscription = sur(j.inscription);
   const lienPlay = sur(j.play);
@@ -288,19 +310,22 @@ $('#cartes').addEventListener('click', (e) => {
 function afficher() {
   if (!donnees) return;
   const objectif = Number(donnees.objectif) || 12;
-  const jeux = trier(Array.isArray(donnees.jeux) ? donnees.jeux : [], objectif);
+  // "masque": true dans jeux.json = le jeu n'est affiché nulle part (carte, icône du haut, compteur).
+  const jeux = trier((Array.isArray(donnees.jeux) ? donnees.jeux : []).filter((j) => j && j.masque !== true), objectif);
   const prod = Array.isArray(donnees.production) ? donnees.production : [];
   $('#cartes-prod').replaceChildren(...prod.map(carteProd));
   $('#prod').hidden = !prod.length;
   const cartes = jeux.map((j, i) => carte(j, i, objectif));
   // Séparateur avant les jeux complets (en bas de liste), seulement s'il y a aussi des jeux à compléter.
-  const premierComplet = jeux.findIndex((j) => nbTesteurs(j) >= objectif);
+  // Les vedettes (en tête, quel que soit leur état) et les jeux « Bientôt » ne comptent pas pour ce séparateur.
+  const premierComplet = jeux.findIndex((j) => j.vedette !== true && !estBientot(j) && nbTesteurs(j) >= objectif);
   if (premierComplet > 0) cartes.splice(premierComplet, 0, h('p', { class: 'cartes__separateur' }, trophee(), t('complet')));
   $('#cartes').replaceChildren(...cartes);
   $('#cartes').removeAttribute('aria-busy');
   $('#hero-jeux').replaceChildren(...iconesHero([...prod, ...jeux]));
   $('#maj').textContent = texteMaj(donnees.maj);
-  $('#nb-jeux').textContent = String(jeux.length);
+  // Nombre de jeux réellement en test : calculé (ni masqués, ni « Bientôt »).
+  $('#nb-jeux').textContent = String(jeux.filter((j) => !estBientot(j)).length);
   majEtapes();
 }
 
@@ -334,7 +359,10 @@ function fusionnerCompteurs(d, c) {
     return Object.assign({}, j, { testeurs: v });
   });
   if (!n) return d;
-  return Object.assign({}, d, { jeux, maj: typeof c.maj === 'string' && c.maj.trim() ? c.maj : d.maj });
+  // La date du relevé ne remplace celle de jeux.json que si elle est plus récente (formats AAAA-MM-JJ[THH:MM] : l'ordre texte = l'ordre des dates).
+  const majC = typeof c.maj === 'string' ? c.maj.trim() : '';
+  const maj = majC && String(d.maj || '') < majC ? majC : d.maj;
+  return Object.assign({}, d, { jeux, maj });
 }
 
 /* ---------- Langue ---------- */

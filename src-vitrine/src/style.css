@@ -300,10 +300,12 @@ h1 {
   animation: entree .5s ease both; animation-delay: calc(var(--i, 0) * 60ms);
 }
 @keyframes entree { from { opacity: 0; transform: translateY(14px); } }
+@media (hover: hover) { .carte { transition: transform .2s ease, box-shadow .2s ease; } .carte:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -22px #000, 0 0 0 1px rgba(167, 139, 250, .35); } }
+/* Boutons toujours calés en bas de la carte : les cartes d'une même rangée restent alignées, avec ou sans compteur. */
+.carte__corps > .actions { margin-top: auto; }
 .carte--une { border-color: rgba(255, 138, 61, .55); box-shadow: 0 0 0 1px rgba(255, 138, 61, .25), 0 10px 40px -12px rgba(249, 115, 22, .45); }
-/* Jeu complet (12/12 ou plus) : en bas de liste, plus discret. */
+/* Jeu complet (12/12 ou plus) : liseré vert, visuel toujours en pleine couleur (cartes homogènes). */
 .carte--complet { border-color: rgba(62, 240, 160, .3); }
-.carte--complet .carte__media { filter: saturate(.7) brightness(.85); }
 .cartes__separateur {
   grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 10px 0 -4px;
   color: #7ff5bf; font-weight: 700; font-size: 15px;
@@ -335,6 +337,19 @@ img.trophee { width: 20px; height: 20px; }
 .carte--prod .actions .btn { grid-column: 1 / -1; }
 .sous-titre { margin: -6px 0 18px; color: var(--doux); font-size: 15px; }
 #prod { padding-bottom: 40px; }
+/* Jeu « Bientôt » : badge dégradé violet → orange du studio, carte au liseré violet, bouton non cliquable mais pas « cassé ». */
+.badge--soon {
+  color: #fff; border: 1px solid rgba(255, 255, 255, .28); background: linear-gradient(100deg, #6d28d9, #a855f7 55%, #f97316);
+  box-shadow: 0 4px 14px -4px rgba(168, 85, 247, .8); letter-spacing: .05em; text-transform: uppercase; font-size: 12px; padding: 5px 11px;
+}
+.carte--bientot .carte__badges { inset-inline-end: auto; inset-inline-start: 10px; }
+.cplx .badge--soon { letter-spacing: 0; text-transform: none; }
+.carte--bientot { border-color: rgba(168, 85, 247, .5); box-shadow: 0 0 0 1px rgba(168, 85, 247, .18), 0 12px 36px -16px rgba(124, 58, 237, .6); }
+.btn--soon {
+  color: #e4dcff; cursor: default; flex-direction: row; font-weight: 800;
+  border: 1.5px solid rgba(167, 139, 250, .4); background: linear-gradient(100deg, rgba(124, 58, 237, .22), rgba(249, 115, 22, .16));
+}
+.carte--bientot .actions .btn { grid-column: 1 / -1; }
 .badge--age { background: rgba(60, 6, 22, .85); color: #ffd0d8; border: 1px solid #ff6b81; }
 .carte__corps { display: flex; flex-direction: column; gap: 12px; padding: 0 16px 16px; flex: 1; }
 .carte__tete { display: flex; align-items: flex-end; gap: 12px; margin-top: -30px; position: relative; z-index: 1; }
