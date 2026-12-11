@@ -649,7 +649,7 @@
         "ca": "Escurabutxaques en mons de conte de fades, del palau al temple.",
         "sw": "Mashine za bahati katika ulimwengu wa hadithi, kutoka ikulu hadi hekaluni."
       },
-      "masque": false
+      "masque": true
     },
     {
       "nom": "Last Bastion",
