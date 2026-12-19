@@ -68,5 +68,10 @@
   "r3": "Google cere cel puțin 12 testeri care țin jocul instalat 14 zile la rând înainte să ne lase să-l publicăm. Nu trebuie să joci ore întregi: deschide-l din când în când și, mai ales, nu-l dezinstala.",
   "pied1": "Mulțumim, ne ajuți enorm.",
   "pied2": "Ai o problemă? Răspunde pur și simplu la mesajul în care ai găsit acest link.",
-  "pied3": "Confidențialitatea jocurilor noastre"
+  "pied3": "Confidențialitatea jocurilor noastre",
+  "fTous": "Toate",
+  "fTest": "De testat",
+  "fFiltres": "Filtrează jocurile",
+  "btnIphone": "Pe iPhone",
+  "r2i": "Atinge „{iphone}” pe cardul unui joc ca să-l ai pe iPhone sau „{web}” ca să joci imediat."
 }

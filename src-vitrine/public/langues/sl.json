@@ -68,5 +68,10 @@
   "r3": "Google zahteva vsaj 12 testerjev, ki imajo igro nameščeno 14 dni zapored, preden jo lahko objavimo. Ni ti treba igrati ur in ur: občasno jo odpri in predvsem je ne odstrani.",
   "pied1": "Hvala, zelo nam pomagaš.",
   "pied2": "Težava? Samo odgovori na sporočilo, v katerem je bila ta povezava.",
-  "pied3": "Zasebnost naših iger"
+  "pied3": "Zasebnost naših iger",
+  "fTous": "Vse",
+  "fTest": "Za testiranje",
+  "fFiltres": "Filtriraj igre",
+  "btnIphone": "Na iPhonu",
+  "r2i": "Tapni „{iphone}“ na kartici igre, da jo dobiš na iPhone, ali „{web}“, da igraš takoj."
 }

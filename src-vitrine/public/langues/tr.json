@@ -68,5 +68,10 @@
   "r3": "Google, oyunu yayınlamamıza izin vermeden önce en az 12 testçinin oyunu 14 gün boyunca kesintisiz yüklü tutmasını istiyor. Saatlerce oynaman gerekmiyor: arada bir aç ve en önemlisi silme.",
   "pied1": "Teşekkürler, bize çok yardımcı oluyorsun.",
   "pied2": "Bir sorun mu var? Bu bağlantıyı bulduğun mesajı yanıtlaman yeterli.",
-  "pied3": "Oyunlarımızda gizlilik"
+  "pied3": "Oyunlarımızda gizlilik",
+  "fTous": "Hepsi",
+  "fTest": "Test için",
+  "fFiltres": "Oyunları filtrele",
+  "btnIphone": "iPhone’da",
+  "r2i": "Oyunu iPhone’a almak için kartındaki “{iphone}” düğmesine, hemen oynamak için “{web}” düğmesine dokun."
 }
