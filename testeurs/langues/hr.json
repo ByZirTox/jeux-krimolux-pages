@@ -68,5 +68,10 @@
   "r3": "Google traži barem 12 testera koji drže igru instaliranu 14 dana zaredom prije nego što je smijemo objaviti. Ne moraš igrati satima: otvori je s vremena na vrijeme i, najvažnije, nemoj je deinstalirati.",
   "pied1": "Hvala, puno nam pomažeš.",
   "pied2": "Neki problem? Samo odgovori na poruku u kojoj je bila ova poveznica.",
-  "pied3": "Privatnost naših igara"
+  "pied3": "Privatnost naših igara",
+  "fTous": "Sve",
+  "fTest": "Za testiranje",
+  "fFiltres": "Filtriraj igre",
+  "btnIphone": "Na iPhoneu",
+  "r2i": "Dodirni „{iphone}” na kartici igre da je dobiješ na iPhoneu ili „{web}” da odmah igraš."
 }

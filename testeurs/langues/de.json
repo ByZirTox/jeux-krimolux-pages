@@ -68,5 +68,10 @@
   "r3": "Google verlangt mindestens 12 Tester, die das Spiel 14 Tage am Stück installiert lassen, bevor wir es veröffentlichen dürfen. Du musst nicht stundenlang spielen: Öffne es ab und zu und deinstalliere es vor allem nicht.",
   "pied1": "Danke, du hilfst uns sehr.",
   "pied2": "Ein Problem? Antworte einfach auf die Nachricht, in der du diesen Link gefunden hast.",
-  "pied3": "Datenschutz unserer Spiele"
+  "pied3": "Datenschutz unserer Spiele",
+  "fTous": "Alle",
+  "fTest": "Zum Testen",
+  "fFiltres": "Spiele filtern",
+  "btnIphone": "Auf dem iPhone",
+  "r2i": "Tippe auf der Karte eines Spiels auf „{iphone}“, um es auf dem iPhone zu bekommen, oder auf „{web}“, um sofort zu spielen."
 }

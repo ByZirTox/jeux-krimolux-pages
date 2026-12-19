@@ -68,5 +68,10 @@
   "r3": "Google reikalauja bent 12 testuotojų, kurie 14 dienų iš eilės laiko žaidimą įdiegtą, kad galėtume jį paskelbti. Nereikia žaisti valandų valandas: retkarčiais jį atidaryk ir, svarbiausia, neištrink.",
   "pied1": "Ačiū, labai mums padedi.",
   "pied2": "Iškilo problema? Tiesiog atsakyk į žinutę, kurioje radai šią nuorodą.",
-  "pied3": "Mūsų žaidimų privatumas"
+  "pied3": "Mūsų žaidimų privatumas",
+  "fTous": "Visi",
+  "fTest": "Testuoti",
+  "fFiltres": "Filtruoti žaidimus",
+  "btnIphone": "iPhone",
+  "r2i": "Palieskite „{iphone}“ žaidimo kortelėje, kad gautumėte jį iPhone, arba „{web}“, kad žaistumėte iškart."
 }

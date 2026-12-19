@@ -68,5 +68,10 @@
   "r3": "A Google exige pelo menos 12 testadores que mantenham o jogo instalado 14 dias seguidos antes de nos deixar publicá-lo. Não é preciso jogar horas a fio: abre-o de vez em quando e, acima de tudo, não o desinstales.",
   "pied1": "Obrigado, ajudas-nos imenso.",
   "pied2": "Algum problema? Basta responderes à mensagem onde encontraste este link.",
-  "pied3": "Privacidade dos nossos jogos"
+  "pied3": "Privacidade dos nossos jogos",
+  "fTous": "Todos",
+  "fTest": "Para testar",
+  "fFiltres": "Filtrar os jogos",
+  "btnIphone": "No iPhone",
+  "r2i": "Toca em “{iphone}” no cartão de um jogo para o teres no iPhone, ou em “{web}” para jogares já."
 }

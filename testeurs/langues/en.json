@@ -68,5 +68,10 @@
   "r3": "Google asks for at least 12 testers who keep the game installed 14 days in a row before we can publish it. No need to play for hours: open it now and then, and above all don’t uninstall it.",
   "pied1": "Thank you, you help us a lot.",
   "pied2": "A problem? Just reply to the message where you found this link.",
-  "pied3": "Privacy of our games"
+  "pied3": "Privacy of our games",
+  "fTous": "All",
+  "fTest": "To test",
+  "fFiltres": "Filter the games",
+  "btnIphone": "On iPhone",
+  "r2i": "Tap “{iphone}” on a game’s card to get it on iPhone, or “{web}” to play right away."
 }

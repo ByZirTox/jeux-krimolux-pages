@@ -68,5 +68,10 @@
   "r3": "Google wymaga co najmniej 12 testerów, którzy mają grę zainstalowaną przez 14 dni z rzędu, zanim pozwoli nam ją opublikować. Nie musisz grać godzinami: otwieraj ją od czasu do czasu i przede wszystkim jej nie odinstalowuj.",
   "pied1": "Dzięki, bardzo nam pomagasz.",
   "pied2": "Masz problem? Po prostu odpowiedz na wiadomość z tym linkiem.",
-  "pied3": "Prywatność w naszych grach"
+  "pied3": "Prywatność w naszych grach",
+  "fTous": "Wszystkie",
+  "fTest": "Do testów",
+  "fFiltres": "Filtruj gry",
+  "btnIphone": "Na iPhone’a",
+  "r2i": "Dotknij „{iphone}” na karcie gry, aby mieć ją na iPhonie, albo „{web}”, aby zagrać od razu."
 }
