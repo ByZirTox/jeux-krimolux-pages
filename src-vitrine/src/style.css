@@ -207,8 +207,15 @@ h1 {
   background: var(--accent); color: var(--accent-encre); padding: 5px 8px 4px;
   font-size: .76rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2;
   box-shadow: 3px 3px 0 var(--noir);
+  overflow-wrap: normal; word-break: normal; hyphens: manual; /* jamais coupé au milieu d'un mot */
 }
+/* Japonais / chinois : pas d'espace visible entre les deux morceaux du titre */
+#t-ouverture:lang(ja), #t-ouverture:lang(zh) { word-spacing: -.4em; }
 .case--d .case__nom { left: calc(var(--biais) + 10px); }
+@media (max-width: 400px) {
+  .case__nom { left: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 4px 6px 3px; font-size: .62rem; letter-spacing: .03em; }
+  .case--d .case__nom { left: calc(var(--biais) + 6px); }
+}
 .case:empty, .case__nom:empty { display: none; }
 @media (hover: hover) { .case:hover img { transform: scale(1.05); } }
 .case:focus-visible { outline-offset: -4px; }
@@ -491,16 +498,6 @@ h1 {
 
 /* Chargement impossible */
 .erreur { display: grid; justify-items: start; gap: 18px; padding: 32px 0; border-top: 1px solid var(--trait); color: var(--texte-2); }
-
-/* Aperçu seulement : passer d'une teinte à l'autre (absent de la page publiée). */
-.apercu-teintes {
-  position: fixed; inset-inline-start: 12px; bottom: 12px; z-index: 40; display: flex; align-items: center;
-  background: var(--noir); border: 1px solid var(--trait-fort); font-size: .82rem; color: var(--texte-3);
-}
-body:has(.apercu-teintes) { padding-bottom: 76px; } /* le sélecteur d'aperçu ne cache jamais le pied */
-.apercu-teintes span { padding-inline: 12px 4px; }
-.apercu-teintes a { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 12px; text-decoration: none; color: var(--texte-2); font-weight: 600; }
-.apercu-teintes a[aria-current="page"] { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
 
 /* ================= Tablette ================= */
 @media (min-width: 700px) {
