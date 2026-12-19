@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-teinte="__TEINTE__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,12 +7,13 @@
 <meta name="description" content="Play Bylux Studio's mobile games before anyone else: join the closed test on Google Play.">
 <meta name="robots" content="noindex">
 <!--APERCU-PARTAGE-->
-<meta name="theme-color" content="#0a0518">
+<meta name="theme-color" content="#0d0b09">
 <meta name="color-scheme" content="dark">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="icon" type="image/webp" href="images/logo-bylux-96.webp">
-<link rel="preload" href="images/logo-bylux-96.webp" as="image">
-<link rel="preload" href="fonts/bricolage-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/lockdown-800.webp" as="image" fetchpriority="high">
 <script>
   // Langue avant le premier rendu : ?lang=, puis choix mémorisé, puis langues du navigateur, sinon anglais.
   (function () {
@@ -53,12 +54,9 @@
 <body>
 <a class="saut" href="#jeux" data-t="saut">Skip to the games</a>
 
-<header class="barre-haut">
-  <div class="enveloppe barre-haut__in">
-    <a class="marque" href="#haut" dir="ltr">
-      <img src="images/logo-bylux-96.webp" alt="" width="40" height="40">
-      <span class="marque__nom">BYLUX <span>STUDIO</span></span>
-    </a>
+<header class="barre">
+  <div class="cadre barre__in">
+    <a class="marque" href="#haut" dir="ltr">BYLUX <span>STUDIO</span></a>
     <label class="langue">
       <span class="vh" data-t="langue">Language</span>
       <select id="langue"><!--OPTIONS-LANGUES--></select>
@@ -67,36 +65,37 @@
 </header>
 
 <main id="haut">
-  <section class="hero">
-    <div class="hero__fond" aria-hidden="true">
-      <!--HERO-IMAGE-->
-      <i class="lueur lueur--1"></i><i class="lueur lueur--2"></i>
-    </div>
-    <div class="enveloppe hero__in">
-      <div class="hero__texte">
-        <p class="pastille"><span class="point" aria-hidden="true"></span><span data-t="pastille">Closed test · Google Play</span></p>
-        <h1><span data-t="h1a">Play our games</span> <span class="neon" data-t="h1b">before anyone else</span></h1>
-        <p class="hero__sous" data-t="sous">Join the Bylux testers: discover our mobile games early and help us launch them on Google Play.</p>
-        <div class="hero__cta">
-          <a class="btn btn--principal btn--hero" href="#jeux"><span data-t="cta">See the games</span></a>
-          <a class="btn btn--contour btn--hero" href="#parcours"><span data-t="s2t">Become a tester</span></a>
+  <!-- 1. Ouverture : une planche de BD faite des visuels des jeux (chaque case mène au jeu), et le titre en couverture -->
+  <section class="ouverture" aria-labelledby="t-ouverture">
+    <div class="cadre ouverture__grille">
+      <div class="ouverture__texte">
+        <p class="cartouche" data-t="pastille">Closed test · Google Play</p>
+        <h1 id="t-ouverture"><span data-t="h1a">Play our games</span> <span data-t="h1b">before anyone else</span></h1>
+        <p class="ouverture__sous" data-t="sous">Join the Bylux testers: discover our mobile games early and help us launch them on Google Play.</p>
+        <div class="ouverture__cta">
+          <a class="btn btn--principal btn--grand" href="#jeux"><span data-t="cta">See the games</span></a>
+          <a class="lien-suite" href="#parcours"><span data-t="s2t">Become a tester</span></a>
+        </div>
+        <p class="regle"><span class="regle__bloc"><b id="nb-objectif" dir="ltr">12</b> <span data-t="ch2">testers per game</span></span> <span class="regle__bloc"><b dir="ltr">14</b> <span data-t="ch3">days of testing</span></span></p>
+      </div>
+      <div class="planche" dir="ltr">
+        <!--HERO-IMAGE-->
+        <div class="planche__rang">
+          <a class="case case--a" data-jeu="lockdown" href="#jeu-lockdown" style="--x:30%"><img src="images/lockdown-800.webp" alt="" width="800" height="391" fetchpriority="high" decoding="async"><span class="case__nom" dir="auto"></span></a>
+          <a class="case case--b" data-jeu="trading" href="#jeu-trading" style="--x:100%"><img src="images/trading-800.webp" alt="" width="800" height="391" decoding="async"><span class="case__nom" dir="auto"></span></a>
+        </div>
+        <div class="planche__rang">
+          <a class="case case--c" data-jeu="realm" href="#jeu-realm" style="--x:36%"><img src="images/realm-800.webp" alt="" width="800" height="391" decoding="async"><span class="case__nom" dir="auto"></span></a>
+          <a class="case case--d" data-jeu="gunlight" href="#jeu-gunlight" style="--x:62%"><img src="images/gunlight-800.webp" alt="" width="800" height="391" decoding="async"><span class="case__nom" dir="auto"></span></a>
         </div>
       </div>
-      <div class="mur" id="hero-jeux"></div>
     </div>
   </section>
 
-  <section class="bande bande--bandeau" aria-label="Bylux">
-    <ul class="enveloppe chiffres">
-      <li><b id="nb-jeux">8</b><span data-t="ch1">games in testing</span></li>
-      <li><b>12</b><span data-t="ch2">testers per game</span></li>
-      <li><b>14</b><span data-t="ch3">days of testing</span></li>
-    </ul>
-  </section>
-
-  <section class="bande parcours" id="parcours" aria-labelledby="t-etapes" tabindex="-1">
-    <div class="enveloppe">
-      <div class="entete reveal">
+  <!-- 2. Parcours : une page de BD imprimée (papier), une case par étape, le « même compte » en cartouche -->
+  <section class="parcours" id="parcours" aria-labelledby="t-etapes" tabindex="-1">
+    <div class="cadre">
+      <div class="parcours__tete">
         <h2 id="t-etapes" class="titre-section" data-t="etapesT" data-n="3">3 easy steps</h2>
         <div class="progres">
           <p class="progres__txt" id="progres-txt" aria-live="polite">0 of 3 done</p>
@@ -104,64 +103,54 @@
         </div>
       </div>
 
-      <div class="rappel reveal">
+      <div class="rappel">
         <p class="rappel__t" data-t="compteT">Same Google account everywhere</p>
         <p class="rappel__p" data-t="compte">Use the <b>same Google account</b> as on your Android phone. It’s the number one reason it doesn’t work.</p>
       </div>
 
-      <ol class="etapes reveal" id="etapes">
+      <ol class="etapes" id="etapes">
         <li class="etape" data-etape="groupe" hidden>
-          <span class="etape__num" aria-hidden="true">1</span>
+          <div class="etape__tete"><span class="etape__num" aria-hidden="true">1</span><h3 data-t="s1t">Join the testers</h3></div>
           <div class="picto" aria-hidden="true"></div>
-          <div class="etape__txt">
-            <h3 data-t="s1t">Join the testers</h3>
-            <p data-t="s1">One tap and you can test all our games.</p>
-          </div>
+          <p class="etape__p" data-t="s1">One tap and you can test all our games.</p>
           <div class="etape__actions">
             <a class="btn btn--principal" id="btn-groupe" href="#" target="_blank" rel="noopener"><span data-t="s1b">Join</span></a>
             <button class="coche" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="coche__txt">Mark as done</span></button>
           </div>
         </li>
         <li class="etape" data-etape="testeur">
-          <span class="etape__num" aria-hidden="true">1</span>
+          <div class="etape__tete"><span class="etape__num" aria-hidden="true">1</span><h3 data-t="s2t">Become a tester</h3></div>
           <div class="picto" aria-hidden="true"></div>
-          <div class="etape__txt">
-            <h3 data-t="s2t">Become a tester</h3>
-            <p data-t="s2">On a game’s card, tap “Become a tester”, then confirm.</p>
-          </div>
+          <p class="etape__p" data-t="s2">On a game’s card, tap “Become a tester”, then confirm.</p>
+          <div class="raccourcis" id="raccourcis" hidden></div>
           <div class="etape__actions">
-            <a class="btn btn--principal" href="#jeux"><span data-t="s2b">Choose a game</span></a>
+            <a class="btn btn--contour" href="#jeux"><span data-t="s2b">Choose a game</span></a>
             <button class="coche" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="coche__txt">Mark as done</span></button>
           </div>
         </li>
         <li class="etape" data-etape="installe">
-          <span class="etape__num" aria-hidden="true">2</span>
+          <div class="etape__tete"><span class="etape__num" aria-hidden="true">2</span><h3 data-t="s3t">Install the game</h3></div>
           <div class="picto" aria-hidden="true"></div>
-          <div class="etape__txt">
-            <h3 data-t="s3t">Install the game</h3>
-            <p data-t="s3">Tap “Install” to get it from Google Play.</p>
-          </div>
+          <p class="etape__p" data-t="s3">Tap “Install” to get it from Google Play.</p>
           <div class="etape__actions">
-            <a class="btn btn--principal" href="#jeux"><span data-t="s3b">Install</span></a>
+            <a class="btn btn--contour" href="#jeux"><span data-t="s3b">Install</span></a>
             <button class="coche" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="coche__txt">Mark as done</span></button>
           </div>
         </li>
         <li class="etape" data-etape="avis">
-          <span class="etape__num" aria-hidden="true">3</span>
+          <div class="etape__tete"><span class="etape__num" aria-hidden="true">3</span><h3 data-t="s4t">Keep it 14 days</h3></div>
           <div class="picto" aria-hidden="true"></div>
-          <div class="etape__txt">
-            <h3 data-t="s4t">Keep it 14 days</h3>
-            <p data-t="s4">Keep the game for 14 days and tell us what you think.</p>
-          </div>
+          <p class="etape__p" data-t="s4">Keep the game for 14 days and tell us what you think.</p>
+          <div class="jours" aria-hidden="true" dir="ltr"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i></div>
           <div class="etape__actions">
-            <a class="btn btn--principal" href="#aide-avis" id="btn-avis"><span data-t="s4b">Give feedback</span></a>
+            <a class="btn btn--contour" href="#aide-avis" id="btn-avis"><span data-t="s4b">Give feedback</span></a>
             <button class="coche" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="coche__txt">Mark as done</span></button>
           </div>
         </li>
       </ol>
       <p class="bravo" id="bravo" hidden data-t="bravo">All done. Thank you, you’re a real Bylux tester!</p>
 
-      <details class="aide reveal" id="aide">
+      <details class="aide" id="aide">
         <summary><span data-t="aideT">It doesn’t work?</span></summary>
         <ul>
           <li data-t="a1"><b>“You can’t join” or “App not available”:</b> you’re on the wrong Google account. In Google Play, tap your photo at the top right, pick the right account, then try again.</li>
@@ -174,61 +163,67 @@
     </div>
   </section>
 
-  <section class="bande bande--clair" id="prod" aria-labelledby="t-prod" hidden>
-    <div class="enveloppe">
-      <div class="entete reveal">
-        <h2 id="t-prod" class="titre-section" data-t="prodT">Our live games</h2>
+  <!-- 3. En production : fiche de sortie, l'icône posée sur un aplat de la couleur d'accent -->
+  <section class="prod" id="prod" aria-labelledby="t-prod" hidden>
+    <div class="cadre prod__in">
+      <div class="prod__tete">
+        <h2 id="t-prod" class="titre-section titre-section--petit" data-t="prodT">Our live games</h2>
         <p class="sous-titre" data-t="prodSous">Already out on Google Play, free to play.</p>
       </div>
-      <div class="cartes cartes--prod" id="cartes-prod"></div>
+      <div class="prod__liste" id="cartes-prod"></div>
     </div>
   </section>
 
-  <section class="bande bande--jeux" id="jeux" aria-labelledby="t-jeux" tabindex="-1">
-    <div class="enveloppe">
-      <div class="entete reveal">
+  <!-- 4. Jeux en test : vedettes en grand (fiche à côté du visuel), puis une double page de magazine pour les jeux à tester -->
+  <section class="jeux" id="jeux" aria-labelledby="t-jeux" tabindex="-1">
+    <div class="cadre">
+      <div class="entete entete--jeux">
         <h2 id="t-jeux" class="titre-section" data-t="jeuxT">Our games in testing</h2>
         <p class="maj" id="maj" aria-live="polite"></p>
       </div>
-      <div class="filtres reveal" id="filtres" role="group" aria-label="Filter" data-t-aria="fFiltres" hidden></div>
+      <div class="filtres-cadre">
+        <div class="filtres" id="filtres" role="group" aria-label="Filter" data-t-aria="fFiltres" hidden></div>
+      </div>
       <div class="cartes" id="cartes" aria-busy="true">
-        <div class="carte carte--fantome" aria-hidden="true"></div>
         <div class="carte carte--fantome" aria-hidden="true"></div>
       </div>
     </div>
   </section>
 
-  <section class="bande faq" aria-labelledby="t-faq">
-    <div class="enveloppe faq__in">
-      <h2 id="t-faq" class="titre-section reveal" data-t="faqT">FAQ</h2>
-      <div class="faq__liste reveal">
-        <details>
-          <summary data-t="q1">I’m not a tester yet, can I join?</summary>
-          <p data-t="r1" id="r1">Yes! This is a closed test: only Gmail addresses on our list can sign up. Send your Gmail address to the person who shared this page; once it’s added, come back and follow the steps. Meanwhile, the “Play on the web” buttons are open to everyone.</p>
-        </details>
-        <details>
-          <summary data-t="q2">I have an iPhone, what do I do?</summary>
-          <p data-t="r2" id="r2">Google Play testing only works on Android. On iPhone or PC, tap “Play on the web”. Tip: in Safari, Share → “Add to Home Screen” to use it like a real app.</p>
-        </details>
-        <details>
-          <summary data-t="q3">Why keep the game for 14 days?</summary>
-          <p data-t="r3">Google asks for at least 12 testers who keep the game installed 14 days in a row before we can publish it. No need to play for hours: open it now and then, and above all don’t uninstall it.</p>
-        </details>
+  <!-- 5. Questions : bulles de BD, réponses toujours visibles -->
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="cadre">
+      <h2 id="t-faq" class="titre-section" data-t="faqT">FAQ</h2>
+      <div class="faq__liste">
+        <div class="qr">
+          <h3 class="bulle" data-t="q1">I’m not a tester yet, can I join?</h3>
+          <p class="qr__r" data-t="r1" id="r1">Yes! This is a closed test: only Gmail addresses on our list can sign up. Send your Gmail address to the person who shared this page; once it’s added, come back and follow the steps. Meanwhile, the “Play on the web” buttons are open to everyone.</p>
+        </div>
+        <div class="qr">
+          <h3 class="bulle" data-t="q2">I have an iPhone, what do I do?</h3>
+          <p class="qr__r" data-t="r2" id="r2">Google Play testing only works on Android. On iPhone or PC, tap “Play on the web”. Tip: in Safari, Share → “Add to Home Screen” to use it like a real app.</p>
+        </div>
+        <div class="qr">
+          <h3 class="bulle" data-t="q3">Why keep the game for 14 days?</h3>
+          <p class="qr__r" data-t="r3">Google asks for at least 12 testers who keep the game installed 14 days in a row before we can publish it. No need to play for hours: open it now and then, and above all don’t uninstall it.</p>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="pied">
-  <div class="enveloppe pied__in">
-    <img src="images/logo-bylux-96.webp" alt="" width="56" height="56" loading="lazy">
+  <div class="cadre pied__in">
     <p class="pied__merci" data-t="pied1">Thank you, you help us a lot.</p>
-    <p data-t="pied2">A problem? Just reply to the message where you found this link.</p>
-    <p><a href="../" data-t="pied3">Privacy of our games</a></p>
-    <p class="pied__copy" dir="ltr">© 2026 Bylux Studio</p>
+    <div class="pied__bas">
+      <span class="marque marque--pied" dir="ltr">BYLUX <span>STUDIO</span></span>
+      <p data-t="pied2">A problem? Just reply to the message where you found this link.</p>
+      <p><a href="../" data-t="pied3">Privacy of our games</a></p>
+      <p class="pied__copy" dir="ltr">© 2026 Bylux Studio</p>
+    </div>
   </div>
 </footer>
-
+<!--APERCU-TEINTES-->
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

@@ -27,6 +27,19 @@ function heroImage() {
     + `<source srcset="${petit}images/hero-paysage.webp 1600w" sizes="100vw">`
     + '<img src="images/hero-paysage.webp" alt="" width="1600" height="900" fetchpriority="high" decoding="async"></picture>';
 }
+/** Aperçu en ligne seulement (APERCU=1) : petit sélecteur des trois teintes, rangées dans le même dossier (or = racine). */
+function apercuTeintes(teinte) {
+  if (process.env.APERCU !== '1') return '';
+  const vers = {
+    or: { or: './', cuivre: 'cuivre/', menthe: 'menthe/' },
+    cuivre: { or: '../', cuivre: './', menthe: '../menthe/' },
+    menthe: { or: '../', cuivre: '../cuivre/', menthe: './' },
+  }[teinte];
+  const noms = { or: 'Or', cuivre: 'Cuivre', menthe: 'Menthe' };
+  return '<nav class="apercu-teintes" aria-label="Teinte" dir="ltr" lang="fr"><span>Teinte</span>'
+    + Object.entries(vers).map(([t, href]) => `<a href="${href}"${t === teinte ? ' aria-current="page"' : ''}>${noms[t]}</a>`).join('') + '</nav>';
+}
+const TEINTE = ['or', 'cuivre', 'menthe'].includes(process.env.TEINTE) ? process.env.TEINTE : 'or';
 /** Aperçu du lien partagé (WhatsApp, Discord, Snap…) : texte toujours, grande image si images/partage.jpg existe. */
 function apercuPartage() {
   const titre = 'Bylux Studio · Become a tester';
@@ -70,6 +83,9 @@ export default defineConfig({
     transformIndexHtml: {
       order: 'pre',
       handler: (html) => html
+        // Teinte d'accent de la direction « studio sombre » : or (défaut), cuivre ou menthe (TEINTE=cuivre npm run build).
+        .replace('__TEINTE__', TEINTE)
+        .replace('<!--APERCU-TEINTES-->', apercuTeintes(TEINTE))
         .replace('__LANGUES__', JSON.stringify(LANGUES.map(([c]) => c)))
         .replace('__RTL__', JSON.stringify(RTL))
         .replace('__COMPLEXES__', JSON.stringify(ECRITURES_COMPLEXES))

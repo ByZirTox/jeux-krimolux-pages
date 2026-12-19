@@ -67,8 +67,8 @@ const serveur = createServer(async (req, res) => {
     res.end(data);
   } catch { res.writeHead(404); res.end('404'); }
 });
-await new Promise((r) => serveur.listen(4173, '127.0.0.1', r));
-const BASE = 'http://127.0.0.1:4173';
+await new Promise((r) => serveur.listen(4179, '127.0.0.1', r));
+const BASE = 'http://127.0.0.1:4179';
 
 // Cartes attendues : calculées depuis jeux.json (+ compteurs.json s'il existe) avec les règles d'affichage documentées
 // (vedettes, puis jeux qui cherchent des testeurs du plus proche au plus loin, puis « Bientôt », puis complets ; masqués absents).
@@ -127,7 +127,7 @@ async function mesurer(page) {
     const doc = document.documentElement;
     const visibles = (e) => { const r = e.getBoundingClientRect(); return r.width && r.height && getComputedStyle(e).visibility !== 'hidden'; };
     const deborde = [...document.querySelectorAll('body *')].filter((e) => {
-      if (!visibles(e) || e.closest('.mur, .hero__fond, .saut, .vh') || e.classList.contains('vh')) return false;
+      if (!visibles(e) || e.closest('.mur, .hero__fond, .saut, .vh, .defile, .filtres-cadre') || e.classList.contains('vh')) return false;
       const r = e.getBoundingClientRect();
       return r.right > doc.clientWidth + 1 || r.left < -1;
     }).map((e) => `${e.tagName.toLowerCase()}.${e.className}`).slice(0, 5);

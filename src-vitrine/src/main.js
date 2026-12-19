@@ -56,17 +56,7 @@ function trophee() {
   return img ? h('img', { class: 'trophee', src: img, alt: '', width: 20, height: 20, decoding: 'async' }) : null;
 }
 
-/** Apparition au défilement : la classe .vu est posée quand l'élément entre à l'écran (sans observateur : tout visible tout de suite). */
-const observateur = 'IntersectionObserver' in window
-  ? new IntersectionObserver((entrees) => {
-    for (const e of entrees) if (e.isIntersecting) { e.target.classList.add('vu'); observateur.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 })
-  : null;
-function reveler(el) {
-  if (!observateur) { el.classList.add('vu'); return; }
-  if (!el.classList.contains('vu')) observateur.observe(el);
-}
-$$('.reveal').forEach(reveler);
+// Aucun contenu n'est masqué en attendant le défilement : navigateurs intégrés, impression, mouvement réduit, tout reste lisible.
 
 /* ---------- Pictos des étapes : images commandées si elles existent, sinon les dessins actuels ---------- */
 const PICTOS = { groupe: 'etape-groupe', testeur: 'etape-testeur', installe: 'etape-installe', avis: 'etape-garde' };
@@ -99,6 +89,7 @@ function majEtapes() {
     if (fait) x++;
     li.classList.toggle('fait', fait);
     li.querySelector('.etape__num').textContent = String(i + 1);
+    li.dataset.pos = String(i + 1);
     const b = li.querySelector('.coche');
     b.classList.toggle('coche--on', fait);
     b.querySelector('.coche__txt').textContent = fait ? t('fait') : t('marquer');
@@ -106,7 +97,7 @@ function majEtapes() {
     if (!vh) b.append(vh = h('span', { class: 'vh' }));
     vh.textContent = ` — ${li.querySelector('h3').textContent}`;
   });
-  $('#etapes').style.setProperty('--n', String(n));
+  $('#etapes').dataset.n = String(n);
   $('#t-etapes').textContent = t('etapesT', { n });
   $('#progres-txt').textContent = t('progres', { x, n });
   $$('#progres-barre span').forEach((s, i) => {
@@ -166,46 +157,52 @@ function texteMaj(brut) {
 }
 
 /* ---------- Cartes ---------- */
+// Chaque rubrique a sa propre mise en scène :
+//  - la sortie « en production » en fiche de sortie (icône sur un aplat d'accent) ;
+//  - les vedettes en grand, visuel et fiche côte à côte, qu'on fait glisser ;
+//  - les jeux qui cherchent des testeurs en double page de magazine (grands visuels de tailles alternées) ;
+//  - les jeux « Bientôt » et « Objectif atteint » hors vedettes en lignes compactes.
+// Les classes lues par outils/verifier.mjs restent les mêmes (.carte, .carte__nom, .compteur__nb, .jauge, .btn--web…).
+
 /** Bannière du jeu : champ "image" de jeux.json, sinon images/<jeu>-800.webp si elle a été livrée. */
 const banniere = (j) => local(j.image) || (slug(j) && dispo(`images/${slug(j)}-800.webp`)) || null;
 
-/** Repli sans bannière : bandeau décoratif aux couleurs du studio, sans icône ni texte (l'icône est juste en dessous). */
-const repli = (j) => h('div', { class: 'carte__repli', 'aria-hidden': 'true', style: local(j && j.icone) ? `--ico:url("${local(j.icone)}")` : null });
+/** Icône seule (repli quand la bannière manque ou ne se charge pas). */
+const iconeSeule = (j) => (local(j.icone)
+  ? h('img', { class: 'carte__icone-seule', src: local(j.icone), alt: '', width: 96, height: 96, loading: 'lazy', decoding: 'async' })
+  : null);
 
-/** Zone visuelle de la carte (bannière ou repli) + badges. */
-function media(j, premier, badges) {
+/** Zone visuelle : la bannière (480 / 800 selon la place), sinon l'icône du jeu sur un fond uni — jamais d'image cassée. */
+function media(j, { premier = false, sizes = '100vw' } = {}) {
+  const zone = h('div', { class: 'carte__media' });
   const img = banniere(j);
-  const zone = h('div', { class: 'carte__media' + (img ? '' : ' carte__media--sans') });
-  if (img) {
-    const petit = img.replace(/-800\.webp$/, '-480.webp');
-    const aPetit = petit !== img && (DISPO.has(petit) || !DISPO.has(img));
-    const el = h('img', {
-      class: 'carte__banniere', src: img, alt: t('altBanniere', { nom: j.nom }),
-      srcset: aPetit ? `${petit} 480w, ${img} 800w` : null,
-      sizes: aPetit ? '(min-width: 1100px) 360px, (min-width: 760px) 50vw, 100vw' : null,
-      width: 800, height: 391, loading: premier ? 'eager' : 'lazy', decoding: 'async', fetchpriority: premier ? 'high' : null,
-    });
-    // Filet de sécurité : une bannière introuvable laisse place au repli, jamais une image cassée.
-    el.addEventListener('error', () => { zone.classList.add('carte__media--sans'); el.replaceWith(repli(j)); }, { once: true });
-    zone.append(el);
-  } else {
-    zone.append(repli(j));
+  if (!img) {
+    zone.classList.add('sans-image');
+    zone.append(iconeSeule(j) || '');
+    return zone;
   }
-  zone.append(h('div', { class: 'carte__badges' }, badges));
+  const petit = img.replace(/-800\.webp$/, '-480.webp');
+  const aPetit = petit !== img && (DISPO.has(petit) || !DISPO.has(img));
+  const el = h('img', {
+    class: 'carte__banniere', src: img, alt: t('altBanniere', { nom: j.nom }),
+    srcset: aPetit ? `${petit} 480w, ${img} 800w` : null,
+    sizes: aPetit ? sizes : null,
+    width: 800, height: 391, loading: premier ? 'eager' : 'lazy', decoding: 'async', fetchpriority: premier ? 'high' : null,
+  });
+  el.addEventListener('error', () => { zone.classList.add('sans-image'); el.replaceWith(iconeSeule(j) || ''); }, { once: true });
+  zone.append(el);
   return zone;
 }
 
-function tete(j, premier) {
-  const icone = local(j.icone);
-  return [
-    h('div', { class: 'carte__tete' },
-      icone && h('img', { class: 'carte__icone', src: icone, alt: '', width: 64, height: 64, loading: premier ? 'eager' : 'lazy', decoding: 'async' }),
-      h('div', { class: 'carte__titres' },
-        h('h3', { class: 'carte__nom', dir: 'auto' }, j.nom),
-        j.genre && h('p', { class: 'carte__genre' }, loc(j.genre)))),
-    j.accroche && h('p', { class: 'carte__accroche' }, loc(j.accroche)),
-  ];
-}
+/** Ligne « genre · âge » (l'âge est lu en entier par les lecteurs d'écran). */
+const meta = (j) => h('p', { class: 'carte__meta' },
+  j.genre && h('span', { class: 'carte__genre' }, loc(j.genre)),
+  j.age && h('span', { class: 'carte__age' }, h('span', { 'aria-hidden': 'true' }, j.age), h('span', { class: 'vh' }, t('ageMin', { age: j.age }))));
+
+const infos = (j, { accroche = true } = {}) => h('div', { class: 'carte__infos' },
+  h('h3', { class: 'carte__nom', dir: 'auto' }, j.nom),
+  meta(j),
+  accroche && j.accroche && h('p', { class: 'carte__accroche' }, loc(j.accroche)));
 
 const btnWeb = (j, lien) => (lien
   ? h('a', { class: 'btn btn--web', href: lien, target: '_blank', rel: 'noopener' }, h('span', {}, t('btnWebCourt')), ' ', h('small', { dir: 'ltr' }, t('btnWebSous')), cache(j.nom))
@@ -220,29 +217,106 @@ const btnIphone = (j, lien) => (lien
 /** « Bientôt » : on réutilise le mot déjà traduit dans les 46 langues (clé "bientot"), avec une majuscule initiale. */
 const MOT_BIENTOT = () => { const m = t('bientot'); return m.charAt(0).toLocaleUpperCase(langue) + m.slice(1); };
 const estBientot = (j) => j.bientot === true;
+/** Étiquette « Bientôt » posée dans la fiche (jamais sur l'image : un visuel grisé passe pour une image cassée). */
+const etiquetteBientot = () => h('p', { class: 'etiquette' }, MOT_BIENTOT());
 
 const idCarte = (j) => (slug(j) ? `jeu-${slug(j)}` : null);
+const nbTesteurs = (j) => Math.max(0, Number(j.testeurs) || 0);
 
-function carteProd(j, i) {
-  const lienPlay = sur(j.play);
-  const lienWeb = sur(j.web);
-  return h('article', { class: 'carte carte--prod reveal' + (banniere(j) ? '' : ' carte--sans-image'), id: idCarte(j), style: `--i:${i}` },
-    media(j, i === 0, [
-      h('span', { class: 'badge badge--live' }, h('span', { class: 'point', 'aria-hidden': 'true' }), t('enLigne')),
-      j.age && h('span', { class: 'badge badge--age', 'aria-label': t('ageMin', { age: j.age }) }, j.age)]),
-    h('div', { class: 'carte__corps' },
-      tete(j, i === 0),
-      h('div', { class: 'actions' },
-        lienPlay && h('a', { class: 'btn btn--principal', href: lienPlay, target: '_blank', rel: 'noopener' }, t('btnPlay'), cache(j.nom)),
-        lienWeb && btnWeb(j, lienWeb),
-        btnIphone(j, sur(j.iphone)))));
+/** Compteur : « 9/12 testeurs », ce qu'il reste à trouver, et une case par testeur (vide = encadrée, pleine = accent). */
+function compteur(j, n, objectif) {
+  const complet = n >= objectif;
+  const nbMarques = Math.min(objectif, 30);
+  const pleines = Math.round((Math.min(n, objectif) / objectif) * nbMarques);
+  return h('div', { class: 'compteur' + (complet ? ' compteur--complet' : '') },
+    h('p', { class: 'compteur__ligne' },
+      h('span', { class: 'compteur__nb' }, h('b', { dir: 'ltr' }, h('span', { class: 'compteur__n' }, String(n)), `/${objectif}`), ' ', h('span', { class: 'compteur__mot' }, t('testeurs'))),
+      h('span', { class: 'compteur__etat' + (complet ? ' ok' : '') }, complet && trophee(), complet ? t('complet') : t('reste', { n: Math.max(0, objectif - n) }))),
+    h('div', { class: 'jauge', role: 'progressbar', 'aria-label': t('jauge', { nom: j.nom }), 'aria-valuemin': 0, 'aria-valuemax': objectif, 'aria-valuenow': Math.min(n, objectif) },
+      Array.from({ length: nbMarques }, (_, k) => h('i', { class: k < pleines ? 'on' : null }))));
 }
 
-const nbTesteurs = (j) => Math.max(0, Number(j.testeurs) || 0);
+/** Boutons d'un jeu en test. Jeu complet : « Installer » devient le bouton principal, « Devenir testeur » passe en contour. */
+function actions(j, complet) {
+  const lienInscription = sur(j.inscription);
+  const lienPlay = sur(j.play);
+  const btnTesteur = lienInscription && h('a', { class: 'btn ' + (complet ? 'btn--contour' : 'btn--principal'), 'data-etape': 'testeur', href: lienInscription, target: '_blank', rel: 'noopener' }, t('btnTesteur'), cache(j.nom));
+  const btnInstaller = lienPlay && h('a', { class: 'btn ' + (complet ? 'btn--principal' : 'btn--contour'), 'data-etape': 'installe', href: lienPlay, target: '_blank', rel: 'noopener' }, t('btnInstaller'), cache(j.nom));
+  return h('div', { class: 'actions' },
+    h('div', { class: 'actions__play' }, complet ? [btnInstaller, btnTesteur] : [btnTesteur, btnInstaller]),
+    h('div', { class: 'actions__autres' }, btnWeb(j, sur(j.web)), btnIphone(j, sur(j.iphone))));
+}
+
+const etatDe = (j, objectif) => (estBientot(j) ? 'bientot' : nbTesteurs(j) >= objectif ? 'complet' : 'test');
+
+/** Attributs communs à toutes les fiches de jeux en test (lus par les filtres). */
+function attributs(j, i, objectif, classe) {
+  const etat = etatDe(j, objectif);
+  const img = banniere(j);
+  return {
+    class: `carte ${classe}`
+      + (i === 0 && img ? ' carte--une' : '')
+      + (etat === 'complet' ? ' carte--complet' : '')
+      + (etat === 'bientot' ? ' carte--bientot' : '')
+      + (img ? '' : ' carte--sans-image'),
+    id: idCarte(j),
+    'data-etat': etat,
+    'data-web': etat !== 'bientot' && sur(j.web) ? '1' : null,
+  };
+}
+
+/** Jeu vedette : diapositive (grand visuel, fiche à côté sur ordinateur, dessous sur téléphone). « Bientôt » : ni compteur ni lien. */
+function diapo(j, i, objectif) {
+  const etat = etatDe(j, objectif);
+  return h('article', attributs(j, i, objectif, 'diapo'),
+    media(j, { premier: i === 0, sizes: '(min-width: 1000px) 720px, 86vw' }),
+    h('div', { class: 'carte__corps' },
+      h('p', { class: 'diapo__num', 'aria-hidden': 'true', dir: 'ltr' }, String(i + 1).padStart(2, '0')),
+      infos(j),
+      etat === 'bientot' ? etiquetteBientot() : h('div', { class: 'carte__suite' }, compteur(j, nbTesteurs(j), objectif), actions(j, etat === 'complet'))));
+}
+
+/** Jeu qui cherche des testeurs : affiche de la double page (grand visuel, fiche, compteur, actions). */
+function affiche(j, i, objectif) {
+  return h('article', attributs(j, i, objectif, 'affiche'),
+    media(j, { premier: i === 0, sizes: '(min-width: 1000px) 700px, (min-width: 700px) 50vw, 100vw' }),
+    h('div', { class: 'carte__corps' },
+      h('div', { class: 'affiche__tete' }, infos(j), compteur(j, nbTesteurs(j), objectif)),
+      actions(j, false)));
+}
+
+/** Jeu « Bientôt » ou complet hors vedettes : ligne compacte (icône, fiche, compteur et actions si le jeu est déjà testable). */
+function ligne(j, i, objectif) {
+  const etat = etatDe(j, objectif);
+  const icone = local(j.icone);
+  return h('article', attributs(j, i, objectif, 'ligne'),
+    icone ? h('img', { class: 'ligne__icone', src: icone, alt: '', width: 72, height: 72, loading: 'lazy', decoding: 'async' }) : media(j, { sizes: '96px' }),
+    infos(j),
+    etat === 'bientot' ? null : compteur(j, nbTesteurs(j), objectif),
+    etat === 'bientot' ? null : actions(j, etat === 'complet'));
+}
+
+/** Jeu sorti : fiche de sortie (icône sur un aplat d'accent, statut « En ligne », Google Play en premier). */
+function carteProd(j) {
+  const lienPlay = sur(j.play);
+  const lienWeb = sur(j.web);
+  const icone = local(j.icone);
+  return h('article', { class: 'carte carte--prod', id: idCarte(j) },
+    h('div', { class: 'prod__visuel' },
+      icone ? h('img', { class: 'prod__icone', src: icone, alt: t('altIcone', { nom: j.nom }), width: 256, height: 256, loading: 'lazy', decoding: 'async' })
+        : media(j, { sizes: '240px' })),
+    h('div', { class: 'carte__corps' },
+      h('p', { class: 'prod__etat' }, h('span', { class: 'point', 'aria-hidden': 'true' }), t('enLigne')),
+      infos(j)),
+    h('div', { class: 'actions' },
+      lienPlay && h('a', { class: 'btn btn--principal', href: lienPlay, target: '_blank', rel: 'noopener' }, t('btnPlay'), cache(j.nom)),
+      lienWeb && btnWeb(j, lienWeb),
+      btnIphone(j, sur(j.iphone))));
+}
 
 /**
  * Ordre d'affichage : 1) les jeux « vedette » ("vedette": true), dans l'ordre du fichier ; 2) les autres jeux qui cherchent encore
- * des testeurs (du plus proche de l'objectif au plus loin) ; 3) les jeux « Bientôt » ; 4) les jeux complets, derrière le séparateur.
+ * des testeurs (du plus proche de l'objectif au plus loin) ; 3) les jeux « Bientôt » ; 4) les jeux complets.
  */
 function trier(jeux, objectif) {
   const complet = (j) => nbTesteurs(j) >= objectif;
@@ -256,76 +330,96 @@ function trier(jeux, objectif) {
   }).map((x) => x.j);
 }
 
-/** Carte d'un jeu pas encore en test : aucun compteur, aucun lien (ni inscription, ni Play), badge « Bientôt ». */
-function carteBientot(j, i, premier) {
-  return h('article', { class: 'carte carte--bientot reveal' + (banniere(j) ? '' : ' carte--sans-image'), id: idCarte(j), 'data-etat': 'bientot', style: `--i:${i}` },
-    media(j, premier, [
-      j.age && h('span', { class: 'badge badge--age', 'aria-label': t('ageMin', { age: j.age }) }, j.age),
-      h('span', { class: 'badge badge--soon' }, MOT_BIENTOT())]),
-    h('div', { class: 'carte__corps' },
-      tete(j, premier),
-      h('div', { class: 'actions' },
-        h('span', { class: 'btn btn--off btn--soon', 'aria-disabled': 'true' }, MOT_BIENTOT()))));
+/* ---------- Vedettes : diapositives qu'on fait glisser ---------- */
+// Défilement natif (doigt, pavé tactile, molette + Maj) avec arrêt sur chaque diapositive ; sous les diapositives, les noms des
+// jeux servent d'onglets (aucun texte à traduire : ce sont des noms propres) et deux flèches font avancer. Rien ne défile tout seul.
+let suiviDiapo = null;
+function carrousel(diapos) {
+  const defile = h('div', { class: 'defile', id: 'defile' }, diapos);
+  const aller = (d) => {
+    const doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    defile.scrollTo({ left: d.offsetLeft - defile.firstElementChild.offsetLeft, behavior: doux ? 'smooth' : 'auto' });
+  };
+  const noms = diapos.map((d, k) => {
+    const b = h('button', { type: 'button', class: 'vedettes__nom', 'data-k': k, dir: 'auto' }, d.querySelector('.carte__nom').textContent);
+    b.addEventListener('click', () => aller(d));
+    return b;
+  });
+  let courante = 0;
+  const visibles = () => diapos.filter((d) => !d.hidden);
+  const pas = (s) => {
+    const v = visibles();
+    const k = Math.max(0, v.indexOf(diapos[courante]));
+    const d = v[Math.min(v.length - 1, Math.max(0, k + s))];
+    if (d) aller(d);
+  };
+  // Flèches : symboles seuls (aucun texte à traduire), le nom lu est celui du jeu suivant / précédent.
+  const rtl = racine.dir === 'rtl';
+  const prec = h('button', { type: 'button', class: 'vedettes__fleche', 'data-s': '-1', 'aria-hidden': 'true', tabindex: '-1' }, rtl ? '→' : '←');
+  const suiv = h('button', { type: 'button', class: 'vedettes__fleche', 'data-s': '1', 'aria-hidden': 'true', tabindex: '-1' }, rtl ? '←' : '→');
+  prec.addEventListener('click', () => pas(-1));
+  suiv.addEventListener('click', () => pas(1));
+  const pos = h('p', { class: 'vedettes__pos', 'aria-hidden': 'true', dir: 'ltr' }, h('b', {}, '1'), ` / ${diapos.length}`);
+  const nav = h('div', { class: 'vedettes__nav' }, h('div', { class: 'vedettes__noms' }, noms), h('div', { class: 'vedettes__fleches' }, prec, pos, suiv));
+  if (suiviDiapo) suiviDiapo.disconnect();
+  if ('IntersectionObserver' in window) {
+    suiviDiapo = new IntersectionObserver((entrees) => {
+      for (const e of entrees) {
+        if (!e.isIntersecting || e.intersectionRatio < 0.6) continue;
+        const k = diapos.indexOf(e.target);
+        courante = k;
+        noms.forEach((b, x) => b.setAttribute('aria-current', String(x === k)));
+        const v = visibles();
+        pos.firstChild.textContent = String(Math.max(1, v.indexOf(e.target) + 1));
+        pos.lastChild.textContent = ` / ${v.length}`;
+        prec.disabled = v.indexOf(e.target) <= 0;
+        suiv.disabled = v.indexOf(e.target) >= v.length - 1;
+      }
+    }, { root: defile, threshold: 0.6 });
+    diapos.forEach((d) => suiviDiapo.observe(d));
+  }
+  noms[0]?.setAttribute('aria-current', 'true');
+  prec.disabled = true;
+  return h('div', { class: 'vedettes' }, defile, nav);
 }
 
-function carte(j, i, objectif) {
-  if (estBientot(j)) return carteBientot(j, i, i === 0);
-  const n = nbTesteurs(j);
-  const complet = n >= objectif;
-  const pct = Math.min(100, Math.round((n / objectif) * 100));
-  const reste = Math.max(0, objectif - n);
-  const img = banniere(j);
-  // Mise en avant : la 1re carte de la liste (jeu vedette), seulement si elle a une vraie bannière.
-  const une = i === 0 && !!img;
-  const premier = i === 0;
-  const lienInscription = sur(j.inscription);
-  const lienPlay = sur(j.play);
-  const lienWeb = sur(j.web);
-  // Jeu complet : « Installer » devient le bouton plein, « Devenir testeur » passe en contour.
-  const btnTesteur = lienInscription && h('a', { class: 'btn ' + (complet ? 'btn--contour' : 'btn--principal'), 'data-etape': 'testeur', href: lienInscription, target: '_blank', rel: 'noopener' }, t('btnTesteur'), cache(j.nom));
-  const btnInstaller = lienPlay && h('a', { class: 'btn ' + (complet ? 'btn--principal' : 'btn--contour'), 'data-etape': 'installe', href: lienPlay, target: '_blank', rel: 'noopener' }, t('btnInstaller'), cache(j.nom));
-
-  return h('article', { class: 'carte reveal' + (une ? ' carte--une' : '') + (complet ? ' carte--complet' : '') + (img ? '' : ' carte--sans-image'), id: idCarte(j), 'data-etat': complet ? 'complet' : 'test', 'data-web': lienWeb ? '1' : null, style: `--i:${i}` },
-    media(j, premier, [
-      j.age && h('span', { class: 'badge badge--age', 'aria-label': t('ageMin', { age: j.age }) }, j.age)]),
-    h('div', { class: 'carte__corps' },
-      tete(j, premier),
-      h('div', { class: 'compteur' },
-        h('div', { class: 'compteur__ligne' },
-          h('span', { class: 'compteur__nb' }, h('b', { dir: 'ltr' }, `${n}/${objectif}`), ' ', t('testeurs')),
-          h('span', { class: 'compteur__etat' + (complet ? ' ok' : '') }, complet && trophee(), complet ? t('complet') : t('reste', { n: reste }))),
-        h('div', { class: 'jauge', role: 'progressbar', 'aria-label': t('jauge', { nom: j.nom }), 'aria-valuemin': 0, 'aria-valuemax': objectif, 'aria-valuenow': Math.min(n, objectif) },
-          h('span', { style: `--p:${pct}%` }))),
-      h('div', { class: 'actions' },
-        complet ? [btnInstaller, btnTesteur] : [btnTesteur, btnInstaller],
-        btnWeb(j, lienWeb),
-        btnIphone(j, sur(j.iphone)))));
-}
-
-/** Mur d'icônes du héros : trois colonnes (trois rangées sur mobile) qui défilent en sens contraires ; chaque icône mène à la carte de son jeu. */
-function murIcones(jeux) {
-  const avecIcone = jeux.filter((j) => local(j.icone));
-  const cols = [[], [], []];
-  avecIcone.forEach((j, i) => cols[i % 3].push(j));
-  const item = (j, copie) => h('li', { class: copie ? 'copie' : null },
-    h('a', { class: 'mur__jeu', href: idCarte(j) ? `#${idCarte(j)}` : '#jeux', tabindex: copie ? '-1' : null, 'aria-hidden': copie ? 'true' : null },
-      h('img', { src: local(j.icone), alt: copie ? '' : j.nom, width: 104, height: 104, decoding: 'async' })));
-  return cols.filter((c) => c.length).map((c, i) => h('ul', { class: `mur__col mur__col--${i}` }, c.map((j) => item(j, false)), c.map((j) => item(j, true))));
+/* ---------- Double page : grandes fiches couchées et fiches debout en alternance ---------- */
+// 1re fiche (la plus proche de l'objectif) couchée sur toute la largeur, puis deux fiches debout, puis une couchée (visuel de
+// l'autre côté)… Une fiche debout restée seule à la fin passe couchée. Recalculé à chaque filtre.
+function placerAffiches() {
+  for (const zone of $$('#cartes .affiches')) {
+    const vues = [...zone.querySelectorAll('.affiche')].filter((x) => !x.hidden);
+    let couchees = 0;
+    vues.forEach((x, k) => {
+      const cycle = k % 3;
+      if (cycle === 0 || (cycle === 1 && k === vues.length - 1)) {
+        x.dataset.taille = 'large';
+        x.dataset.cote = couchees++ % 2 ? 'fin' : 'debut';
+      } else {
+        x.dataset.taille = 'debout';
+        x.removeAttribute('data-cote');
+      }
+    });
+  }
 }
 
 /* ---------- Filtres de la liste ---------- */
 let filtre = 'tous';
 function filtres(jeux, objectif) {
-  const cat = (j) => (estBientot(j) ? 'bientot' : nbTesteurs(j) >= objectif ? 'complet' : 'test');
-  const n = (f) => jeux.filter((j) => (f === 'web' ? !estBientot(j) && sur(j.web) : f === 'tous' || cat(j) === f)).length;
+  const n = (f) => jeux.filter((j) => (f === 'web' ? !estBientot(j) && sur(j.web) : f === 'tous' || etatDe(j, objectif) === f)).length;
   const defs = [['tous', t('fTous')], ['test', t('fTest')], ['bientot', MOT_BIENTOT()], ['complet', t('complet')], ['web', t('btnWebCourt')]].filter(([f]) => f === 'tous' || n(f) > 0);
   if (!defs.some(([f]) => f === filtre)) filtre = 'tous';
   const zone = $('#filtres');
   zone.hidden = defs.length < 3;
   zone.setAttribute('aria-label', t('fFiltres'));
   zone.replaceChildren(...defs.map(([f, nom]) => {
-    const b = h('button', { type: 'button', class: 'filtre', 'aria-pressed': String(f === filtre), 'data-f': f }, nom);
-    b.addEventListener('click', () => { filtre = f; $$('.filtre').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === filtre))); appliquerFiltre(); });
+    const b = h('button', { type: 'button', class: 'filtre', 'aria-pressed': String(f === filtre), 'data-f': f }, h('span', {}, nom), h('span', { class: 'filtre__n', 'aria-hidden': 'true', dir: 'ltr' }, String(n(f))));
+    b.addEventListener('click', () => {
+      filtre = f;
+      $$('.filtre').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === filtre)));
+      appliquerFiltre();
+      b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    });
     return b;
   }));
   appliquerFiltre();
@@ -333,42 +427,84 @@ function filtres(jeux, objectif) {
 function appliquerFiltre() {
   const zone = $('#cartes');
   zone.classList.toggle('cartes--filtre', filtre !== 'tous');
-  [...zone.children].forEach((c) => {
-    if (c.classList.contains('cartes__separateur')) { c.hidden = filtre !== 'tous'; return; }
+  zone.querySelectorAll('.carte').forEach((c) => {
     if (!c.dataset.etat) return;
     c.hidden = !(filtre === 'tous' || c.dataset.etat === filtre || (filtre === 'web' && c.dataset.web === '1'));
   });
+  // Les vedettes et chaque groupe disparaissent s'ils n'ont plus rien à montrer ; les onglets suivent les diapositives visibles.
+  const v = zone.querySelector('.vedettes');
+  if (v) {
+    const diapos = [...v.querySelectorAll('.carte')];
+    const visibles = diapos.filter((d) => !d.hidden);
+    v.hidden = !visibles.length;
+    v.querySelectorAll('.vedettes__nom').forEach((b, k) => { b.hidden = !!diapos[k]?.hidden; });
+    v.querySelector('.vedettes__nav').hidden = visibles.length < 2;
+    v.querySelector('.defile').scrollLeft = 0;
+  }
+  zone.querySelectorAll('.groupe').forEach((g) => { g.hidden = !g.querySelector('.carte:not([hidden])'); });
+  placerAffiches();
 }
 
-// « Devenir testeur » et « Installer » sur une carte cochent l'étape correspondante.
+// « Devenir testeur » et « Installer » sur une fiche cochent l'étape correspondante.
 $('#cartes').addEventListener('click', (e) => {
   const a = e.target.closest('a[data-etape]');
   if (a) marquer(a.dataset.etape);
 });
 
+/** Planche d'ouverture : chaque case porte le nom de son jeu et mène à sa fiche ; un jeu masqué ou absent de jeux.json disparaît. */
+function majScene(tous) {
+  const parSlug = new Map(tous.map((j) => [slug(j), j]));
+  $$('.case[data-jeu]').forEach((f) => {
+    const j = parSlug.get(f.dataset.jeu);
+    f.hidden = !j;
+    f.querySelector('.case__nom').textContent = j ? j.nom : '';
+  });
+  $$('.planche__rang').forEach((r) => {
+    const n = r.querySelectorAll('.case:not([hidden])').length;
+    r.hidden = !n;
+    r.classList.toggle('planche__rang--seul', n === 1);
+  });
+}
+
 function afficher() {
   if (!donnees) return;
   const objectif = Number(donnees.objectif) || 12;
-  // "masque": true dans jeux.json = le jeu n'est affiché nulle part (carte, icône du haut, compteur).
+  // "masque": true dans jeux.json = le jeu n'est affiché nulle part (fiche, planche du haut, compteur).
   const jeux = trier((Array.isArray(donnees.jeux) ? donnees.jeux : []).filter((j) => j && j.masque !== true), objectif);
   const prod = Array.isArray(donnees.production) ? donnees.production : [];
   $('#cartes-prod').replaceChildren(...prod.map(carteProd));
   $('#prod').hidden = !prod.length;
-  const cartes = jeux.map((j, i) => carte(j, i, objectif));
-  // Séparateur avant les jeux complets (en bas de liste), seulement s'il y a aussi des jeux à compléter.
-  // Les vedettes (en tête, quel que soit leur état) et les jeux « Bientôt » ne comptent pas pour ce séparateur.
-  const premierComplet = jeux.findIndex((j) => j.vedette !== true && !estBientot(j) && nbTesteurs(j) >= objectif);
-  if (premierComplet > 0) cartes.splice(premierComplet, 0, h('p', { class: 'cartes__separateur' }, trophee(), t('complet')));
-  $('#cartes').replaceChildren(...cartes);
+  // Les vedettes sont en tête de liste (tri) ; le reste se répartit en groupes : à tester (double page), bientôt, complets (lignes).
+  const nbVedettes = jeux.findIndex((j) => j.vedette !== true);
+  const coupe = nbVedettes < 0 ? jeux.length : nbVedettes;
+  const diapos = jeux.slice(0, coupe).map((j, i) => diapo(j, i, objectif));
+  const reste = jeux.slice(coupe);
+  const groupe = (classe, titre, conteneur, liste) => (liste.length
+    ? h('div', { class: `groupe groupe--${classe}` }, h('p', { class: 'cartes__separateur' }, ...titre), h('div', { class: conteneur }, liste))
+    : null);
+  const aTester = reste.filter((j) => etatDe(j, objectif) === 'test');
+  const bientot = reste.filter((j) => etatDe(j, objectif) === 'bientot');
+  const complets = reste.filter((j) => etatDe(j, objectif) === 'complet');
+  let k = coupe;
+  const fiches = (liste, f) => liste.map((j) => f(j, k++, objectif));
+  $('#cartes').replaceChildren(...[
+    diapos.length ? carrousel(diapos) : null,
+    groupe('test', [t('fTest'), h('span', { class: 'filtre__n', dir: 'ltr' }, String(aTester.length))], 'affiches', fiches(aTester, affiche)),
+    groupe('bientot', [MOT_BIENTOT()], 'lignes', fiches(bientot, ligne)),
+    groupe('complet', [trophee(), t('complet')], 'lignes', fiches(complets, ligne)),
+  ].filter(Boolean));
   $('#cartes').removeAttribute('aria-busy');
   filtres(jeux, objectif);
-  $$('#cartes .reveal, #cartes-prod .reveal').forEach(reveler);
-  $('#hero-jeux').replaceChildren(...murIcones([...prod, ...jeux]));
+  majScene([...prod, ...jeux]);
   // Dès qu'un lien iPhone est rempli dans jeux.json, la FAQ cesse de dire « pas d'iPhone ».
   $('#r2').innerHTML = ([...prod, ...jeux].some((j) => sur(j.iphone)) ? t('r2i', { iphone: t('btnIphone'), web: t('btnWebCourt') }) : t('r2'));
   $('#maj').textContent = texteMaj(donnees.maj);
-  // Nombre de jeux réellement en test : calculé (ni masqués, ni « Bientôt »).
-  $('#nb-jeux').textContent = String(jeux.filter((j) => !estBientot(j)).length);
+  $('#nb-objectif').textContent = String(objectif);
+  // Étape « Deviens testeur » : les icônes des jeux les plus proches de l'objectif, chacune mène à sa fiche.
+  const raccourcis = aTester.filter((j) => local(j.icone) && idCarte(j)).slice(0, 5)
+    .map((j) => h('a', { class: 'raccourci', href: `#${idCarte(j)}` }, h('img', { src: local(j.icone), alt: j.nom, width: 52, height: 52, loading: 'lazy', decoding: 'async' })));
+  $('#raccourcis').replaceChildren(...raccourcis);
+  $('#raccourcis').hidden = !raccourcis.length;
   majEtapes();
 }
 
@@ -438,6 +574,6 @@ textes
 function chargerDonnees(jeux, compteurs) {
   Promise.all([jeux, compteurs])
     .then(([d, c]) => textes.catch(() => null).then(() => { donnees = fusionnerCompteurs(d, c); afficher(); }))
-    .catch(() => textes.catch(() => null).then(erreur));
+    .catch((e) => { console.error(e); return textes.catch(() => null).then(erreur); });
 }
 chargerDonnees(window.__jeux || json('jeux.json'), (window.__compteurs || json('compteurs.json')).catch(() => null));
