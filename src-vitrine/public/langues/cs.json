@@ -68,5 +68,10 @@
   "r3": "Google vyžaduje aspoň 12 testerů, kteří mají hru nainstalovanou 14 dní v kuse, než nám ji dovolí vydat. Nemusíš hrát hodiny: občas ji otevři a hlavně ji neodinstaluj.",
   "pied1": "Díky, moc nám pomáháš.",
   "pied2": "Nějaký problém? Stačí odpovědět na zprávu s tímhle odkazem.",
-  "pied3": "Ochrana soukromí v našich hrách"
+  "pied3": "Ochrana soukromí v našich hrách",
+  "fTous": "Vše",
+  "fTest": "K testování",
+  "fFiltres": "Filtrovat hry",
+  "btnIphone": "Na iPhonu",
+  "r2i": "Klepni na kartě hry na „{iphone}“, abys ji měl na iPhonu, nebo na „{web}“, abys hrál hned."
 }

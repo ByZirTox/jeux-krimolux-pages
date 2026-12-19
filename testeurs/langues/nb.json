@@ -68,5 +68,10 @@
   "r3": "Google krever minst 12 testere som har spillet installert 14 dager på rad før vi får publisere det. Du trenger ikke spille i timevis: åpne det innimellom, og aller viktigst, ikke avinstaller det.",
   "pied1": "Takk, du hjelper oss masse.",
   "pied2": "Et problem? Bare svar på meldingen der du fant denne lenken.",
-  "pied3": "Personvern i spillene våre"
+  "pied3": "Personvern i spillene våre",
+  "fTous": "Alle",
+  "fTest": "Til testing",
+  "fFiltres": "Filtrer spillene",
+  "btnIphone": "På iPhone",
+  "r2i": "Trykk på «{iphone}» på spillets kort for å få det på iPhone, eller «{web}» for å spille med en gang."
 }

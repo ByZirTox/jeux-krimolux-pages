@@ -68,5 +68,10 @@
   "r3": "Google vaatii vähintään 12 testaajaa, jotka pitävät pelin asennettuna 14 päivää putkeen, ennen kuin saamme julkaista sen. Tunteja ei tarvitse pelata: avaa peli silloin tällöin, äläkä missään nimessä poista sitä.",
   "pied1": "Kiitos, autat meitä todella paljon.",
   "pied2": "Ongelmia? Vastaa vain viestiin, josta löysit tämän linkin.",
-  "pied3": "Pelien tietosuoja"
+  "pied3": "Pelien tietosuoja",
+  "fTous": "Kaikki",
+  "fTest": "Testattavat",
+  "fFiltres": "Suodata pelit",
+  "btnIphone": "iPhonella",
+  "r2i": "Napauta pelin kortissa “{iphone}”, jos haluat sen iPhonelle, tai “{web}”, jos haluat pelata heti."
 }

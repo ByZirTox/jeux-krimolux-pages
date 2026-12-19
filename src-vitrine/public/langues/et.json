@@ -68,5 +68,10 @@
   "r3": "Google nõuab vähemalt 12 testijat, kes hoiavad mängu 14 päeva järjest installitud, enne kui saame selle avaldada. Tundide kaupa pole vaja mängida: ava seda aeg-ajalt ja ära seda mingil juhul desinstalli.",
   "pied1": "Aitäh, sa aitad meid väga.",
   "pied2": "Probleem? Vasta lihtsalt sõnumile, kust selle lingi leidsid.",
-  "pied3": "Meie mängude privaatsus"
+  "pied3": "Meie mängude privaatsus",
+  "fTous": "Kõik",
+  "fTest": "Testimiseks",
+  "fFiltres": "Filtreeri mänge",
+  "btnIphone": "iPhone’is",
+  "r2i": "Puuduta mängu kaardil „{iphone}”, et saada see iPhone’i, või „{web}”, et kohe mängida."
 }

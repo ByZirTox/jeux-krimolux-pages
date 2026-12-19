@@ -68,5 +68,10 @@
   "r3": "Google demana com a mínim 12 testers que tinguin el joc instal·lat 14 dies seguits abans de deixar-nos publicar-lo. No cal jugar-hi hores: obre’l de tant en tant i, sobretot, no el desinstal·lis.",
   "pied1": "Gràcies, ens ajudes moltíssim.",
   "pied2": "Algun problema? Només cal que responguis al missatge on has trobat aquest enllaç.",
-  "pied3": "Privadesa dels nostres jocs"
+  "pied3": "Privadesa dels nostres jocs",
+  "fTous": "Tots",
+  "fTest": "Per provar",
+  "fFiltres": "Filtra els jocs",
+  "btnIphone": "A l’iPhone",
+  "r2i": "Toca «{iphone}» a la targeta d’un joc per tenir-lo a l’iPhone, o «{web}» per jugar ara mateix."
 }

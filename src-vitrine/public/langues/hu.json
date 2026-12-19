@@ -68,5 +68,10 @@
   "r3": "A Google legalább 12 tesztelőt kér, akiknél 14 egymást követő napig telepítve marad a játék, csak utána adhatjuk ki. Nem kell órákig játszanod: néha nyisd meg, és ami a legfontosabb, ne töröld.",
   "pied1": "Köszönjük, nagyon sokat segítesz.",
   "pied2": "Gond van? Csak válaszolj arra az üzenetre, amelyben ezt a linket találtad.",
-  "pied3": "Játékaink adatvédelme"
+  "pied3": "Játékaink adatvédelme",
+  "fTous": "Mind",
+  "fTest": "Tesztelhető",
+  "fFiltres": "Játékok szűrése",
+  "btnIphone": "iPhone-on",
+  "r2i": "Koppints a játék kártyáján a „{iphone}” gombra, hogy iPhone-on megkapd, vagy a „{web}” gombra, hogy rögtön játssz."
 }

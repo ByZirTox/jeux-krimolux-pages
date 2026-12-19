@@ -70,24 +70,25 @@ const serveur = createServer(async (req, res) => {
 await new Promise((r) => serveur.listen(4173, '127.0.0.1', r));
 const BASE = 'http://127.0.0.1:4173';
 
-// Liens attendus (inchangés depuis la v1) : nom, paquet, web, compteur — dans l'ordre d'AFFICHAGE
-// (jeux qui cherchent encore des testeurs d'abord, du plus proche de 12 au plus loin, puis les complets).
-// Compteurs du 17/11 ; à mettre à jour avec jeux.json.
-const ATTENDU = [
-  ['Casino Bylux', 'com.krimolux.casinobylux', 'https://casino.dragonnet.online/', '11/12'],
-  ['Abyss Angler', 'com.krimolux.pecheurabysses', 'https://abyss.dragonnet.online/', '9/12'],
-  ['Last Bastion', 'com.krimolux.dernierbastion', 'https://bastion.dragonnet.online/', '7/12'],
-  ['Évasion Idle', 'com.krimolux.evasionidle', 'https://evasion.dragonnet.online/', '6/12'],
-  ['Moka & Minou', 'com.krimolux.mokaminou', 'https://moka.dragonnet.online/', '6/12'],
-  ['Gunlight', 'com.krimolux.gunlight', 'https://gunlight.dragonnet.online/', '5/12'],
-  ['Village Bazaar', 'com.krimolux.villagebazaar', 'https://bazaar.dragonnet.online/', '5/12'],
-  ['Lockdown: Extraction', 'com.byzirtox.lockdown', 'https://lockdown.dragonnet.online/', '12/12'],
-];
+// Cartes attendues : calculées depuis jeux.json (+ compteurs.json s'il existe) avec les règles d'affichage documentées
+// (vedettes, puis jeux qui cherchent des testeurs du plus proche au plus loin, puis « Bientôt », puis complets ; masqués absents).
+// Les liens, eux, sont contrôlés contre la forme attendue de Google Play et contre jeux.json.
+const OBJ = Number(jeuxJson.objectif) || 12;
+const compteursJson = (() => { try { return JSON.parse(readFileSync(join(RACINE, 'testeurs', 'compteurs.json'), 'utf8')); } catch { return null; } })();
+function attendues(surcharge = null) {
+  const src = surcharge || compteursJson;
+  const n = (j) => { const v = src?.testeurs?.[j.paquet]; return Number.isInteger(v) && v >= 0 && v <= 500 ? v : Math.max(0, Number(j.testeurs) || 0); };
+  const rang = (j) => (j.vedette === true ? 0 : j.bientot === true ? 2 : n(j) >= OBJ ? 3 : 1);
+  return jeuxJson.jeux.filter((j) => j.masque !== true).map((j, i) => ({ j, i, c: n(j) }))
+    .sort((a, b) => (rang(a.j) - rang(b.j)) || (rang(a.j) === 1 && a.c !== b.c ? b.c - a.c : 0) || a.i - b.i)
+    .map(({ j, c }) => ({ nom: j.nom, pkg: j.paquet, web: j.web || null, bientot: j.bientot === true, iphone: j.iphone || '', compteur: `${c}/${OBJ}`, complet: c >= OBJ }));
+}
+const ATTENDU = attendues();
 
 const navigateur = await chromium.launch();
 
 /** Ouvre la page ; options : groupe (URL injectée dans jeux.json), lang (?lang=), locale du navigateur. */
-async function ouvrir({ l, h, locale = 'en-US', lang = null, groupe = null, stockage = null, compteurs = null }) {
+async function ouvrir({ l, h, locale = 'en-US', lang = null, groupe = null, stockage = null, compteurs = null, modifJeux = null }) {
   const mobile = l < 800;
   // Échelle 1 : même mise en page qu'en 2×, mais captures pleine page 4× plus légères (machine partagée).
   const ctx = await navigateur.newContext({ viewport: { width: l, height: h }, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, locale });
@@ -101,10 +102,11 @@ async function ouvrir({ l, h, locale = 'en-US', lang = null, groupe = null, stoc
   page.on('requestfailed', (r) => erreurs.push('requête échouée: ' + r.url()));
   page.on('request', (r) => { if (!r.url().startsWith(BASE) && !r.url().startsWith('data:')) tiers.push(r.url()); });
   await page.route((u) => !u.href.startsWith(BASE) && !u.href.startsWith('data:'), (r) => r.abort());
-  if (groupe !== null) {
+  if (groupe !== null || modifJeux) {
     await page.route('**/jeux.json', async (r) => {
       const d = JSON.parse(readFileSync(join(RACINE, 'testeurs', 'jeux.json'), 'utf8'));
-      d.groupe = groupe;
+      if (groupe !== null) d.groupe = groupe;
+      if (modifJeux) modifJeux(d);
       await r.fulfill({ contentType: 'application/json', body: JSON.stringify(d) });
     });
   }
@@ -116,7 +118,7 @@ async function ouvrir({ l, h, locale = 'en-US', lang = null, groupe = null, stoc
   await page.waitForSelector('#cartes .carte:not(.carte--fantome)');
   await page.waitForFunction(() => !document.documentElement.classList.contains('attente'));
   // Les cartes hors écran ont un rendu différé (content-visibility) : on force leur calcul pour mesurer.
-  await page.addStyleTag({ content: '.carte, .faq, .pied { content-visibility: visible !important; }' });
+  await page.addStyleTag({ content: '.faq, .pied { content-visibility: visible !important; } .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }' });
   return { ctx, page, erreurs, tiers };
 }
 
@@ -125,7 +127,7 @@ async function mesurer(page) {
     const doc = document.documentElement;
     const visibles = (e) => { const r = e.getBoundingClientRect(); return r.width && r.height && getComputedStyle(e).visibility !== 'hidden'; };
     const deborde = [...document.querySelectorAll('body *')].filter((e) => {
-      if (!visibles(e) || e.closest('.hero__grille, .carte__fond-icone, .saut, .vh') || e.classList.contains('vh')) return false;
+      if (!visibles(e) || e.closest('.mur, .hero__fond, .saut, .vh') || e.classList.contains('vh')) return false;
       const r = e.getBoundingClientRect();
       return r.right > doc.clientWidth + 1 || r.left < -1;
     }).map((e) => `${e.tagName.toLowerCase()}.${e.className}`).slice(0, 5);
@@ -140,8 +142,11 @@ async function mesurer(page) {
       complet: c.classList.contains('carte--complet'),
       une: c.classList.contains('carte--une'),
       web: c.querySelector('.btn--web')?.href || null,
-      compteur: c.querySelector('.compteur__nb b').textContent,
-      jauge: c.querySelector('.jauge').getAttribute('aria-valuenow'),
+      compteur: c.querySelector('.compteur__nb b')?.textContent || null,
+      jauge: c.querySelector('.jauge')?.getAttribute('aria-valuenow') || null,
+      bientot: c.classList.contains('carte--bientot'),
+      iphone: c.querySelector('.btn--iphone')?.href || null,
+      cache: c.hidden,
     }));
     const prod = [...document.querySelectorAll('#cartes-prod .carte')].map((c) => ({
       nom: c.querySelector('.carte__nom').textContent,
@@ -151,11 +156,12 @@ async function mesurer(page) {
     }));
     const prodAvant = !!document.querySelector('#prod:not([hidden])') && document.querySelector('#prod').compareDocumentPosition(document.querySelector('#jeux')) & Node.DOCUMENT_POSITION_FOLLOWING;
     const etapes = [...document.querySelectorAll('.etape')].filter((e) => !e.hidden).map((e) => e.dataset.etape + ':' + e.querySelector('.etape__num').textContent);
+    const svgDecor = [...document.querySelectorAll('svg')].filter((v) => !v.closest('.coche')).length;
     const imgsSansAlt = [...document.querySelectorAll('img')].filter((i) => !i.hasAttribute('alt')).length;
     const imgsCassees = [...document.querySelectorAll('img')].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src);
     // Texte réellement présent (y compris le contenu replié des <details>).
     const texte = document.body.textContent.replace(/\s+/g, ' ');
-    return { scrollW: doc.scrollWidth, clientW: doc.clientWidth, deborde, coupe, petits, cartes, prod, prodAvant: !!prodAvant, etapes, imgsSansAlt, imgsCassees, texte, maj: document.getElementById('maj').textContent, lang: doc.lang, dir: doc.dir, titre: document.title, progres: document.getElementById('progres-txt').textContent };
+    return { scrollW: doc.scrollWidth, clientW: doc.clientWidth, deborde, coupe, petits, cartes, prod, prodAvant: !!prodAvant, etapes, imgsSansAlt, imgsCassees, svgDecor, filtres: [...document.querySelectorAll('.filtre')].map((b) => b.dataset.f + (b.getAttribute('aria-pressed') === 'true' ? '*' : '')).join(','), r2: document.getElementById('r2').textContent, texte, maj: document.getElementById('maj').textContent, lang: doc.lang, dir: doc.dir, titre: document.title, progres: document.getElementById('progres-txt').textContent };
   });
 }
 
@@ -198,17 +204,24 @@ for (const [locale, suffixe] of [['fr-FR', 'fr'], ['en-US', 'en']]) {
     controlerFr(res, suffixe);
     if (res.imgsSansAlt || res.imgsCassees.length) ko(`images : ${res.imgsSansAlt} sans alt, cassées : ${res.imgsCassees.join(', ')}`);
     if (res.cartes.length !== ATTENDU.length) ko(`${res.cartes.length} cartes au lieu de ${ATTENDU.length}`);
-    ATTENDU.forEach(([n, pkg, web, cpt], i) => {
+    ATTENDU.forEach((a, i) => {
       const c = res.cartes[i];
-      if (!c || c.nom !== n) return ko(`carte ${i + 1} : ${c?.nom} au lieu de ${n}`);
-      if (c.inscription !== `https://play.google.com/apps/testing/${pkg}`) ko(`${n} : lien d'inscription ${c.inscription}`);
-      if (c.play !== `https://play.google.com/store/apps/details?id=${pkg}`) ko(`${n} : lien Play ${c.play}`);
-      if (c.web !== web) ko(`${n} : lien web ${c.web}`);
-      if (c.compteur !== cpt) ko(`${n} : compteur ${c.compteur} au lieu de ${cpt}`);
-      const complet = cpt === '12/12';
-      if (c.complet !== complet || c.principal !== (complet ? 'installe' : 'testeur')) ko(`${n} : complet=${c.complet}, bouton plein=${c.principal}`);
-      if (c.une !== (i === 0)) ko(`${n} : mise en avant ${c.une}`);
+      if (!c || c.nom !== a.nom) return ko(`carte ${i + 1} : ${c?.nom} au lieu de ${a.nom}`);
+      if (a.bientot) {
+        if (!c.bientot || c.inscription || c.play || c.web || c.compteur) ko(`${a.nom} : une carte « Bientôt » ne doit avoir ni lien ni compteur`);
+        return;
+      }
+      if (c.inscription !== `https://play.google.com/apps/testing/${a.pkg}`) ko(`${a.nom} : lien d'inscription ${c.inscription}`);
+      if (c.play !== `https://play.google.com/store/apps/details?id=${a.pkg}`) ko(`${a.nom} : lien Play ${c.play}`);
+      if (c.web !== a.web) ko(`${a.nom} : lien web ${c.web} au lieu de ${a.web}`);
+      if (c.compteur !== a.compteur) ko(`${a.nom} : compteur ${c.compteur} au lieu de ${a.compteur}`);
+      if (c.complet !== a.complet || c.principal !== (a.complet ? 'installe' : 'testeur')) ko(`${a.nom} : complet=${c.complet}, bouton plein=${c.principal}`);
+      if ((c.iphone || '') !== (a.iphone || '')) ko(`${a.nom} : bouton iPhone ${c.iphone} au lieu de ${a.iphone || 'absent'}`);
     });
+    if (res.cartes[0]?.une !== true || res.cartes.slice(1).some((c) => c.une)) ko('mise en avant : seule la 1re carte doit être « une »');
+    if (/Casino/i.test(res.texte)) ko('le jeu masqué (Casino) apparaît dans la page');
+    if (res.svgDecor) ko(`${res.svgDecor} dessin(s) SVG hors coche : les pictos doivent être de vraies images`);
+    if (/\p{Extended_Pictographic}/u.test(res.texte.replace(/[\u2713\u2192\u00a9]/g, ''))) ko('emoji affiché dans la page');
     const dn = res.prod[0];
     if (!dn || dn.nom !== 'Dragonnet' || dn.play !== 'https://play.google.com/store/apps/details?id=com.krimolux.dragonnet' || dn.web !== 'https://dragonnet.online/' || dn.compteur) ko(`carte production Dragonnet incorrecte : ${JSON.stringify(dn)}`);
     if (!res.prodAvant) ko('la section « en production » n’est pas au-dessus des jeux en test');
@@ -230,9 +243,9 @@ console.log('\ncompteurs.json');
   const c = { maj, testeurs: { 'com.krimolux.villagebazaar': 12, 'com.krimolux.gunlight': 10, 'com.krimolux.casinobylux': 'x', 'com.byzirtox.lockdown': 999 } };
   const { ctx, page, erreurs } = await ouvrir({ l: 390, h: 844, locale: 'fr-FR', compteurs: c });
   const res = await mesurer(page);
-  const ordre = res.cartes.map((x) => `${x.nom} ${x.compteur}`).join(', ');
-  const attendu = 'Casino Bylux 11/12, Gunlight 10/12, Abyss Angler 9/12, Last Bastion 7/12, Évasion Idle 6/12, Moka & Minou 6/12, Lockdown: Extraction 12/12, Village Bazaar 12/12';
-  if (ordre !== attendu) ko(`ordre avec compteurs.json : ${ordre}`);
+  const ordre = res.cartes.filter((x) => !x.bientot).map((x) => `${x.nom} ${x.compteur}`).join(', ');
+  const attendu = attendues(c).filter((x) => !x.bientot).map((x) => `${x.nom} ${x.compteur}`).join(', ');
+  if (ordre !== attendu) ko(`ordre avec compteurs.json : ${ordre} au lieu de ${attendu}`);
   if (!res.maj) ko('date de compteurs.json non affichée');
   if (erreurs.length) ko('console : ' + erreurs.join(' | '));
   if (!echecs) ok(`compteurs.json fusionné et retrié (valeurs invalides ignorées) · ${res.maj}`);
@@ -254,7 +267,7 @@ console.log('\nParcours en 4 étapes (groupe renseigné) + mémorisation');
   await page.locator('.etape[data-etape="avis"] .coche').click();
   // « Devenir testeur » sur une carte coche l'étape 2 (on bloque l'ouverture du lien externe).
   await ctx.route('https://play.google.com/**', (r) => r.abort());
-  await page.locator('#cartes .carte').nth(1).locator('a[data-etape="testeur"]').click();
+  await page.locator('#cartes .carte a[data-etape="testeur"]').first().click();
   await page.waitForTimeout(300);
   for (const p of ctx.pages()) if (p !== page) await p.close();
   res = await mesurer(page);
@@ -283,6 +296,55 @@ console.log('\nParcours en 4 étapes (groupe renseigné) + mémorisation');
   await page.locator('.etape[data-etape="testeur"] .coche').click();
   if (erreurs.length) ko('localStorage corrompu : ' + erreurs.join(' | ')); else ok('localStorage corrompu toléré');
   await ctx.close();
+}
+
+/* --- 2b bis. Filtres de la liste et bouton iPhone (masqué tant que le lien est vide) --- */
+console.log('\nFiltres et lien iPhone');
+{
+  const { ctx, page, erreurs } = await ouvrir({ l: 1280, h: 800, locale: 'fr-FR' });
+  const res0 = await mesurer(page);
+  if (!res0.filtres.startsWith('tous*')) ko(`filtres : ${res0.filtres}`);
+  if (res0.cartes.some((c) => c.iphone)) ko('un bouton iPhone est affiché alors que les liens sont vides');
+  if (await page.locator('.btn--iphone').count()) ko('bouton iPhone présent sans lien');
+  const attendusParFiltre = {
+    test: ATTENDU.filter((a) => !a.bientot && !a.complet).length,
+    bientot: ATTENDU.filter((a) => a.bientot).length,
+    complet: ATTENDU.filter((a) => a.complet && !a.bientot).length,
+    web: ATTENDU.filter((a) => !a.bientot && a.web).length,
+  };
+  for (const [f, n] of Object.entries(attendusParFiltre)) {
+    if (!n) continue;
+    await page.click(`.filtre[data-f="${f}"]`);
+    const vus = await page.$$eval('#cartes .carte', (l) => l.filter((c) => !c.hidden).map((c) => ({ e: c.dataset.etat, w: c.dataset.web })));
+    const bon = vus.length === n && vus.every((v) => (f === 'web' ? v.w === '1' : v.e === f));
+    if (!bon) ko(`filtre « ${f} » : ${vus.length} cartes au lieu de ${n}`);
+  }
+  await page.click('.filtre[data-f="tous"]');
+  if ((await page.$$eval('#cartes .carte', (l) => l.filter((c) => !c.hidden).length)) !== ATTENDU.length) ko('« Tous » ne ré-affiche pas toutes les cartes');
+  const sans = res0.r2;
+  await ctx.close();
+  const o = await ouvrir({
+    l: 390, h: 844, locale: 'fr-FR',
+    modifJeux: (d) => {
+      d.production[0].iphone = 'https://apps.apple.com/app/id0000000000';
+      d.jeux.find((j) => j.nom === 'Moka & Minou').iphone = 'https://testflight.apple.com/join/ABCDEFGH';
+      d.jeux.find((j) => j.nom === 'Gunlight').iphone = 'http://exemple.invalide/pas-https';
+      d.jeux.find((j) => j.nom === 'Abyss Angler').iphone = 'javascript:alert(1)';
+    },
+  });
+  const res = await mesurer(o.page);
+  const avec = res.cartes.filter((c) => c.iphone).map((c) => `${c.nom}=${c.iphone}`);
+  if (avec.length !== 1 || !avec[0].startsWith('Moka & Minou=https://testflight.apple.com/')) ko(`liens iPhone sur les cartes : ${avec.join(' ; ') || 'aucun'}`);
+  if (res.prod.length !== 1 || !(await o.page.locator('#cartes-prod .btn--iphone[href^="https://apps.apple.com/"]').count())) ko('bouton iPhone de la carte « en production » absent');
+  const noms = await o.page.$$eval('.btn--iphone small', (l) => l.map((x) => x.textContent).join(','));
+  if (noms !== 'App Store,TestFlight') ko(`sous-titres iPhone : ${noms}`);
+  if (res.r2 === sans || !res.r2.includes('Sur iPhone')) ko(`la FAQ iPhone ne change pas quand un lien iPhone existe : « ${res.r2} »`);
+  if (res.svgDecor) ko('SVG décoratif avec le bouton iPhone');
+  controlerMise(res, 'avec liens iPhone 390 :');
+  await o.page.screenshot({ path: join(SORTIE, 'iphone-liens-390-fr.png'), fullPage: false });
+  if (o.erreurs.length || erreurs.length) ko('console : ' + [...o.erreurs, ...erreurs].join(' | '));
+  if (!echecs) ok('filtres Tous / À tester / Bientôt / Complets / Web ; bouton iPhone seulement si lien https rempli (App Store / TestFlight) ; FAQ adaptée');
+  await o.ctx.close();
 }
 
 /* --- 2c. Toutes les langues : clés affichées, pas de français, pas de débordement (360 px), RTL --- */

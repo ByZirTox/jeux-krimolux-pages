@@ -68,5 +68,10 @@
   "r3": "Google wil minstens 12 testers die de game 14 dagen achter elkaar geïnstalleerd houden voordat we hem mogen publiceren. Je hoeft er geen uren op te spelen: open hem af en toe en verwijder hem vooral niet.",
   "pied1": "Bedankt, je helpt ons enorm.",
   "pied2": "Een probleem? Reageer gewoon op het bericht waarin je deze link vond.",
-  "pied3": "Privacy van onze games"
+  "pied3": "Privacy van onze games",
+  "fTous": "Alle",
+  "fTest": "Om te testen",
+  "fFiltres": "Spellen filteren",
+  "btnIphone": "Op iPhone",
+  "r2i": "Tik op de kaart van een spel op “{iphone}” om het op je iPhone te krijgen, of op “{web}” om meteen te spelen."
 }

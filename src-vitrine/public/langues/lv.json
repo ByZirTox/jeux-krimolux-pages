@@ -68,5 +68,10 @@
   "r3": "Google pieprasa vismaz 12 testētājus, kuri patur spēli instalētu 14 dienas pēc kārtas, pirms mēs to drīkstam publicēt. Nav jāspēlē stundām ilgi: ik pa laikam to atver un, galvenais, neatinstalē.",
   "pied1": "Paldies, tu mums ļoti palīdzi.",
   "pied2": "Radās problēma? Vienkārši atbildi uz ziņu, kurā atradi šo saiti.",
-  "pied3": "Mūsu spēļu privātums"
+  "pied3": "Mūsu spēļu privātums",
+  "fTous": "Visas",
+  "fTest": "Testēšanai",
+  "fFiltres": "Filtrēt spēles",
+  "btnIphone": "Uz iPhone",
+  "r2i": "Pieskaries “{iphone}” spēles kartītē, lai to iegūtu iPhone, vai “{web}”, lai spēlētu uzreiz."
 }

@@ -68,5 +68,10 @@
   "r3": "Kailangan ng Google ng hindi bababa sa 12 tester na naka-install ang laro nang 14 na sunod-sunod na araw bago namin ito mailabas. Hindi kailangang maglaro nang ilang oras: buksan lang paminsan-minsan, at higit sa lahat, huwag itong i-uninstall.",
   "pied1": "Salamat, malaking tulong ka sa amin.",
   "pied2": "May problema? I-reply lang sa message kung saan mo nakita ang link na ito.",
-  "pied3": "Privacy ng mga laro namin"
+  "pied3": "Privacy ng mga laro namin",
+  "fTous": "Lahat",
+  "fTest": "Susubukan",
+  "fFiltres": "I-filter ang mga laro",
+  "btnIphone": "Sa iPhone",
+  "r2i": "I-tap ang “{iphone}” sa card ng laro para makuha ito sa iPhone, o ang “{web}” para maglaro agad."
 }
