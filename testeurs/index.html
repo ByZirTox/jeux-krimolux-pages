@@ -1,235 +1,896 @@
 <!doctype html>
-<html lang="en" data-teinte="or">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bylux Studio · Become a tester</title>
-<meta name="description" content="Play Bylux Studio's mobile games before anyone else: join the closed test on Google Play.">
+<title>Bylux Studio : deviens testeur</title>
+<meta name="description" content="Teste les jeux mobiles de Bylux Studio avant leur sortie. Deux gestes sur Google Play, avec ton compte Google.">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bylux Studio">
-<meta property="og:url" content="https://byzirtox.github.io/jeux-krimolux-pages/testeurs/">
-<meta property="og:title" content="Bylux Studio · Become a tester">
-<meta property="og:description" content="Play Bylux Studio's mobile games before anyone else: join the closed test on Google Play.">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0d0b09">
+<meta property="og:title" content="Bylux Studio : deviens testeur">
+<meta property="og:description" content="Teste les jeux mobiles de Bylux Studio avant leur sortie. Deux gestes sur Google Play, avec ton compte Google.">
+<!-- Image du lien partagé (WhatsApp, Discord, Snapchat) : adresse absolue obligatoire, une seule pour toute la page. -->
+<meta property="og:image" content="https://byzirtox.github.io/jeux-krimolux-pages/testeurs/images/lockdown-800.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="391">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#173d31">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Cache-Control" content="no-cache">
 <link rel="icon" type="image/webp" href="images/logo-bylux-96.webp">
-<link rel="preload" href="fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="images/lockdown-800.webp" as="image" fetchpriority="high">
-<script>
-  // Langue avant le premier rendu : ?lang=, puis choix mémorisé, puis langues du navigateur, sinon anglais.
-  (function () {
-    var L = ["en","fr","de","es","it","pt-BR","pt-PT","nl","pl","ru","uk","tr","ar","he","fa","ur","hi","bn","ta","id","ms","fil","vi","th","zh-CN","zh-TW","ja","ko","sv","da","nb","fi","cs","sk","hu","ro","el","bg","hr","sr","sl","lt","lv","et","ca","sw"], RTL = ["ar","he","fa","ur"], CPLX = ["ar","he","fa","ur","hi","bn","ta","th","zh-CN","zh-TW","ja","ko"], d = document.documentElement;
-    function norm(c) {
-      c = String(c || '').replace(/_/g, '-').toLowerCase();
-      if (!c) return null;
-      if (/^zh-(tw|hk|mo|hant)/.test(c)) return 'zh-TW';
-      if (/^zh/.test(c)) return 'zh-CN';
-      if (c === 'pt-pt') return 'pt-PT';
-      if (/^pt/.test(c)) return 'pt-BR';
-      var b = c.split('-')[0];
-      b = { no: 'nb', nn: 'nb', iw: 'he', 'in': 'id', tl: 'fil' }[b] || b;
-      return L.indexOf(b) >= 0 ? b : null;
-    }
-    var l = null;
-    try { l = norm(new URLSearchParams(location.search).get('lang')) || norm(localStorage.getItem('bylux-lang')); } catch (e) {}
-    var n = navigator.languages || [navigator.language];
-    for (var i = 0; !l && i < n.length; i++) l = norm(n[i]);
-    l = l || 'en';
-    d.lang = l;
-    d.dir = RTL.indexOf(l) >= 0 ? 'rtl' : 'ltr';
-    d.className = 'js' + (CPLX.indexOf(l) >= 0 ? ' cplx' : '') + (l !== 'en' ? ' attente' : '');
-    // Textes et données partent tout de suite, en parallèle (no-cache : toujours revalidés, sans rebuild).
-    function json(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }); }
-    window.__jeux = json('jeux.json');
-    // Compteurs relevés automatiquement (facultatif) : s'il existe, compteurs.json remplace les compteurs de jeux.json.
-    window.__compteurs = json('compteurs.json').catch(function () { return null; });
-    window.__textes = l === 'en' ? null : json('langues/' + l + '.json');
-    window.__jeux.catch(function () {});
-    if (window.__textes) window.__textes.catch(function () {});
-    // Filet de sécurité : jamais de page blanche si le fichier de langue traîne.
-    setTimeout(function () { d.classList.remove('attente'); }, 2500);
-  })();
-</script>
-  <script type="module" crossorigin src="./assets/index-BE2ubqSl.js"></script>
-  <style>@font-face{font-family:Bricolage;font-style:normal;font-weight:600 800;font-stretch:80% 100%;font-display:swap;src:url(./fonts/bricolage-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Bricolage;font-style:normal;font-weight:600 800;font-stretch:80% 100%;font-display:swap;src:url(./fonts/bricolage-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Bricolage;font-style:normal;font-weight:600 800;font-stretch:80% 100%;font-display:swap;src:url(./fonts/bricolage-vietnamese.woff2)format("woff2");unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:72% 100%;font-display:swap;src:url(./fonts/archivo-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:72% 100%;font-display:swap;src:url(./fonts/archivo-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Archivo;font-style:normal;font-weight:400 800;font-stretch:72% 100%;font-display:swap;src:url(./fonts/archivo-vietnamese.woff2)format("woff2");unicode-range:U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+308-309,U+323,U+329,U+1EA0-1EF9,U+20AB}@font-face{font-family:Archivo Repli;size-adjust:104%;src:local(Arial),local(Helvetica Neue),local(Roboto)}@font-face{font-family:Bricolage Repli;size-adjust:96%;src:local(Arial),local(Helvetica Neue),local(Roboto)}:root{--noir:#090705;--fond:#0e0c0a;--fond-2:#17130f;--fond-3:#211c16;--trait:#ece2d11f;--trait-fort:#ece2d147;--texte:#f1e9db;--texte-2:#c6bcab;--texte-3:#a59b8c;--papier:#ebe2d0;--papier-2:#f6f0e4;--encre:#17120c;--encre-2:#4f4538;--accent:#d6ac5b;--accent-fort:#e8c37c;--accent-encre:#1a1206;--accent-voile:#d6ac5b29;--display:"Bricolage", "Bricolage Repli", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--police:"Archivo", "Archivo Repli", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--gouttiere:clamp(20px, 5vw, 56px);--large:1200px;--ease:cubic-bezier(.2, .7, .1, 1);--biais:26px;--joint:8px}[data-teinte=cuivre]{--accent:#d47c4e;--accent-fort:#e69a71;--accent-encre:#1c0c04;--accent-voile:#d47c4e2b}[data-teinte=menthe]{--accent:#87d4af;--accent-fort:#a8e4c7;--accent-encre:#06170f;--accent-voile:#87d4af26}*,:before,:after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}body{background:var(--fond);color:var(--texte);font:400 1rem/1.55 var(--police);-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;overflow-wrap:break-word;margin:0;font-stretch:100%}img{max-width:100%;height:auto;display:block}a{color:inherit}b,strong{font-weight:650}h1,h2,h3,p{margin:0}button,select{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}.vh{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden;position:absolute!important}.attente [data-t],.attente #progres-txt,.attente main{visibility:hidden}.cplx{--display:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif}.cplx body{line-height:1.75}.cplx *{letter-spacing:0!important;text-transform:none!important}.cadre{width:min(var(--large), 100% - 2 * var(--gouttiere));margin-left:auto;margin-right:auto}.saut{z-index:50;background:var(--accent);color:var(--accent-encre);min-height:48px;padding:12px 16px;font-weight:650;text-decoration:none;position:absolute;top:-80px}.saut:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){left:12px}.saut:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){left:12px}.saut:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){left:12px}.saut:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){right:12px}.saut:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){right:12px}.saut:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){right:12px}.saut:focus{top:12px}.btn{letter-spacing:.005em;text-align:center;cursor:pointer;border:1.5px solid #0000;border-radius:2px;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:.45em;min-width:48px;min-height:48px;padding:.7em 1.2em;font-size:.95rem;font-weight:650;line-height:1.2;text-decoration:none;transition:background-color .2s,border-color .2s,color .2s,transform .15s,box-shadow .15s;display:inline-flex}.btn small{color:var(--texte-3);font-size:.8em;font-weight:500}.btn--principal{background:var(--accent);color:var(--accent-encre)}.btn--principal:hover{background:var(--accent-fort)}.btn--contour{border-color:var(--trait-fort);color:var(--texte)}.btn--contour:hover{border-color:var(--texte-2);background:#ece2d10d}.btn--grand{min-height:56px;padding-left:1.7em;padding-right:1.7em;font-size:1.02rem}.btn--web,.btn--iphone,.btn--off{border:0;justify-content:flex-start;padding-left:0;padding-right:0}.btn--web,.btn--iphone{color:var(--texte)}.btn--web>span:first-child,.btn--iphone>span:first-child{text-decoration:underline;-webkit-text-decoration-color:var(--trait-fort);text-decoration-color:var(--trait-fort);text-underline-offset:.32em;text-decoration-thickness:1px}.btn--web:hover>span:first-child,.btn--iphone:hover>span:first-child{-webkit-text-decoration-color:var(--accent);text-decoration-color:var(--accent)}.btn--web:after,.btn--iphone:after{content:"→";color:var(--accent)}.btn--web:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):after{margin-left:.1em}.btn--web:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):after{margin-left:.1em}.btn--web:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):after{margin-left:.1em}.btn--iphone:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):after{margin-left:.1em}.btn--iphone:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):after{margin-left:.1em}.btn--iphone:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):after{margin-left:.1em}.btn--web:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):after{margin-right:.1em}.btn--web:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):after{margin-right:.1em}.btn--web:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):after{margin-right:.1em}.btn--iphone:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):after{margin-right:.1em}.btn--iphone:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):after{margin-right:.1em}.btn--iphone:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):after{margin-right:.1em}[dir=rtl] .btn--web:after,[dir=rtl] .btn--iphone:after{content:"←"}.btn--off{color:var(--texte-2);cursor:default}.btn--off small{color:var(--texte-2);font-size:.85em;font-style:italic}.lien-suite{min-width:48px;min-height:56px;color:var(--texte);align-items:center;gap:.5em;padding-left:.25em;padding-right:.25em;font-weight:650;text-decoration:none;display:inline-flex}.lien-suite span{border-bottom:1.5px solid var(--trait-fort);padding-bottom:2px;transition:border-color .2s}.lien-suite:hover span{border-color:var(--accent)}.lien-suite:after{content:"→";color:var(--accent)}[dir=rtl] .lien-suite:after{content:"←"}.cartouche{background:var(--accent);color:var(--accent-encre);letter-spacing:.12em;text-transform:uppercase;place-self:start;padding:7px 11px 6px;font-size:.78rem;font-weight:750;line-height:1.25;display:inline-block}.barre{z-index:20;background:var(--noir);border-bottom:1px solid var(--trait);position:-webkit-sticky;position:sticky;top:0}.barre__in{justify-content:space-between;align-items:center;gap:12px;min-height:62px;display:flex}.langue{min-width:0}.marque{min-height:48px;font-family:var(--display);letter-spacing:-.01em;color:var(--texte);align-items:baseline;gap:.5em;padding-top:12px;padding-bottom:12px;font-size:1.3rem;font-weight:800;font-stretch:92%;line-height:1;text-decoration:none;display:inline-flex}.marque span{font-family:var(--police);letter-spacing:.3em;color:var(--accent);font-size:.7rem;font-weight:600}.marque--pied{min-height:0;padding:0;font-size:1.15rem}.langue select{-webkit-appearance:none;-moz-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis;border:1px solid var(--trait-fort);width:100%;max-width:min(240px,46vw);min-height:48px;color:var(--texte);background:0 0;background-image:linear-gradient(45deg, transparent 50%, var(--texte-2) 50%), linear-gradient(135deg, var(--texte-2) 50%, transparent 50%);background-position:calc(100% - 17px) 52%,calc(100% - 12px) 52%;background-repeat:no-repeat;background-size:5px 5px;border-radius:2px;padding:0 2.1em 0 .9em;font-size:.92rem;font-weight:550}[dir=rtl] .langue select{background-position:12px 52%,17px 52%;padding:0 .9em 0 2.1em}.langue select:hover{border-color:var(--texte-2)}.langue option{color:var(--texte);background:#17130f}.ouverture{background:var(--fond);padding-top:0;padding-bottom:max(48px,min(7vw,88px));overflow:hidden}.ouverture__grille{grid-template-columns:minmax(0,1fr);gap:26px;display:grid}.ouverture__texte{grid-template-columns:minmax(0,1fr);align-content:center;gap:20px;display:grid}h1{font-family:var(--display);letter-spacing:-.035em;text-wrap:balance;-webkit-hyphens:manual;hyphens:manual;font-size:max(2.55rem,min(1.45rem + 4.4vw,4.5rem));font-weight:800;font-stretch:86%;line-height:.98}.cplx h1{font-size:max(2rem,min(1.3rem + 3.4vw,3.6rem));line-height:1.18}.ouverture__sous{max-width:44ch;color:var(--texte-2);font-size:max(1.02rem,min(.97rem + .3vw,1.15rem));line-height:1.55}.ouverture__cta{flex-wrap:wrap;align-items:center;gap:12px 24px;display:flex}.regle{border-top:1px solid var(--trait);color:var(--texte-2);flex-wrap:wrap;gap:10px 0;padding-top:18px;font-size:.95rem;line-height:1.3;display:flex}.regle__bloc{align-items:baseline;gap:.45em;display:inline-flex}.regle__bloc:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){padding-right:22px}.regle__bloc:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){padding-right:22px}.regle__bloc:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){padding-right:22px}.regle__bloc:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){padding-left:22px}.regle__bloc:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){padding-left:22px}.regle__bloc:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){padding-left:22px}.regle__bloc+.regle__bloc:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){border-left:1px solid var(--trait-fort);padding-left:22px}.regle__bloc+.regle__bloc:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){border-left:1px solid var(--trait-fort);padding-left:22px}.regle__bloc+.regle__bloc:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){border-left:1px solid var(--trait-fort);padding-left:22px}.regle__bloc+.regle__bloc:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){border-right:1px solid var(--trait-fort);padding-right:22px}.regle__bloc+.regle__bloc:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){border-right:1px solid var(--trait-fort);padding-right:22px}.regle__bloc+.regle__bloc:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){border-right:1px solid var(--trait-fort);padding-right:22px}.regle b{font-family:var(--display);color:var(--accent);letter-spacing:-.02em;font-size:1.75rem;font-weight:800;font-stretch:90%;line-height:1}.planche{gap:var(--joint);margin-inline:calc(-1 * var(--gouttiere));order:-1;display:grid}.planche__rang{height:176px;display:flex}.planche__rang+.planche__rang{height:148px}.case{background:var(--fond-3);min-width:0;color:var(--texte);text-decoration:none;display:block;position:relative;overflow:hidden}.case img{object-fit:cover;object-position:var(--x,50%) 50%;width:100%;height:100%;transition:transform .9s var(--ease)}.case--a{clip-path:polygon(0 0, 100% 0, calc(100% - var(--biais)) 100%, 0 100%);flex:62 1 0}.case--b{margin-left:calc(var(--joint) - var(--biais));clip-path:polygon(var(--biais) 0, 100% 0, 100% 100%, 0 100%);flex:38 1 0}.case--c{clip-path:polygon(0 0, calc(100% - var(--biais)) 0, 100% 100%, 0 100%);flex:42 1 0}.case--d{margin-left:calc(var(--joint) - var(--biais));clip-path:polygon(0 0, 100% 0, 100% 100%, var(--biais) 100%);flex:58 1 0}.planche__rang--seul .case{clip-path:none;margin:0}.case__nom{background:var(--accent);max-width:calc(100% - 48px);color:var(--accent-encre);letter-spacing:.08em;text-transform:uppercase;box-shadow:3px 3px 0 var(--noir);overflow-wrap:normal;word-break:normal;-webkit-hyphens:manual;hyphens:manual;padding:5px 8px 4px;font-size:.76rem;font-weight:750;line-height:1.2;position:absolute;bottom:10px;left:12px}#t-ouverture:lang(ja),#t-ouverture:lang(zh){word-spacing:-.4em}.case--d .case__nom{left:calc(var(--biais) + 10px)}@media (max-width:400px){.case__nom{letter-spacing:.03em;max-width:calc(100% - 16px);padding:4px 6px 3px;font-size:.62rem;bottom:8px;left:8px}.case--d .case__nom{left:calc(var(--biais) + 6px)}}.case:empty,.case__nom:empty{display:none}@media (hover:hover){.case:hover img{transform:scale(1.05)}}.case:focus-visible{outline-offset:-4px}.planche .hero__image{display:block;position:relative}.planche .hero__image img{width:100%;height:auto}.planche:has(.hero__image) .planche__rang{display:none}.titre-section{font-family:var(--display);letter-spacing:-.03em;text-wrap:balance;font-size:max(2.05rem,min(1.35rem + 2.8vw,3.5rem));font-weight:800;font-stretch:86%;line-height:1}.titre-section--petit{font-size:max(1.6rem,min(1.2rem + 1.4vw,2.3rem))}.cplx .titre-section{line-height:1.25}.sous-titre{color:var(--texte-2);margin-top:10px}.entete{flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px;display:flex}.parcours{background:var(--papier);color:var(--encre);padding-top:max(56px,min(8vw,100px));padding-bottom:max(56px,min(8vw,100px))}.parcours:focus,.jeux:focus{outline:none}.parcours :focus-visible{outline-color:var(--encre)}.parcours__tete{flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 32px;display:flex}.progres{gap:8px;min-width:min(240px,100%);display:grid}.progres__txt{color:var(--encre-2);font-variant-numeric:tabular-nums;font-size:.9rem;font-weight:600}.progres__barre{gap:4px;display:flex}.progres__barre span{border:1.5px solid var(--encre);flex:1;height:8px;transition:background-color .4s}.progres__barre span.on{background:var(--encre)}.rappel{background:var(--accent);color:var(--accent-encre);border:2px solid var(--encre);box-shadow:6px 6px 0 var(--encre);gap:6px 36px;margin-top:max(26px,min(4vw,40px));margin-bottom:max(20px,min(3vw,28px));padding:18px 20px;display:grid}.rappel__t{font-family:var(--display);letter-spacing:-.015em;font-size:max(1.25rem,min(1.05rem + .8vw,1.6rem));font-weight:800;font-stretch:88%;line-height:1.12}.rappel__p{font-size:1rem;line-height:1.5}.rappel__p b{font-weight:800}.etapes{grid-template-columns:minmax(0,1fr);gap:14px;margin:0;padding:0;list-style:none;display:grid}.etape{background:var(--papier-2);border:2px solid var(--encre);flex-direction:column;gap:12px;min-width:0;padding:18px 18px 14px;transition:background-color .3s;display:flex}.etape__tete{align-items:center;gap:14px;display:flex}.etape__num{background:var(--encre);height:44px;width:44px;color:var(--papier-2);font-family:var(--display);font-variant-numeric:tabular-nums;flex:none;place-items:center;font-size:1.45rem;font-weight:800;line-height:1;transition:background-color .3s,color .3s;display:grid}.etape h3{font-family:var(--display);letter-spacing:-.015em;font-size:max(1.2rem,min(1.1rem + .45vw,1.45rem));font-weight:800;font-stretch:90%;line-height:1.12}.picto:empty{display:none}.picto img{width:72px;height:72px}.etape__p{color:var(--encre-2);max-width:48ch}.etape__actions{flex-direction:column;align-items:stretch;gap:4px;margin-top:auto;padding-top:4px;display:flex}.etape.fait{background:color-mix(in srgb, var(--accent) 22%, var(--papier-2))}.etape.fait .etape__num{background:var(--accent);color:var(--accent-encre)}.parcours .btn--principal{background:var(--accent);color:var(--accent-encre);border:2px solid var(--encre);box-shadow:3px 3px 0 var(--encre)}.parcours .btn--principal:hover{background:var(--accent-fort);box-shadow:4px 4px 0 var(--encre);transform:translate(-1px,-1px)}.parcours .btn--contour{border:2px solid var(--encre);color:var(--encre);box-shadow:3px 3px 0 var(--encre);background:var(--papier-2)}.parcours .btn--contour:hover{box-shadow:4px 4px 0 var(--encre);transform:translate(-1px,-1px)}.parcours .btn:active{box-shadow:1px 1px 0 var(--encre);transform:translate(2px,2px)}.coche{cursor:pointer;min-width:48px;min-height:48px;color:var(--encre-2);text-align:start;background:0 0;border:0;align-items:center;gap:10px;padding:0 2px;font-size:.94rem;font-weight:600;display:inline-flex}.coche svg{border:2px solid var(--encre);background:var(--papier-2);fill:none;stroke:#0000;stroke-width:2.8px;stroke-linecap:round;stroke-linejoin:round;flex:none;width:24px;height:24px;padding:2px;transition:background-color .2s}.coche:hover,.coche--on{color:var(--encre)}.coche--on svg{background:var(--encre);stroke:var(--accent)}.bravo{background:var(--encre);color:var(--accent);font-family:var(--display);margin-top:18px;padding:14px 18px;font-size:1.15rem;font-weight:800}.aide{background:var(--encre);color:var(--papier);border:2px solid var(--encre);margin-top:18px}.aide summary{cursor:pointer;min-height:58px;font-family:var(--display);letter-spacing:-.01em;justify-content:space-between;align-items:center;gap:16px;padding:0 18px;font-size:1.12rem;font-weight:750;list-style:none;display:flex}.aide summary::-webkit-details-marker{display:none}.aide summary:after{content:"+";font-family:var(--police);color:var(--accent);font-size:1.6rem;font-weight:400;line-height:1}.aide[open] summary:after{content:"–"}.aide ul{margin:0;padding:0 18px 12px;list-style:none}.aide li{color:#d8cebd;border-top:1px solid #ebe2d029;padding-top:14px;padding-bottom:14px;font-size:.97rem}.aide li b{color:var(--papier-2)}.aide li:focus{outline:none}.aide :focus-visible{outline-color:var(--accent)}.aide li.eclair{animation:1.8s ease-out eclair}@keyframes eclair{0%,40%{background:var(--accent-voile)}to{background:0 0}}.prod{background:var(--fond-2);border-bottom:1px solid var(--trait);padding-top:max(52px,min(7vw,88px));padding-bottom:max(52px,min(7vw,88px))}.prod__in{gap:26px;display:grid}.carte--prod{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px 20px;display:grid}.prod__visuel{aspect-ratio:1;background:var(--accent);place-items:center;width:116px;display:grid}.prod__icone{border-radius:22%;width:72%;height:auto;box-shadow:0 10px 24px #00000059}.carte--prod .carte__corps{align-content:center;gap:8px;display:grid}.prod__etat{letter-spacing:.16em;text-transform:uppercase;color:var(--accent);align-items:center;gap:9px;font-size:.78rem;font-weight:750;display:inline-flex}.point{background:currentColor;border-radius:50%;height:8px;width:8px}.carte--prod .carte__nom{font-size:max(1.9rem,min(1.4rem + 2vw,3rem));line-height:1}.carte--prod .carte__accroche{color:var(--texte);max-width:40ch;margin-top:4px}.carte--prod .actions{flex-wrap:wrap;grid-column:1/-1;align-items:center;gap:8px 26px;display:flex}.carte--prod .actions .btn--principal{min-width:200px}.carte,.defile{position:relative}.carte__nom{font-family:var(--display);letter-spacing:-.02em;font-weight:800;font-stretch:88%;line-height:1.05}.carte__meta{letter-spacing:.1em;text-transform:uppercase;color:var(--texte-3);flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:.8rem;font-weight:650;display:flex}.carte__age{color:var(--texte-2);letter-spacing:.04em}.carte__genre+.carte__age:before{content:"·";color:var(--texte-3)}.carte__genre+.carte__age:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):before{margin-right:10px}.carte__genre+.carte__age:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):before{margin-right:10px}.carte__genre+.carte__age:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):before{margin-right:10px}.carte__genre+.carte__age:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):before{margin-left:10px}.carte__genre+.carte__age:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):before{margin-left:10px}.carte__genre+.carte__age:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):before{margin-left:10px}.carte__infos{align-content:start;gap:8px;display:grid}.carte__accroche{color:var(--texte-2)}.carte__media{background:var(--fond-3);position:relative;overflow:hidden}.carte__banniere{object-fit:cover;width:100%;height:100%;transition:transform .9s var(--ease)}.carte__media.sans-image{place-items:center;display:grid}.carte__icone-seule{border-radius:22%;width:40%;max-width:96px}.etiquette{border:1.5px solid var(--accent);color:var(--accent);letter-spacing:.16em;text-transform:uppercase;place-self:start;padding:6px 10px 5px;font-size:.76rem;font-weight:750;line-height:1.2;display:inline-block}.compteur{gap:10px;display:grid}.compteur__ligne{color:var(--texte-2);flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;font-size:.9rem;display:flex}.compteur__nb b{font-family:var(--display);color:var(--texte-3);font-variant-numeric:tabular-nums;letter-spacing:-.01em;font-size:1.25rem;font-weight:800}.compteur__nb b:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-right:4px}.compteur__nb b:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-right:4px}.compteur__nb b:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-right:4px}.compteur__nb b:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-left:4px}.compteur__nb b:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-left:4px}.compteur__nb b:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-left:4px}.compteur__n{color:var(--texte);font-size:1.85em}.compteur__etat{color:var(--texte);font-weight:600}.compteur__etat.ok{color:var(--accent)}.trophee{vertical-align:-4px;display:inline-block}.trophee:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-right:6px}.trophee:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-right:6px}.trophee:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-right:6px}.trophee:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-left:6px}.trophee:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-left:6px}.trophee:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-left:6px}.jauge{gap:3px;height:12px;display:flex}.jauge i{border:1px solid var(--trait-fort);flex:1}.jauge i.on,.compteur--complet .jauge i{background:var(--accent);border-color:var(--accent)}.actions{gap:4px;display:grid}.actions__play{grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;display:grid}.actions__autres{flex-wrap:wrap;gap:0 24px;display:flex}.actions__autres:empty{display:none}.jeux{background:var(--fond);padding-top:max(64px,min(9vw,112px));padding-bottom:max(64px,min(9vw,104px))}.maj{color:var(--texte-3);font-size:.9rem}.maj:empty{display:none}.filtres-cadre{border-bottom:1px solid var(--trait);scrollbar-width:none;overscroll-behavior-x:contain;margin-top:24px;margin-inline:calc(-1 * var(--gouttiere));padding-inline:var(--gouttiere);scroll-padding-inline:var(--gouttiere);overflow-x:auto}.filtres-cadre::-webkit-scrollbar{display:none}.filtres{gap:0 26px;width:-webkit-max-content;width:-moz-max-content;width:max-content;display:flex}.filtre{cursor:pointer;min-width:48px;min-height:50px;color:var(--texte-2);white-space:nowrap;background:0 0;border:0;align-items:center;gap:7px;padding:0;font-size:.97rem;font-weight:600;display:inline-flex;position:relative}.filtre:after{content:"";left:0;right:0;background:var(--accent);height:3px;transition:transform .3s var(--ease);position:absolute;bottom:-1px;transform:scaleX(0)}.filtre:hover,.filtre[aria-pressed=true]{color:var(--texte)}.filtre[aria-pressed=true]:after{transform:none}.filtre__n{color:var(--texte-3);font-variant-numeric:tabular-nums;font-size:.78rem;font-weight:600}.cartes{grid-template-columns:minmax(0,1fr);gap:max(56px,min(8vw,96px));margin-top:max(28px,min(4vw,44px));display:grid}.carte--fantome{background:var(--fond-2);height:320px}.vedettes{grid-template-columns:minmax(0,1fr);gap:14px;min-width:0;display:grid}.defile{overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-inline:calc(-1 * var(--gouttiere));padding-inline:var(--gouttiere);scroll-padding-inline:var(--gouttiere);grid-auto-columns:88%;grid-auto-flow:column;gap:14px;display:grid;overflow-x:auto}.defile::-webkit-scrollbar{display:none}.diapo{scroll-snap-align:start;background:var(--fond-2);align-content:start;min-width:0;display:grid}.diapo .carte__media{aspect-ratio:800/391}.diapo .carte__corps{flex-direction:column;gap:14px;padding:18px 18px 20px;display:flex}.diapo__num{font-family:var(--display);color:var(--accent);letter-spacing:.04em;font-size:.9rem;font-weight:800}.diapo .carte__nom{font-size:max(1.6rem,min(1.2rem + 1.6vw,2.5rem))}.diapo .carte__suite{gap:16px;margin-top:auto;display:grid}.vedettes__nav{justify-content:space-between;align-items:center;gap:18px;display:flex}.vedettes__noms{flex-wrap:wrap;gap:0 26px;display:none}.vedettes__nom{cursor:pointer;min-width:48px;min-height:48px;color:var(--texte-3);text-align:start;background:0 0;border:0;padding:0;font-size:.92rem;font-weight:600;position:relative}.vedettes__nom:before{content:"";left:0;right:0;background:var(--accent);height:3px;transition:transform .35s var(--ease);position:absolute;top:-1px;transform:scaleX(0)}.vedettes__nom:hover,.vedettes__nom[aria-current=true]{color:var(--texte)}.vedettes__nom[aria-current=true]:before{transform:none}.vedettes__fleches{align-items:center;gap:6px;display:flex}.vedettes__fleches:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-left:auto}.vedettes__fleches:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-left:auto}.vedettes__fleches:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-left:auto}.vedettes__fleches:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-right:auto}.vedettes__fleches:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-right:auto}.vedettes__fleches:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-right:auto}.vedettes__fleche{cursor:pointer;border:1.5px solid var(--trait-fort);height:48px;width:48px;color:var(--texte);background:0 0;place-items:center;padding:0;font-size:1.15rem;line-height:1;transition:border-color .2s,color .2s,opacity .2s;display:grid}.vedettes__fleche:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}.vedettes__fleche:disabled{opacity:.35;cursor:default}.vedettes__pos{text-align:center;min-width:4.5em;color:var(--texte-3);font-variant-numeric:tabular-nums;font-size:.9rem}.vedettes__pos b{color:var(--texte);font-weight:650}.groupe{gap:22px;min-width:0;display:grid}.cartes__separateur{letter-spacing:.18em;text-transform:uppercase;color:var(--accent);align-items:center;gap:10px;font-size:.8rem;font-weight:750;display:flex}.cartes__separateur:after{content:"";background:var(--trait);flex:1;height:1px}.cartes__separateur .filtre__n{letter-spacing:0}.affiches{grid-template-columns:minmax(0,1fr);gap:36px 28px;display:grid}.affiche{align-content:start;gap:14px;min-width:0;display:grid}.affiche .carte__media{aspect-ratio:800/391}.affiche .carte__corps{align-content:start;gap:12px;display:grid}.affiche__tete{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nom nb""meta nb""jauge etat""acc acc";gap:6px 16px;display:grid}.affiche__tete .carte__infos,.affiche__tete .compteur,.affiche__tete .compteur__ligne{display:contents}.affiche .carte__nom{grid-area:nom;align-self:end;font-size:max(1.45rem,min(1.25rem + .8vw,1.9rem))}.affiche .carte__meta{grid-area:meta;align-self:start}.affiche .carte__accroche{grid-area:acc;margin-top:4px}.affiche .compteur__nb{text-align:end;grid-area:nb;align-content:center;justify-items:end;gap:4px;line-height:1;display:grid}.affiche .compteur__nb b{margin:0;font-size:1.45rem}.affiche .compteur__mot{font-size:.82rem}.affiche .jauge{grid-area:jauge;align-self:center;margin-top:6px}.affiche .compteur__etat{text-align:end;grid-area:etat;align-self:center;margin-top:6px;font-size:.88rem}.affiche .btn--principal{color:var(--accent);border-color:var(--accent);background:0 0}.affiche .btn--principal:hover{background:var(--accent);color:var(--accent-encre)}.lignes{border-bottom:1px solid var(--trait);display:grid}.ligne{border-top:1px solid var(--trait);grid-template-columns:64px minmax(0,1fr);align-items:center;gap:12px 16px;padding-top:16px;padding-bottom:16px;display:grid}.ligne__icone,.ligne>.carte__media{object-fit:cover;border-radius:22%;height:64px;width:64px}.ligne .carte__nom{font-size:1.3rem}.ligne .carte__accroche{font-size:.95rem}.ligne .etiquette,.ligne .compteur,.ligne .actions{grid-column:1/-1}.faq{background:var(--fond-2);border-top:1px solid var(--trait);padding-top:max(64px,min(9vw,112px));padding-bottom:max(64px,min(9vw,112px))}.faq__liste{grid-template-columns:minmax(0,1fr);gap:34px;margin-top:max(28px,min(4vw,48px));display:grid}.qr{align-content:start;gap:22px;display:grid}.bulle{background:var(--papier);max-width:100%;color:var(--encre);font-family:var(--display);letter-spacing:-.01em;border-radius:22px;justify-self:start;padding:16px 20px 17px;font-size:max(1.12rem,min(1.02rem + .4vw,1.3rem));font-weight:750;font-stretch:92%;line-height:1.22;position:relative}.bulle:after{content:"";top:calc(100% - 1px);background:var(--papier);clip-path:polygon(0 0,100% 0,0 100%);height:16px;width:24px;position:absolute}.bulle:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):after{left:28px}.bulle:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):after{left:28px}.bulle:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))):after{left:28px}.bulle:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):after{right:28px}.bulle:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):after{right:28px}.bulle:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)):after{right:28px}[dir=rtl] .bulle:after{clip-path:polygon(0 0,100% 0,100% 100%)}.qr__r{color:var(--texte-2);max-width:60ch}.qr__r:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){padding-left:6px}.qr__r:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){padding-left:6px}.qr__r:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){padding-left:6px}.qr__r:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){padding-right:6px}.qr__r:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){padding-right:6px}.qr__r:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){padding-right:6px}.pied{background:var(--noir);padding-top:max(64px,min(9vw,112px));padding-bottom:36px}.pied__merci{font-family:var(--display);letter-spacing:-.035em;text-wrap:balance;max-width:17ch;font-size:max(2.2rem,min(1.2rem + 4vw,4.6rem));font-weight:800;font-stretch:86%;line-height:1}.cplx .pied__merci{line-height:1.25}.pied__bas{border-top:1px solid var(--trait);color:var(--texte-3);flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:max(36px,min(6vw,64px));padding-top:20px;font-size:.92rem;display:flex}.pied__bas a{min-width:48px;min-height:48px;color:var(--texte-2);text-underline-offset:.3em;-webkit-text-decoration-color:var(--trait-fort);text-decoration-color:var(--trait-fort);align-items:center;display:inline-flex}.pied__bas a:hover{color:var(--texte);-webkit-text-decoration-color:var(--accent);text-decoration-color:var(--accent)}.pied__copy:not(:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-left:auto}.pied__copy:not(:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-left:auto}.pied__copy:not(:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi))){margin-left:auto}.pied__copy:-webkit-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-right:auto}.pied__copy:-moz-any(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-right:auto}.pied__copy:is(:lang(ae),:lang(ar),:lang(arc),:lang(bcc),:lang(bqi),:lang(ckb),:lang(dv),:lang(fa),:lang(glk),:lang(he),:lang(ku),:lang(mzn),:lang(nqo),:lang(pnb),:lang(ps),:lang(sd),:lang(ug),:lang(ur),:lang(yi)){margin-right:auto}.erreur{border-top:1px solid var(--trait);color:var(--texte-2);justify-items:start;gap:18px;padding:32px 0;display:grid}@media (min-width:700px){.planche{margin-left:0;margin-right:0}.planche__rang{height:250px}.planche__rang+.planche__rang{height:200px}.case__nom{padding:6px 9px 5px;font-size:.8rem;bottom:14px;left:16px}.case--d .case__nom{left:calc(var(--biais) + 14px)}.rappel{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);align-items:center;padding:22px 26px}.etapes{grid-template-columns:repeat(12,minmax(0,1fr))}.etape{grid-column:span 6;padding:22px 22px 16px}.etapes[data-n="4"] .etape[data-pos="1"],.etapes[data-n="4"] .etape[data-pos="4"]{grid-column:span 7}.etapes[data-n="4"] .etape[data-pos="2"],.etapes[data-n="4"] .etape[data-pos="3"]{grid-column:span 5}.etapes[data-n="3"] .etape[data-pos="1"]{grid-column:span 7}.etapes[data-n="3"] .etape[data-pos="2"]{grid-column:span 5}.etapes[data-n="3"] .etape[data-pos="3"]{grid-column:span 12}.etape__actions{align-items:flex-start}.carte--prod{grid-template-columns:168px minmax(0,1fr);column-gap:30px}.prod__visuel{width:168px}.carte--prod .actions{grid-column:2}.affiches{grid-template-columns:repeat(2,minmax(0,1fr))}.affiche[data-taille=large]{grid-column:1/-1}.ligne{grid-template-columns:72px minmax(0,1fr) auto}.ligne__icone,.ligne>.carte__media{height:72px;width:72px}.ligne .etiquette{grid-column:3;align-self:center}.faq__liste{grid-template-columns:repeat(2,minmax(0,1fr))}.vedettes__noms{display:flex}.vedettes__nav{border-top:1px solid var(--trait)}.defile{grid-auto-columns:calc(100% - 72px);gap:18px}}@media (min-width:1000px){.ouverture{padding-top:max(36px,min(4vw,56px))}.ouverture__grille{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;column-gap:max(40px,min(4.5vw,64px))}.planche{order:0}.planche__rang{height:max(260px,min(25vw,310px))}.planche__rang+.planche__rang{height:max(200px,min(19vw,236px))}.prod__in{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center;gap:56px}.carte--prod{grid-template-columns:184px minmax(0,1fr) auto;column-gap:32px}.prod__visuel{width:184px}.carte--prod .actions{flex-direction:column;grid-column:3;align-items:stretch}.diapo{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}.diapo .carte__media{aspect-ratio:auto;min-height:100%}.diapo .carte__corps{gap:16px;padding:28px 30px 26px}.diapo .carte__accroche{font-size:1.05rem}.affiches{grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 32px}.affiche{grid-column:span 6}.affiche[data-taille=large]{grid-column:1/-1;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;column-gap:40px}.affiche[data-taille=large][data-cote=fin] .carte__media{order:2}.affiche[data-taille=large] .carte__nom{font-size:max(2rem,min(1.4rem + 1.4vw,2.6rem))}.ligne{grid-template-columns:72px minmax(0,1fr) 260px minmax(0,340px);column-gap:28px}.ligne .compteur{grid-column:3}.ligne .actions{grid-column:4}.ligne .etiquette{grid-column:3/-1;justify-self:start}.faq__liste{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}}@media (hover:hover){.diapo:hover .carte__banniere,.affiche:hover .carte__banniere{transform:scale(1.03)}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,:before,:after{transition:none!important;animation:none!important}}.raccourcis{flex-wrap:wrap;gap:10px;padding-top:2px;padding-bottom:4px;display:flex}.raccourci{border:2px solid var(--encre);height:52px;width:52px;box-shadow:3px 3px 0 var(--encre);background:var(--encre);transition:transform .15s,box-shadow .15s;display:block}.raccourci img{object-fit:cover;width:100%;height:100%}.raccourci:hover{box-shadow:4px 4px 0 var(--encre);transform:translate(-1px,-1px)}.jours{grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;max-width:440px;display:grid}.jours i{aspect-ratio:1;border:1.5px solid var(--encre);min-width:0;color:var(--encre-2);font-variant-numeric:tabular-nums;place-items:center;font-size:.72rem;font-style:normal;font-weight:700;display:grid}.jours i:last-child,.etape.fait .jours i{background:var(--encre);color:var(--accent)}
-/*$vite$:1*/</style>
+<link rel="preload" href="polices/bigshoulders-800-900.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className="js";setTimeout(function(){if(!window.__pageTesteurs)document.documentElement.className=""},4000)</script>
+<style>@font-face{font-family:"Big Shoulders";src:url(polices/bigshoulders-800-900.woff2) format("woff2");font-weight:800 900;font-style:normal;font-display:swap}@font-face{font-family:"Atkinson";src:url(polices/atkinson-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Atkinson";src:url(polices/atkinson-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}:root{--tapis:#1b4638;--tapis-2:#143429;--trace:rgba(238,230,160,.085);--trace-forte:rgba(238,230,160,.12);--jaune:#f3d641;--papier:#f3ecd8;--papier-2:#e9dfc6;--papier-3:#cdbf9c;--tirage:#f8f4ea;--encre:#1c1b18;--encre-2:#4a463c;--blanc:#f7f3e6;--blanc-2:#cfdccf;--rouge:#c7321e;--vert-encre:#1e6b3f;--ruban:#e2cd97;--bloc:#f1df7c;--titre:"Big Shoulders","Arial Narrow","Roboto Condensed",sans-serif-condensed,Impact,sans-serif;--texte:"Atkinson",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--ombre:0 1px 1px rgba(0,0,0,.35),0 14px 20px -12px rgba(0,0,0,.65);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:12px}body{margin:0;min-height:100vh;color:var(--blanc);font:400 1.0625rem/1.5 var(--texte);background-color:var(--tapis);background-image:var(--grain),linear-gradient(var(--trace-forte) 1px,transparent 1px),linear-gradient(90deg,var(--trace-forte) 1px,transparent 1px),linear-gradient(var(--trace) 1px,transparent 1px),linear-gradient(90deg,var(--trace) 1px,transparent 1px);background-size:180px 180px,100px 100px,100px 100px,20px 20px,20px 20px;overflow-x:hidden}img{max-width:100%}a{color:inherit}p{margin:0}h1,h2,h3{margin:0;font-family:var(--titre);font-weight:900;letter-spacing:.004em;text-wrap:balance}b,strong{font-weight:700}[hidden]{display:none!important}.hors{position:absolute;width:0;height:0;overflow:hidden}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}.cadre{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}:focus{outline:3px solid var(--jaune);outline-offset:3px}:focus:not(:focus-visible){outline:none}:focus-visible{outline:3px solid var(--jaune);outline-offset:3px}.carte :focus-visible,.bloc :focus-visible,.avis :focus-visible{outline-color:var(--encre)}.carte :focus,.bloc :focus,.avis :focus{outline-color:var(--encre)}h1:focus,h1:focus-visible{outline:none}.saut{position:absolute;left:12px;top:-80px;z-index:10;background:var(--jaune);color:var(--encre);padding:12px 16px;font-weight:700}.saut:focus{top:12px}.avis{background:var(--jaune);color:var(--encre);padding:9px 0 10px}.avis__t{font:900 1.2rem/1.1 var(--titre)}.avis__p{margin-top:2px;font-size:.9375rem;line-height:1.35}.avis__actions{display:flex;margin:7px -4px -4px}.avis__actions .btn{width:auto;flex:1 1 0;margin:4px;min-height:46px;padding:5px 8px;justify-content:center;text-align:center;font-size:.9375rem}.avis__actions .btn--encre{flex:1.55 1 0;font-size:1rem}.avis__actions .btn + .btn{margin-top:4px}.avis__actions .btn svg{display:none}.avis__etat{margin-top:8px;font-weight:700;font-size:.9375rem}.bandeau{position:relative;padding-top:10px}.bandeau::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;opacity:.6;background: linear-gradient(90deg,var(--jaune) 1px,transparent 1px) 0 0/100px 10px repeat-x,linear-gradient(90deg,var(--jaune) 1px,transparent 1px) 0 0/50px 7px repeat-x,linear-gradient(90deg,var(--jaune) 1px,transparent 1px) 0 0/10px 4px repeat-x}.bandeau__in{display:flex;align-items:center;justify-content:space-between;min-height:44px}.marque{font:900 1.3rem/1 var(--titre);letter-spacing:.07em;text-transform:uppercase;color:var(--jaune)}.marque small{display:none;font:400 .8125rem/1 var(--texte);letter-spacing:.02em;text-transform:none;color:var(--blanc-2);margin-left:10px}.langue{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-weight:700;font-size:1rem;text-underline-offset:4px}.poste{padding:6px 0 0}.tirage{position:relative;margin:8px 5px 0;padding:6px;background:var(--tirage);box-shadow:var(--ombre);transform:rotate(-1deg)}.tirage img{display:block;width:100%;height:auto;background:#10261f}.ruban{position:absolute;z-index:2;width:76px;height:24px;opacity:.94;background:linear-gradient(90deg,rgba(255,255,255,.22),rgba(255,255,255,0) 28%,rgba(0,0,0,.07) 72%,rgba(255,255,255,.14)),var(--ruban);-webkit-clip-path:polygon(4% 0,96% 0,100% 20%,96% 40%,100% 60%,96% 80%,100% 100%,4% 100%,0 80%,4% 60%,0 40%,4% 20%);clip-path:polygon(4% 0,96% 0,100% 20%,96% 40%,100% 60%,96% 80%,100% 100%,4% 100%,0 80%,4% 60%,0 40%,4% 20%)}.ruban--a{top:-11px;left:9%;transform:rotate(-6deg)}.ruban--b{top:-10px;right:8%;transform:rotate(5deg)}.tampon{display:inline-block;font:900 1.05rem/1 var(--titre);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:var(--rouge);border:3px solid currentColor;border-radius:5px;padding:5px 9px 4px;transform:rotate(-7deg);-webkit-filter:url(#encre);filter:url(#encre)}.tampon--bientot{color:var(--encre-2)}.tampon--sorti,.tampon--fait{color:var(--vert-encre)}.tirage__tampon{position:absolute;z-index:3;right:-3px;bottom:-13px;background:var(--tirage);padding:5px 6px 4px;box-shadow:0 2px 4px rgba(0,0,0,.35);transform:rotate(-4deg)}.tirage__tampon .tampon{transform:none;font-size:.95rem}.fiche__tampon{display:inline-block;margin:16px 0 -6px 2px;background:var(--tirage);padding:5px 6px 4px;box-shadow:0 2px 4px rgba(0,0,0,.35);transform:rotate(-4deg)}.fiche__tampon .tampon{transform:none;font-size:.95rem}.fiche__nom{display:flex;align-items:center;margin-top:18px}.fiche__icone{flex:none;width:48px;height:48px;border-radius:12px;margin-right:12px;box-shadow:0 0 0 2px var(--blanc),0 6px 10px -4px rgba(0,0,0,.6);background:#10261f}h1{font-size:2.05rem;line-height:.95;overflow-wrap:break-word;min-width:0}.fiche__accroche{margin-top:8px;max-width:34em}.fiche__meta{margin-top:6px;font-size:.9375rem;color:var(--blanc-2)}.fiche__meta a{margin-left:10px!important;white-space:nowrap;font-weight:700;color:var(--blanc);text-underline-offset:4px;display:inline-block;padding:11px 0;margin:-11px 0}.fiche__age{display:inline-block;border:1.5px solid currentColor;border-radius:3px;padding:0 5px;margin:0 0 0 8px;font-weight:700;font-size:.8125rem;line-height:1.5}.poste--choix h1{margin-top:14px}.poste--choix .fiche__accroche{margin-top:10px}.carte{position:relative;margin:16px 0 0;padding:10px 16px 4px;color:var(--encre);background:var(--grain),var(--papier);background-size:180px 180px,auto;box-shadow:var(--ombre)}.carte__tete{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px;border-bottom:2px solid var(--encre)}.carte__etiquette,.carte__studio{font:900 .8125rem/1 var(--titre);letter-spacing:.11em;text-transform:uppercase}.carte__studio{color:var(--encre-2)}.carte h2{font-size:1.6rem;line-height:1;margin:10px 0 8px}.geste{position:relative;padding:12px 0 14px;border-top:2px dashed var(--papier-3)}.geste__tete{display:flex;align-items:center;margin-bottom:10px}.geste__num{flex:none;width:42px;height:42px;margin-right:12px;border:3px solid var(--encre);border-radius:50%;font:900 1.55rem/36px var(--titre);text-align:center}.geste h3{flex:1;min-width:0;font-size:1.45rem;line-height:1.05;overflow-wrap:break-word}.geste__p{color:var(--encre-2);font-size:1rem;line-height:1.45;margin-top:10px}.geste__p b{color:var(--encre)}.geste--fait .geste__num{background:var(--vert-encre);border-color:var(--vert-encre);color:var(--papier)}.geste__tampon{flex:none;margin-left:8px}.geste__tampon .tampon{font-size:.9rem;padding:4px 7px 3px}.vient .tampon{animation:frappe .24s cubic-bezier(.2,1.5,.4,1) both}@keyframes frappe{from{opacity:0;transform:rotate(-7deg) scale(1.7)}to{opacity:1;transform:rotate(-7deg) scale(1)}}.btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:54px;padding:10px 16px;border:3px solid var(--encre);border-radius:3px;background:transparent;color:var(--encre);font:700 1.0625rem/1.2 var(--texte);text-decoration:none;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}.btn svg{flex:none;margin-left:12px}.btn:active{transform:translateY(1px)}.btn--encre{background:var(--encre);color:var(--papier)}.btn--jaune{background:var(--jaune);border-color:var(--jaune);color:var(--encre)}.btn--clair{border-color:var(--blanc);color:var(--blanc)}.btn--attente{border-style:dashed;border-color:var(--encre-2);color:var(--encre-2);cursor:default}.btn + .btn{margin-top:10px}@media (hover:hover){.btn--encre:hover{background:#000}.btn--jaune:hover{background:#ffe566;border-color:#ffe566}.btn:not(.btn--encre):not(.btn--jaune):not(.btn--attente):hover{background:rgba(28,27,24,.08)}.btn--clair:hover{background:rgba(247,243,230,.12)!important}}.compte,.note{padding:13px 0 14px;border-top:2px dashed var(--papier-3);font-size:1rem;line-height:1.5}.note{color:var(--encre-2)}.note--merci{color:var(--encre);font-weight:700}.fluo{background:linear-gradient(transparent 10%,var(--jaune) 10%,var(--jaune) 90%,transparent 90%);padding:0 .12em;color:inherit;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}.carte__p{margin:10px 0 14px;font-size:1.0625rem}.carte__p + .carte__p{margin-top:-4px}.carte__actions{padding-bottom:14px}.carte__actions--haut{padding-bottom:0}.carte__actions--haut + .carte__p{margin-top:12px}.carte__etat{margin-top:10px;font-weight:700;font-size:.9375rem}.carte details{border-top:2px dashed var(--papier-3)}.carte summary{display:flex;align-items:center;min-height:52px;font-weight:700;cursor:pointer;list-style:none}.carte summary::-webkit-details-marker{display:none}.carte summary::after,.bloc summary::after{content:"+";margin-left:auto;padding-left:12px;font:900 1.6rem/1 var(--titre)}.carte details[open] > summary::after,.bloc details[open] > summary::after{content:"\2013"}.pourquoi{margin-top:46px}.pourquoi h2,.jeux h2,.aide h2{font-size:2rem;line-height:1}.mesure{margin-top:18px}.mesure__nom{display:block;margin-top:6px;font:900 1.2rem/1 var(--titre);letter-spacing:.03em;color:var(--jaune)}.pions{display:flex;max-width:380px;padding-bottom:16px}.pions span{position:relative;flex:1 1 0;min-width:0;max-width:26px;margin-right:5px}.pions span:last-child{margin-right:0}.pions svg{display:block;width:100%;height:auto;fill:none;stroke:var(--blanc-2);stroke-width:1.5;overflow:visible}.pions .plein svg{fill:var(--blanc-2)}.pions .toi svg{fill:var(--jaune);stroke:var(--jaune)}.pions .vide svg{stroke-dasharray:2.2 2.6;opacity:.85}.pions b{position:absolute;left:50%;top:100%;margin-top:4px;transform:translateX(-50%);font:700 .75rem/1 var(--texte);color:var(--jaune);white-space:nowrap}.regle{display:flex;max-width:520px;border-top:2px solid var(--jaune)}.regle i{position:relative;flex:1;padding-top:13px;font:700 .75rem/1 var(--texte);font-style:normal;text-align:center;color:var(--jaune)}.regle i::before{content:"";position:absolute;left:0;top:0;width:2px;height:9px;background:var(--jaune)}.regle i:last-child::after{content:"";position:absolute;right:0;top:0;width:2px;height:9px;background:var(--jaune)}.pourquoi__p{margin-top:16px;max-width:36em}.pourquoi__p b{color:var(--jaune)}.pourquoi__p + .pourquoi__p{margin-top:10px;color:var(--blanc-2)}.pourquoi__compte{margin-top:8px;font-size:.9375rem;color:var(--blanc-2)}.jeux{margin-top:48px}.jeux--choix{margin-top:0}.jeux--choix .vedettes{margin-top:22px}.jeux__sous{margin-top:6px;color:var(--blanc-2);max-width:36em}.vedettes{display:flex;flex-wrap:wrap;list-style:none;margin:20px -7px 0;padding:0}.vedettes li{width:50%;padding:0 7px 20px}.photo{position:relative;display:block;text-decoration:none}.photo__cadre{display:block;padding:4px;background:var(--tirage);box-shadow:var(--ombre)}.vedettes li:nth-child(odd) .photo__cadre{transform:rotate(-1.2deg)}.vedettes li:nth-child(even) .photo__cadre{transform:rotate(.9deg)}.photo__cadre img{display:block;width:100%;height:auto;background:#10261f}.photo__nom{display:block;margin-top:11px;font:900 1.3rem/1.05 var(--titre)}.photo__genre{display:block;margin-top:2px;font-size:.875rem;line-height:1.3;color:var(--blanc-2)}.photo .etiquette{position:absolute;top:-9px;right:-4px;margin:0;z-index:2}.liste{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--trace-forte)}.rangee{display:flex;align-items:center;min-height:76px;padding:10px 0;border-bottom:1px solid var(--trace-forte);text-decoration:none}.rangee__icone{flex:none;width:56px;height:56px;border-radius:12px;margin-right:12px;background:#10261f}.rangee__texte{flex:1;min-width:0}.rangee__nom{display:block;font:900 1.35rem/1.05 var(--titre)}.rangee__genre{display:block;margin-top:3px;font-size:.875rem;line-height:1.3;color:var(--blanc-2)}.rangee__etats{flex:none;display:flex;flex-direction:column;align-items:flex-end;margin-left:8px}.etiquette{display:inline-block;margin:2px 0;padding:6px 9px 5px;background:var(--ruban);color:var(--encre);font:700 .8125rem/1 var(--texte);white-space:nowrap;transform:rotate(-2deg);-webkit-clip-path:polygon(3% 0,97% 0,100% 25%,97% 50%,100% 75%,97% 100%,3% 100%,0 75%,3% 50%,0 25%);clip-path:polygon(3% 0,97% 0,100% 25%,97% 50%,100% 75%,97% 100%,3% 100%,0 75%,3% 50%,0 25%)}.etiquette--bientot{background:#b9c4b4}.etiquette--sorti{background:var(--tirage)}.etiquette--web{background:var(--jaune);transform:rotate(1.5deg)}.etiquette--choisi{background:var(--encre);color:var(--jaune)}a[aria-current=true] .rangee__nom,a[aria-current=true] .photo__nom{color:var(--jaune)}.jeux .jeux__sortis{margin:30px 0 0;font-size:1.5rem;line-height:1}.aide{margin-top:48px}.bloc{position:relative;margin-top:16px;padding:14px 16px 6px 40px;color:var(--encre);box-shadow:var(--ombre);background:linear-gradient(90deg,transparent 27px,rgba(199,50,30,.55) 27px,rgba(199,50,30,.55) 29px,transparent 29px),var(--grain),var(--bloc);background-size:auto,180px 180px,auto;border-top:14px solid #2a2a26}.bloc details{border-bottom:1.5px solid rgba(28,27,24,.22)}.bloc details:last-child{border-bottom:0}.bloc summary{display:flex;align-items:center;min-height:54px;padding:8px 0;font-weight:700;line-height:1.3;cursor:pointer;list-style:none}.bloc summary::-webkit-details-marker{display:none}.bloc__r{padding:0 0 14px;font-size:1rem}.bloc__r a{font-weight:700;text-underline-offset:4px;display:inline-block;padding:8px 0}.bloc__r .btn{margin-top:10px}.pied{margin-top:56px;padding:22px 0 calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--trace-forte);font-size:.9375rem;color:var(--blanc-2)}.pied p{max-width:40em}.pied p + p{margin-top:8px}.pied a{display:inline-block;padding:12px 0;font-weight:700;color:var(--blanc);text-underline-offset:4px}.pied__tapis{margin-top:18px!important;max-width:none!important;font:900 .8125rem/1.4 var(--titre);letter-spacing:.14em;text-transform:uppercase;white-space:pre-wrap;color:var(--jaune);opacity:.75}.js .secours{display:none}.secours{padding-top:16px;padding-bottom:16px}.secours h1{margin-bottom:12px}.secours p,.secours ol,.secours ul{margin:0 0 12px}.secours ol,.secours ul{padding-left:1.3em}.secours li{margin-bottom:8px}.secours a{font-weight:700;text-underline-offset:4px}@media (max-height:720px) and (max-width:699px){.tirage img{height:118px;object-fit:cover;object-position:50% 30%}}@media (min-width:400px){h1{font-size:2.5rem}.fiche__icone{width:54px;height:54px}.carte{padding-top:14px}.carte h2{font-size:1.75rem}.marque small{display:inline}}@media (min-width:700px){.cadre{padding:0 28px}h1{font-size:3.4rem}.carte{padding:20px 26px 8px}.carte h2{font-size:2.1rem}.vedettes li{width:25%}.liste{display:flex;flex-wrap:wrap;margin-left:-14px;margin-right:-14px;border-top:0}.liste li{width:50%;padding:0 14px}.liste .rangee{border-top:1px solid var(--trace-forte);border-bottom:0}.pourquoi h2,.jeux h2,.aide h2{font-size:2.5rem}.bloc{padding:18px 28px 8px 56px;background:linear-gradient(90deg,transparent 39px,rgba(199,50,30,.55) 39px,rgba(199,50,30,.55) 41px,transparent 41px),var(--grain),var(--bloc);background-size:auto,180px 180px,auto}}@media (min-width:960px){.poste__grille{display:flex;align-items:flex-start}.poste__jeu{flex:1.05;min-width:0;padding-right:52px;position:-webkit-sticky;position:sticky;top:8px}.poste__carte{flex:.95;min-width:0}.poste--choix .poste__grille{display:block}.poste--choix .poste__jeu{padding-right:0;max-width:760px;position:static}.tirage{margin-top:22px}.tirage__tampon .tampon{font-size:1.15rem}.carte{margin-top:22px}h1{font-size:4.2rem}.fiche__icone{width:68px;height:68px;border-radius:15px;margin-right:16px}.fiche__accroche{font-size:1.1875rem}.pourquoi__grille{display:flex;align-items:flex-start}.pourquoi__texte{flex:1;padding-right:52px}.pourquoi__mesures{flex:1}.pourquoi__mesures .mesure:first-child{margin-top:4px}.liste li{width:33.333%}.aide .bloc{max-width:820px}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}</style>
 </head>
 <body>
-<a class="saut" href="#jeux" data-t="saut">Skip to the games</a>
+<a class="saut" id="saut" href="#carte">Aller aux deux gestes</a>
 
-<header class="barre">
-  <div class="cadre barre__in">
-    <a class="marque" href="#haut" dir="ltr">BYLUX <span>STUDIO</span></a>
-    <label class="langue">
-      <span class="vh" data-t="langue">Language</span>
-      <select id="langue"><option value="en" lang="en">English</option><option value="fr" lang="fr">Français</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="it" lang="it">Italiano</option><option value="pt-BR" lang="pt-BR">Português (Brasil)</option><option value="pt-PT" lang="pt-PT">Português (Portugal)</option><option value="nl" lang="nl">Nederlands</option><option value="pl" lang="pl">Polski</option><option value="ru" lang="ru">Русский</option><option value="uk" lang="uk">Українська</option><option value="tr" lang="tr">Türkçe</option><option value="ar" lang="ar">العربية</option><option value="he" lang="he">עברית</option><option value="fa" lang="fa">فارسی</option><option value="ur" lang="ur">اردو</option><option value="hi" lang="hi">हिन्दी</option><option value="bn" lang="bn">বাংলা</option><option value="ta" lang="ta">தமிழ்</option><option value="id" lang="id">Bahasa Indonesia</option><option value="ms" lang="ms">Bahasa Melayu</option><option value="fil" lang="fil">Filipino</option><option value="vi" lang="vi">Tiếng Việt</option><option value="th" lang="th">ไทย</option><option value="zh-CN" lang="zh-CN">简体中文</option><option value="zh-TW" lang="zh-TW">繁體中文</option><option value="ja" lang="ja">日本語</option><option value="ko" lang="ko">한국어</option><option value="sv" lang="sv">Svenska</option><option value="da" lang="da">Dansk</option><option value="nb" lang="nb">Norsk</option><option value="fi" lang="fi">Suomi</option><option value="cs" lang="cs">Čeština</option><option value="sk" lang="sk">Slovenčina</option><option value="hu" lang="hu">Magyar</option><option value="ro" lang="ro">Română</option><option value="el" lang="el">Ελληνικά</option><option value="bg" lang="bg">Български</option><option value="hr" lang="hr">Hrvatski</option><option value="sr" lang="sr">Српски</option><option value="sl" lang="sl">Slovenščina</option><option value="lt" lang="lt">Lietuvių</option><option value="lv" lang="lv">Latviešu</option><option value="et" lang="et">Eesti</option><option value="ca" lang="ca">Català</option><option value="sw" lang="sw">Kiswahili</option></select>
-    </label>
+<!-- Encre des tampons : bords irréguliers, petits manques. Décor seulement. -->
+<svg class="hors" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="encre" x="-4%" y="-8%" width="108%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="bord"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.15" result="manques"/>
+    <feComposite in="bord" in2="manques" operator="in"/>
+  </filter>
+  <symbol id="pion" viewBox="0 0 20 26">
+    <circle cx="10" cy="6.2" r="5"/>
+    <path d="M10 10.5C5.4 10.5 3.1 14.8 2.4 20.7 2.2 22.3 3.3 23.5 4.8 23.5H15.2C16.7 23.5 17.8 22.3 17.6 20.7 16.9 14.8 14.6 10.5 10 10.5Z"/>
+  </symbol>
+</svg>
+
+<div id="avis"></div>
+
+<header class="bandeau">
+  <div class="cadre bandeau__in">
+    <p class="marque"><span>Bylux Studio</span> <small id="marque-sous">atelier de jeux mobiles</small></p>
+    <a class="langue" id="langue" href="?lang=en" lang="en" hreflang="en">English</a>
   </div>
 </header>
 
-<main id="haut">
-  <!-- 1. Ouverture : une planche de BD faite des visuels des jeux (chaque case mène au jeu), et le titre en couverture -->
-  <section class="ouverture" aria-labelledby="t-ouverture">
-    <div class="cadre ouverture__grille">
-      <div class="ouverture__texte">
-        <p class="cartouche" data-t="pastille">Closed test · Google Play</p>
-        <h1 id="t-ouverture"><span data-t="h1a">Play our games</span> <span data-t="h1b">before anyone else</span></h1>
-        <p class="ouverture__sous" data-t="sous">Join the Bylux testers: discover our mobile games early and help us launch them on Google Play.</p>
-        <div class="ouverture__cta">
-          <a class="btn btn--principal btn--grand" href="#jeux"><span data-t="cta">See the games</span></a>
-          <a class="lien-suite" href="#parcours"><span data-t="s2t">Become a tester</span></a>
-        </div>
-        <p class="regle"><span class="regle__bloc"><b id="nb-objectif" dir="ltr">12</b> <span data-t="ch2">testers per game</span></span> <span class="regle__bloc"><b dir="ltr">14</b> <span data-t="ch3">days of testing</span></span></p>
-      </div>
-      <div class="planche" dir="ltr">
-        
-        <div class="planche__rang">
-          <a class="case case--a" data-jeu="lockdown" href="#jeu-lockdown" style="--x:30%"><img src="images/lockdown-800.webp" alt="" width="800" height="391" fetchpriority="high" decoding="async"><span class="case__nom" dir="auto"></span></a>
-          <a class="case case--b" data-jeu="trading" href="#jeu-trading" style="--x:100%"><img src="images/trading-800.webp" alt="" width="800" height="391" decoding="async"><span class="case__nom" dir="auto"></span></a>
-        </div>
-        <div class="planche__rang">
-          <a class="case case--c" data-jeu="realm" href="#jeu-realm" style="--x:36%"><img src="images/realm-800.webp" alt="" width="800" height="391" decoding="async"><span class="case__nom" dir="auto"></span></a>
-          <a class="case case--d" data-jeu="gunlight" href="#jeu-gunlight" style="--x:62%"><img src="images/gunlight-800.webp" alt="" width="800" height="391" decoding="async"><span class="case__nom" dir="auto"></span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Parcours : une page de BD imprimée (papier), une case par étape, le « même compte » en cartouche -->
-  <section class="parcours" id="parcours" aria-labelledby="t-etapes" tabindex="-1">
-    <div class="cadre">
-      <div class="parcours__tete">
-        <h2 id="t-etapes" class="titre-section" data-t="etapesT" data-n="3">3 easy steps</h2>
-        <div class="progres">
-          <p class="progres__txt" id="progres-txt" aria-live="polite">0 of 3 done</p>
-          <div class="progres__barre" id="progres-barre" aria-hidden="true"><span></span><span></span><span></span><span hidden></span></div>
-        </div>
-      </div>
-
-      <div class="rappel">
-        <p class="rappel__t" data-t="compteT">Same Google account everywhere</p>
-        <p class="rappel__p" data-t="compte">Use the <b>same Google account</b> as on your Android phone. It’s the number one reason it doesn’t work.</p>
-      </div>
-
-      <ol class="etapes" id="etapes">
-        <li class="etape" data-etape="groupe" hidden>
-          <div class="etape__tete"><span class="etape__num" aria-hidden="true">1</span><h3 data-t="s1t">Join the testers</h3></div>
-          <div class="picto" aria-hidden="true"></div>
-          <p class="etape__p" data-t="s1">One tap and you can test all our games.</p>
-          <div class="etape__actions">
-            <a class="btn btn--principal" id="btn-groupe" href="#" target="_blank" rel="noopener"><span data-t="s1b">Join</span></a>
-            <button class="coche" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="coche__txt">Mark as done</span></button>
-          </div>
-        </li>
-        <li class="etape" data-etape="testeur">
-          <div class="etape__tete"><span class="etape__num" aria-hidden="true">1</span><h3 data-t="s2t">Become a tester</h3></div>
-          <div class="picto" aria-hidden="true"></div>
-          <p class="etape__p" data-t="s2">On a game’s card, tap “Become a tester”, then confirm.</p>
-          <div class="raccourcis" id="raccourcis" hidden></div>
-          <div class="etape__actions">
-            <a class="btn btn--contour" href="#jeux"><span data-t="s2b">Choose a game</span></a>
-            <button class="coche" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="coche__txt">Mark as done</span></button>
-          </div>
-        </li>
-        <li class="etape" data-etape="installe">
-          <div class="etape__tete"><span class="etape__num" aria-hidden="true">2</span><h3 data-t="s3t">Install the game</h3></div>
-          <div class="picto" aria-hidden="true"></div>
-          <p class="etape__p" data-t="s3">Tap “Install” to get it from Google Play.</p>
-          <div class="etape__actions">
-            <a class="btn btn--contour" href="#jeux"><span data-t="s3b">Install</span></a>
-            <button class="coche" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="coche__txt">Mark as done</span></button>
-          </div>
-        </li>
-        <li class="etape" data-etape="avis">
-          <div class="etape__tete"><span class="etape__num" aria-hidden="true">3</span><h3 data-t="s4t">Keep it 14 days</h3></div>
-          <div class="picto" aria-hidden="true"></div>
-          <p class="etape__p" data-t="s4">Keep the game for 14 days and tell us what you think.</p>
-          <div class="jours" aria-hidden="true" dir="ltr"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i></div>
-          <div class="etape__actions">
-            <a class="btn btn--contour" href="#aide-avis" id="btn-avis"><span data-t="s4b">Give feedback</span></a>
-            <button class="coche" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span class="coche__txt">Mark as done</span></button>
-          </div>
-        </li>
-      </ol>
-      <p class="bravo" id="bravo" hidden data-t="bravo">All done. Thank you, you’re a real Bylux tester!</p>
-
-      <details class="aide" id="aide">
-        <summary><span data-t="aideT">It doesn’t work?</span></summary>
-        <ul>
-          <li data-t="a1"><b>“You can’t join” or “App not available”:</b> you’re on the wrong Google account. In Google Play, tap your photo at the top right, pick the right account, then try again.</li>
-          <li data-t="a2"><b>No Install button?</b> Wait a few minutes after becoming a tester, then reopen the Google Play page.</li>
-          <li data-t="a3" data-si-groupe hidden><b>Did you join the group?</b> Do step 1 first, with the same Google account.</li>
-          <li data-t="a4"><b>iPhone or PC?</b> Google Play testing only works on Android. Tap “Play on the web” instead.</li>
-          <li data-t="a5" id="aide-avis" tabindex="-1"><b>How to give feedback:</b> open the game’s page in Google Play, find “Private feedback to the developer” and write a few words.</li>
-        </ul>
-      </details>
-    </div>
-  </section>
-
-  <!-- 3. En production : fiche de sortie, l'icône posée sur un aplat de la couleur d'accent -->
-  <section class="prod" id="prod" aria-labelledby="t-prod" hidden>
-    <div class="cadre prod__in">
-      <div class="prod__tete">
-        <h2 id="t-prod" class="titre-section titre-section--petit" data-t="prodT">Our live games</h2>
-        <p class="sous-titre" data-t="prodSous">Already out on Google Play, free to play.</p>
-      </div>
-      <div class="prod__liste" id="cartes-prod"></div>
-    </div>
-  </section>
-
-  <!-- 4. Jeux en test : vedettes en grand (fiche à côté du visuel), puis une double page de magazine pour les jeux à tester -->
-  <section class="jeux" id="jeux" aria-labelledby="t-jeux" tabindex="-1">
-    <div class="cadre">
-      <div class="entete entete--jeux">
-        <h2 id="t-jeux" class="titre-section" data-t="jeuxT">Our games in testing</h2>
-        <p class="maj" id="maj" aria-live="polite"></p>
-      </div>
-      <div class="filtres-cadre">
-        <div class="filtres" id="filtres" role="group" aria-label="Filter" data-t-aria="fFiltres" hidden></div>
-      </div>
-      <div class="cartes" id="cartes" aria-busy="true">
-        <div class="carte carte--fantome" aria-hidden="true"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Questions : bulles de BD, réponses toujours visibles -->
-  <section class="faq" aria-labelledby="t-faq">
-    <div class="cadre">
-      <h2 id="t-faq" class="titre-section" data-t="faqT">FAQ</h2>
-      <div class="faq__liste">
-        <div class="qr">
-          <h3 class="bulle" data-t="q1">I’m not a tester yet, can I join?</h3>
-          <p class="qr__r" data-t="r1" id="r1">Yes! This is a closed test: only Gmail addresses on our list can sign up. Send your Gmail address to the person who shared this page; once it’s added, come back and follow the steps. Meanwhile, the “Play on the web” buttons are open to everyone.</p>
-        </div>
-        <div class="qr">
-          <h3 class="bulle" data-t="q2">I have an iPhone, what do I do?</h3>
-          <p class="qr__r" data-t="r2" id="r2">Google Play testing only works on Android. On iPhone or PC, tap “Play on the web”. Tip: in Safari, Share → “Add to Home Screen” to use it like a real app.</p>
-        </div>
-        <div class="qr">
-          <h3 class="bulle" data-t="q3">Why keep the game for 14 days?</h3>
-          <p class="qr__r" data-t="r3">Google asks for at least 12 testers who keep the game installed 14 days in a row before we can publish it. No need to play for hours: open it now and then, and above all don’t uninstall it.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<main id="page">
+  <!-- Page de secours : visible sans JavaScript, ou si le script casse. Le script la remplace. -->
+  <div class="cadre secours" id="secours">
+    <h1>Deviens testeur des jeux Bylux Studio</h1>
+    <p>Deux gestes sur ton téléphone Android, avec le même compte Google :</p>
+    <ol>
+      <li><a href="https://groups.google.com/g/bylux-testeurs">Rejoins le groupe des testeurs</a> (une seule fois, pour tous nos jeux).</li>
+      <li>Ouvre le lien de test d'un jeu ci-dessous, touche « Devenir testeur », puis installe-le depuis Google Play.</li>
+    </ol>
+    <ul>
+      <li><a href="https://play.google.com/apps/testing/com.byzirtox.lockdown">Lockdown: Extraction</a></li>
+      <li>Dice Realm : bientôt</li>
+      <li><a href="https://play.google.com/apps/testing/com.byzirtox.tradingsimulator">Trading Simulator</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.byzirtox.realmlooters">Realm Looters</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.dernierbastion">Last Bastion</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.pecheurabysses">Abyss Angler</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.evasionidle">Évasion Idle</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.mokaminou">Moka &amp; Minou</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.gunlight">Gunlight</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.villagebazaar">Village Bazaar</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.tetesvives">Têtes Vives</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.neonpalace">Neon Palace</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.vortexhunger">Vortex Hunger</a></li>
+      <li><a href="https://play.google.com/apps/testing/com.krimolux.voltfill">Voltfill</a></li>
+      <li>PRISE! : bientôt</li>
+    </ul>
+    <p>Garde le jeu installé 14 jours : Google ne nous laisse le sortir que si 12 testeurs restent inscrits 14 jours de suite.</p>
+    <p lang="en">In English: on your Android phone, with the same Google account, join the testers group (first link), then open a game's test link, tap “Become a tester” and install it from Google Play. Keep it installed for 14 days.</p>
+  </div>
 </main>
 
-<footer class="pied">
-  <div class="cadre pied__in">
-    <p class="pied__merci" data-t="pied1">Thank you, you help us a lot.</p>
-    <div class="pied__bas">
-      <span class="marque marque--pied" dir="ltr">BYLUX <span>STUDIO</span></span>
-      <p data-t="pied2">A problem? Just reply to the message where you found this link.</p>
-      <p><a href="../" data-t="pied3">Privacy of our games</a></p>
-      <p class="pied__copy" dir="ltr">© 2026 Bylux Studio</p>
-    </div>
-  </div>
-</footer>
+<footer class="pied" id="pied"></footer>
+<p class="vh" id="annonce" aria-live="polite"></p>
 
+<script>(function () {
+'use strict';
+var TEXTES = {"fr":{"titre":"Bylux Studio : deviens testeur","desc":"Teste les jeux mobiles de Bylux Studio avant leur sortie. Deux gestes sur Google Play, avec ton compte Google.","saut":"Aller aux deux gestes","marqueSous":"atelier de jeux mobiles","langueAutre":"English","langueAria":"Read this page in English","avisTitre":"Tu es dans le navigateur de {app}","avisTitreAutre":"Tu es dans le navigateur d'une appli","avisAutre":"Ici, Google bloque souvent la connexion. Ouvre le menu (les trois points), puis **« Ouvrir dans le navigateur »**.","avisChrome":"Ici, Google bloque souvent la connexion.","copier":"Copier le lien","copie":"Lien copié. Colle-le dans Chrome.","copieIphone":"Lien copié.","copieEchec":"Copie impossible ici. Appuie longtemps sur l'adresse de la page pour la copier.","copiePartage":"Lien copié. Colle-le dans un message.","ouvrirChrome":"Ouvrir dans Chrome","h1Test":"Teste {nom}","h1Bientot":"{nom} arrive bientôt en test","h1Sorti":"{nom} est déjà sorti","h1Iphone":"{nom}, pas encore sur iPhone","h1Choix":"Choisis un jeu à tester","sousChoix":"Touche un jeu pour le tester. On est deux : il nous manque des testeurs.","tamponTest":"En test","tamponBientot":"Bientôt","tamponSorti":"Sorti","changer":"Changer de jeu","age":"{n} ans et plus","altVisuel":"Visuel du jeu {nom}","carteEtiquette":"Carte de testeur","carteTitre":"Deux gestes gratuits, avec le même compte Google","carteTitreUn":"Un geste gratuit, avec ton compte Google","carteTitreBientot":"Son test n'est pas encore ouvert","gesteN":"Geste {n} : ","g1Titre":"Rejoins le groupe des testeurs","g1Texte":"Google ouvre le test aux membres de ce groupe. Une seule fois pour tous nos jeux, on n'envoie aucun mail. Sur la page Google, touche **« Rejoindre le groupe »**.","g1Bouton":"Rejoindre le groupe","g1Rouvrir":"Rouvrir la page du groupe","g2Titre":"Installe {nom}","g2TitreChoix":"Installe le jeu","g2Texte":"Sur la page qui s'ouvre, touche **« Devenir testeur »**, puis installe le jeu depuis Google Play.","g2Bouton":"Devenir testeur et installer","g2Choix":"Choisir un jeu","g2TexteChoix":"Choisis d'abord un jeu dans la liste : le bouton s'ouvre sur son lien de test.","g2Bientot":"Le lien de test n'est pas encore ouvert. On l'ajoute ici dès qu'il l'est.","ouvert":"Ouvert","compte":"Le bon compte, c'est ==celui du Google Play de ton téléphone==. Avec un autre compte, Google répond que l'appli n'existe pas.","merci":"Merci. Il reste une chose : garde le jeu 14 jours.","merciAutre":"Tester un autre jeu : plus qu'un geste","merciPartage":"Envoyer la page à un pote sur Android","sansGroupe":"Google répond que l'appli n'existe pas ? Fais d'abord le geste 1, puis rouvre ce lien.","ordi":"Sur ordinateur, ça marche aussi si tu es connecté au compte Google de ton téléphone Android. Le plus simple reste d'ouvrir cette page sur le téléphone.","ordiWeb":"Sur ordinateur, {nom} se joue aussi sur le web.","bientotTexte":"On prépare sa version de test, sans date à annoncer pour l'instant. En attendant, teste un autre jeu, ou rejoins déjà le groupe : c'est le même pour tous nos jeux.","bientotTexteSeul":"On prépare sa version de test, sans date à annoncer pour l'instant. En attendant, teste un autre jeu.","autreJeu":"Tester un autre jeu","sortiTitre":"Il s'installe directement","sortiTexte":"Pas besoin d'être testeur : il s'installe comme n'importe quel jeu.","sortiBouton":"Ouvrir sur Google Play","sortiAide":"Pour nous aider à sortir les suivants, teste un jeu qui n'est pas encore sorti.","sortiAutre":"Tester un jeu pas encore sorti","sortiIphone":"Sur iPhone, {nom} n'est pas disponible pour l'instant : il est sur Android.","iphoneTitre":"Sur iPhone, pas de test pour l'instant","iphoneTexte":"Le test passe par Google Play : c'est Android seulement. On préfère te le dire tout de suite.","iphoneWeb":"{nom} a une version web : tu peux y jouer ici, sans rien installer.","webBouton":"Jouer à la version web","iphoneSansWeb":"{nom} n'a pas encore de version web. D'autres jeux en ont une : cherche l'étiquette « Version web » dans la liste.","iphoneChoix":"Certains de nos jeux ont une version web, jouable ici : cherche l'étiquette « Version web » dans la liste.","iphoneCompte":"Jouer sur le web ne compte pas dans les 12 testeurs. Tu connais quelqu'un sur Android ? Envoie-lui cette page.","iphoneAppli":"Si la version web s'affiche mal ici, ouvre-la dans Safari.","iphoneLien":"Ouvrir la version iPhone","partager":"Envoyer la page","voirGestes":"Voir les deux gestes pour Android","pqTitre":"Ensuite, garde le jeu 14 jours","pqTitreAutre":"Pourquoi 12 testeurs et 14 jours","pqTexte":"Google ne nous laisse sortir un jeu que si **12 testeurs** restent inscrits **14 jours de suite**. Garde le jeu installé et ne quitte pas le test. Pas besoin d'y jouer des heures : ouvre-le de temps en temps.","pqRetour":"En échange, pas de cadeau ni d'argent : tu joues à la version Android avant sa sortie, et ce que tu nous dis peut changer le jeu.","pqPions":"Douze pions : il nous faut 12 testeurs, et l'un d'eux peut être toi.","pqRegle":"Une règle graduée de 1 à 14 : les 14 jours à tenir.","pqJours":"jours","pqTesteurs":"testeurs","toi":"toi","compteur":"{n} inscrits sur {o}, relevé du {date}.","jeuxTitre":"Les jeux à tester","jeuxTitreAutres":"Tous nos jeux","jeuxSous":"Touche un jeu pour le tester.","jeuxIphone":"Sur iPhone, cherche l'étiquette « Version web ».","etTest":"En test","etBientot":"Bientôt","etSorti":"Sorti","etWeb":"Version web","choisi":"Jeu choisi","sortisTitre":"Déjà sortis","annonceJeu":"Jeu choisi : {nom}","aideTitre":"Ça bloque ?","a1q":"Google dit que l'appli n'existe pas, ou que je ne peux pas participer","a1r":"C'est presque toujours le compte. Dans Google Play, touche ta photo en haut à droite et choisis le compte qui a rejoint le groupe. Puis rouvre le lien du geste 2. Si ça bloque encore, le test de ce jeu n'est peut-être pas encore ouvert à tout le monde : essaie un autre jeu.","a2q":"Je ne vois pas le bouton Installer","a2r":"Attends quelques minutes après « Devenir testeur », puis rouvre la fiche du jeu sur Google Play.","a2lien":"Rouvrir la fiche Google Play de {nom}","a3q":"Je suis sur iPhone ou sur ordinateur","a3r":"iPhone : le test est sur Android seulement pour l'instant. Quand un jeu a une version web, son bouton apparaît dès que tu le choisis. Ordinateur : les deux gestes marchent si tu es connecté au compte Google de ton téléphone Android.","a4q":"Je viens de TikTok, Instagram ou Snapchat","a4r":"Ces applis ouvrent la page dans leur propre navigateur, où Google bloque souvent la connexion. Sur Android, touche « Ouvrir dans Chrome » dans le bandeau jaune en haut de la page. Sinon, ouvre le menu (les trois points en haut à droite), puis « Ouvrir dans le navigateur », ou copie le lien et colle-le dans ton navigateur.","a5q":"Comment donner mon avis sur un jeu ?","a5r":"Ouvre la fiche du jeu dans Google Play, cherche « Avis privé au développeur » et écris quelques mots. Il n'y a que nous qui le lisons.","a6q":"C'est payant ? Je gagne quelque chose ?","a6r":"S'inscrire et installer est gratuit. On ne paie pas les testeurs et on ne promet aucune récompense.","piedQui":"Bylux Studio, c'est deux personnes : un petit studio français de jeux mobiles.","piedVie":"Cette page ne dépose aucun cookie et n'utilise aucun traceur. Rien n'est enregistré sur ton téléphone.","piedSouci":"Un souci ? Écris-le en commentaire sous la vidéo.","piedConf":"Confidentialité de {nom}","piedTapis":"Bylux Studio  /  atelier de jeux mobiles  /  format 12 × 14"},"en":{"titre":"Bylux Studio: become a tester","desc":"Test Bylux Studio's mobile games before they launch. Two steps on Google Play, with your Google account.","saut":"Skip to the two steps","marqueSous":"mobile game workshop","langueAutre":"Français","langueAria":"Lire cette page en français","avisTitre":"You're in {app}'s built-in browser","avisTitreAutre":"You're in an app's built-in browser","avisAutre":"Google often blocks sign-in here. Open the menu (the three dots), then **“Open in browser”**.","avisChrome":"Google often blocks sign-in here.","copier":"Copy the link","copie":"Link copied. Paste it into Chrome.","copieIphone":"Link copied.","copieEchec":"Couldn't copy here. Press and hold the page address to copy it.","copiePartage":"Link copied. Paste it into a message.","ouvrirChrome":"Open in Chrome","h1Test":"Test {nom}","h1Bientot":"{nom} opens for testing soon","h1Sorti":"{nom} is already out","h1Iphone":"{nom}, not on iPhone yet","h1Choix":"Pick a game to test","sousChoix":"Tap a game to test it. There are two of us: we're short of testers.","tamponTest":"In testing","tamponBientot":"Soon","tamponSorti":"Out now","changer":"Pick another game","age":"Ages {n} and up","altVisuel":"{nom} artwork","carteEtiquette":"Tester card","carteTitre":"Two free steps, with the same Google account","carteTitreUn":"One free step, with your Google account","carteTitreBientot":"Its test isn't open yet","gesteN":"Step {n}: ","g1Titre":"Join the testers group","g1Texte":"Google opens the test to members of this group. Just once for all our games, and we send no emails. On the Google page, tap **“Join group”**.","g1Bouton":"Join the group","g1Rouvrir":"Reopen the group page","g2Titre":"Install {nom}","g2TitreChoix":"Install the game","g2Texte":"On the page that opens, tap **“Become a tester”**, then install the game from Google Play.","g2Bouton":"Become a tester and install","g2Choix":"Pick a game","g2TexteChoix":"Pick a game from the list first: the button then opens its test link.","g2Bientot":"The test link isn't open yet. We'll add it here as soon as it is.","ouvert":"Opened","compte":"The right account is ==the one your phone's Google Play uses==. With another account, Google says the app doesn't exist.","merci":"Thank you. One thing left: keep the game for 14 days.","merciAutre":"Test another game: just one step left","merciPartage":"Send this page to a friend on Android","sansGroupe":"Google says the app doesn't exist? Do step 1 first, then reopen this link.","ordi":"On a computer this works too, as long as you're signed in to your Android phone's Google account. The easiest way is still to open this page on the phone.","ordiWeb":"On a computer, {nom} also plays on the web.","bientotTexte":"We're getting its test version ready, with no date to announce yet. Meanwhile, test another game, or join the group already: it's the same one for all our games.","bientotTexteSeul":"We're getting its test version ready, with no date to announce yet. Meanwhile, test another game.","autreJeu":"Test another game","sortiTitre":"It installs directly","sortiTexte":"No need to be a tester: it installs like any other game.","sortiBouton":"Open on Google Play","sortiAide":"To help us release the next ones, test a game that isn't out yet.","sortiAutre":"Test a game that isn't out yet","sortiIphone":"{nom} isn't available on iPhone for now: it's on Android.","iphoneTitre":"No testing on iPhone for now","iphoneTexte":"Testing runs through Google Play, so it's Android only. We'd rather tell you straight away.","iphoneWeb":"{nom} has a web version: you can play it here, nothing to install.","webBouton":"Play the web version","iphoneSansWeb":"{nom} has no web version yet. Other games do: look for the “Web version” label in the list.","iphoneChoix":"Some of our games have a web version you can play here: look for the “Web version” label in the list.","iphoneCompte":"Playing on the web doesn't count towards the 12 testers. Know someone on Android? Send them this page.","iphoneAppli":"If the web version doesn't display properly here, open it in Safari.","iphoneLien":"Open the iPhone version","partager":"Send this page","voirGestes":"See the two steps for Android","pqTitre":"Then keep the game for 14 days","pqTitreAutre":"Why 12 testers and 14 days","pqTexte":"Google only lets us release a game once **12 testers** have stayed signed up for **14 days in a row**. Keep the game installed and don't leave the test. No need to play for hours: just open it now and then.","pqRetour":"In return, no gifts and no money: you play the Android version before it's released, and what you tell us can change the game.","pqPions":"Twelve pawns: we need 12 testers, and one of them can be you.","pqRegle":"A ruler marked 1 to 14: the 14 days to hold.","pqJours":"days","pqTesteurs":"testers","toi":"you","compteur":"{n} of {o} signed up, counted on {date}.","jeuxTitre":"Games to test","jeuxTitreAutres":"All our games","jeuxSous":"Tap a game to test it.","jeuxIphone":"On iPhone, look for the “Web version” label.","etTest":"In testing","etBientot":"Soon","etSorti":"Out now","etWeb":"Web version","choisi":"Selected","sortisTitre":"Already out","annonceJeu":"Selected game: {nom}","aideTitre":"Stuck?","a1q":"Google says the app doesn't exist, or that I can't join","a1r":"It's almost always the account. In Google Play, tap your picture at the top right and pick the account that joined the group. Then reopen the link from step 2. If it's still stuck, this game's test may not be open to everyone yet: try another game.","a2q":"I can't see the Install button","a2r":"Wait a few minutes after “Become a tester”, then reopen the game's page on Google Play.","a2lien":"Reopen the Google Play page of {nom}","a3q":"I'm on an iPhone or a computer","a3r":"iPhone: testing is Android only for now. When a game has a web version, its button shows up as soon as you pick it. Computer: both steps work if you're signed in to your Android phone's Google account.","a4q":"I came from TikTok, Instagram or Snapchat","a4r":"Those apps open the page in their own browser, where Google often blocks sign-in. On Android, tap “Open in Chrome” in the yellow banner at the top of the page. Otherwise open the menu (the three dots at the top right), then “Open in browser”, or copy the link and paste it into your browser.","a5q":"How do I give feedback on a game?","a5r":"Open the game's page in Google Play, find “Private feedback to the developer” and write a few words. Only we read it.","a6q":"Does it cost anything? Do I get anything?","a6r":"Signing up and installing is free. We don't pay testers and we don't promise any reward.","piedQui":"Bylux Studio is two people: a small French mobile game studio.","piedVie":"This page sets no cookies and uses no trackers. Nothing is stored on your phone.","piedSouci":"A problem? Leave a comment under the video.","piedConf":"{nom} privacy policy","piedTapis":"Bylux Studio  /  mobile game workshop  /  format 12 × 14"}};
+var INSTANTANE = {"maj":"2026-11-22","objectif":12,"groupe":"https://groups.google.com/g/bylux-testeurs","production":[{"nom":"Dragonnet","paquet":"com.krimolux.dragonnet","play":"https://play.google.com/store/apps/details?id=com.krimolux.dragonnet","web":"https://dragonnet.online/","iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/dragonnet/confidentialite.html","age":"13+","icone":"icones/dragonnet.webp","image":"images/dragonnet-800.webp","genre":{"fr":"Survie","en":"Survival"},"accroche":{"fr":"Ton petit dragon défend son trésor jusqu’à l’aube.","en":"Your little dragon guards its treasure until dawn."}},{"nom":"Supernova Breaker","paquet":"com.krimolux.supernovabreaker","play":"https://play.google.com/store/apps/details?id=com.krimolux.supernovabreaker","web":null,"iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/supernova-breaker/confidentialite.html","age":"13+","icone":"icones/supernova.webp","image":"images/supernova-800.webp","genre":{"fr":"Casse-briques roguelite","en":"Roguelite brick breaker"},"accroche":{"fr":"Fusionne tes orbes, casse les briques et déclenche une SUPERNOVA !","en":"Fuse your orbs, smash the bricks and trigger a SUPERNOVA!"}}],"jeux":[{"nom":"Lockdown: Extraction","paquet":"com.byzirtox.lockdown","inscription":"https://play.google.com/apps/testing/com.byzirtox.lockdown","play":"https://play.google.com/store/apps/details?id=com.byzirtox.lockdown","web":"https://lockdown.dragonnet.online/","iphone":"","confidentialite":"https://lockdown.dragonnet.online/confidentialite.html","testeurs":12,"age":"16+","icone":"icones/lockdown.webp","image":"images/lockdown-800.webp","genre":{"fr":"Action · Extraction","en":"Action · Extraction"},"accroche":{"fr":"Bouclage total : fouille, survis et sors vivant avec le butin.","en":"Total lockdown: scavenge, survive and get out alive with the loot."},"vedette":true},{"nom":"Dice Realm","paquet":"","inscription":null,"play":null,"web":null,"iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/dice-realm/confidentialite.html","testeurs":0,"age":null,"icone":"icones/dice.webp","image":"images/dice-800.webp","bientot":true,"genre":{"fr":"Cartes et dés","en":"Cards & dice"},"accroche":{"fr":"Lance le dé, invoque tes monstres et brise les sept sceaux.","en":"Roll the die, summon your monsters and break the seven seals."}},{"nom":"Trading Simulator","paquet":"com.byzirtox.tradingsimulator","inscription":"https://play.google.com/apps/testing/com.byzirtox.tradingsimulator","play":"https://play.google.com/store/apps/details?id=com.byzirtox.tradingsimulator","web":null,"iphone":"","testeurs":12,"age":null,"icone":"icones/trading.webp","image":"images/trading-800.webp","vedette":true,"genre":{"fr":"Idle · Bourse","en":"Idle · Stock market"},"accroche":{"fr":"Mine, investis en Bourse et bâtis ton empire, un clic à la fois.","en":"Mine, invest on the stock market and build your empire, one tap at a time."}},{"nom":"Realm Looters","paquet":"com.byzirtox.realmlooters","inscription":"https://play.google.com/apps/testing/com.byzirtox.realmlooters","play":"https://play.google.com/store/apps/details?id=com.byzirtox.realmlooters","web":null,"iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/realm-looters/confidentialite.html","testeurs":12,"age":null,"icone":"icones/realm.webp","image":"images/realm-800.webp","vedette":true,"genre":{"fr":"Action · Donjons","en":"Action · Dungeons"},"accroche":{"fr":"Choisis ton héros, pille les donjons et ramène le butin.","en":"Pick your hero, raid the dungeons and bring the loot home."}},{"nom":"Last Bastion","paquet":"com.krimolux.dernierbastion","inscription":"https://play.google.com/apps/testing/com.krimolux.dernierbastion","play":"https://play.google.com/store/apps/details?id=com.krimolux.dernierbastion","web":"https://bastion.dragonnet.online/","iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/dernier-bastion/confidentialite.html","testeurs":7,"age":"13+","icone":"icones/bastion.webp","image":"images/bastion-800.webp","genre":{"fr":"Tower defense","en":"Tower defense"},"accroche":{"fr":"Construis tes tours, fais-les évoluer et tiens bon face aux boss.","en":"Build towers, upgrade them and hold the line against the bosses."}},{"nom":"Abyss Angler","paquet":"com.krimolux.pecheurabysses","inscription":"https://play.google.com/apps/testing/com.krimolux.pecheurabysses","play":"https://play.google.com/store/apps/details?id=com.krimolux.pecheurabysses","web":"https://abyss.dragonnet.online/","iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/pecheur-des-abysses/confidentialite.html","testeurs":9,"age":"13+","icone":"icones/abyss.webp","image":"images/abyss-800.webp","genre":{"fr":"Pêche idle","en":"Idle fishing"},"accroche":{"fr":"Lance ta ligne et plonge toujours plus profond dans les abysses.","en":"Cast your line and dive ever deeper into the abyss."}},{"nom":"Évasion Idle","paquet":"com.krimolux.evasionidle","inscription":"https://play.google.com/apps/testing/com.krimolux.evasionidle","play":"https://play.google.com/store/apps/details?id=com.krimolux.evasionidle","web":"https://evasion.dragonnet.online/","iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/evasion-idle/confidentialite.html","testeurs":6,"age":"13+","icone":"icones/evasion.webp","image":"images/evasion-800.webp","genre":{"fr":"Idle · Évasion","en":"Idle · Prison break"},"accroche":{"fr":"Creuse, trime et prépare la grande évasion, un clic à la fois.","en":"Dig, grind and plan the great escape, one tap at a time."}},{"nom":"Moka & Minou","paquet":"com.krimolux.mokaminou","inscription":"https://play.google.com/apps/testing/com.krimolux.mokaminou","play":"https://play.google.com/store/apps/details?id=com.krimolux.mokaminou","web":"https://moka.dragonnet.online/","iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/moka-minou/confidentialite.html","testeurs":6,"age":"13+","icone":"icones/moka.webp","image":"images/moka-800.webp","genre":{"fr":"Café de chats cosy","en":"Cozy cat café"},"accroche":{"fr":"Tiens un café douillet rempli de chats adorables.","en":"Run a cozy café full of adorable cats."}},{"nom":"Gunlight","paquet":"com.krimolux.gunlight","inscription":"https://play.google.com/apps/testing/com.krimolux.gunlight","play":"https://play.google.com/store/apps/details?id=com.krimolux.gunlight","web":"https://gunlight.dragonnet.online/","iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/gunlight/confidentialite.html","testeurs":5,"age":"13+","icone":"icones/gunlight.webp","image":"images/gunlight-800.webp","genre":{"fr":"Action tactique","en":"Tactical action"},"accroche":{"fr":"Ton escouade avance de nuit, lampes allumées, dans les ruines.","en":"Your squad pushes through the ruins at night, flashlights on."}},{"nom":"Village Bazaar","paquet":"com.krimolux.villagebazaar","inscription":"https://play.google.com/apps/testing/com.krimolux.villagebazaar","play":"https://play.google.com/store/apps/details?id=com.krimolux.villagebazaar","web":"https://bazaar.dragonnet.online/","iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/village-bazaar/confidentialite.html","testeurs":5,"age":"13+","icone":"icones/bazaar.webp","image":"images/bazaar-800.webp","genre":{"fr":"Gestion de village","en":"Village builder"},"accroche":{"fr":"Construis ton village et fais grandir ton bazar.","en":"Build your village and grow your bazaar."}},{"nom":"Têtes Vives","paquet":"com.krimolux.tetesvives","inscription":"https://play.google.com/apps/testing/com.krimolux.tetesvives","play":"https://play.google.com/store/apps/details?id=com.krimolux.tetesvives","web":null,"iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/tetes-vives/confidentialite.html","testeurs":0,"age":"13+","icone":"icones/tetesvives.webp","image":"images/tetesvives-800.webp","genre":{"fr":"Jeux de réflexion","en":"Brain games"},"accroche":{"fr":"18 petits jeux pour garder l’esprit vif, sans pub ni achat.","en":"18 little games to keep your mind sharp, no ads, no purchases."}},{"nom":"Neon Palace","paquet":"com.krimolux.neonpalace","inscription":"https://play.google.com/apps/testing/com.krimolux.neonpalace","play":"https://play.google.com/store/apps/details?id=com.krimolux.neonpalace","web":null,"iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/neon-palace/confidentialite.html","testeurs":0,"age":"13+","icone":"icones/neonpalace.webp","image":"images/neonpalace-800.webp","genre":{"fr":"Fusion et gestion","en":"Merge & management"},"accroche":{"fr":"Fusionne des objets, sers tes clients et rends son éclat à un hôtel néon.","en":"Merge items, serve your guests and make a neon hotel shine again."}},{"nom":"Vortex Hunger","paquet":"com.krimolux.vortexhunger","inscription":"https://play.google.com/apps/testing/com.krimolux.vortexhunger","play":"https://play.google.com/store/apps/details?id=com.krimolux.vortexhunger","web":null,"iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/vortex-hunger/confidentialite.html","testeurs":0,"age":"13+","icone":"icones/vortexhunger.webp","image":"images/vortexhunger-800.webp","genre":{"fr":"Arcade roguelite","en":"Roguelite arcade"},"accroche":{"fr":"Un trou noir affamé : avale les monstres, grandis et terrasse les boss !","en":"A hungry black hole: swallow monsters, grow bigger and take down the bosses!"},"vedette":true},{"nom":"Voltfill","paquet":"com.krimolux.voltfill","inscription":"https://play.google.com/apps/testing/com.krimolux.voltfill","play":"https://play.google.com/store/apps/details?id=com.krimolux.voltfill","web":null,"iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/voltfill/confidentialite.html","testeurs":0,"age":"13+","icone":"icones/voltfill.webp","image":"images/voltfill-800.webp","genre":{"fr":"Puzzle de blocs","en":"Block puzzle"},"accroche":{"fr":"Place les blocs, remplis lignes et colonnes et enchaîne les combos néon !","en":"Place blocks, fill rows and columns, and chain glowing neon combos!"}},{"nom":"PRISE!","paquet":"com.krimolux.prise","inscription":null,"play":null,"web":null,"iphone":"","confidentialite":"https://byzirtox.github.io/jeux-krimolux-pages/prise/confidentialite.html","testeurs":0,"age":"13+","icone":"icones/prise.webp","image":"images/prise-800.webp","bientot":true,"genre":{"fr":"Escalade","en":"Climbing"},"accroche":{"fr":"Enchaîne les prises et grimpe des salles aux falaises, toujours plus haut.","en":"Chain the holds and climb from gyms to cliffs, ever higher."}}]};
+var FICHIERS = {"images/abyss-480.webp":1,"images/abyss-800.webp":1,"images/bastion-480.webp":1,"images/bastion-800.webp":1,"images/bazaar-480.webp":1,"images/bazaar-800.webp":1,"images/casino-480.webp":1,"images/casino-800.webp":1,"images/dice-480.webp":1,"images/dice-800.webp":1,"images/dragonnet-480.webp":1,"images/dragonnet-800.webp":1,"images/evasion-480.webp":1,"images/evasion-800.webp":1,"images/gunlight-480.webp":1,"images/gunlight-800.webp":1,"images/lockdown-480.webp":1,"images/lockdown-800.webp":1,"images/logo-bylux-192.webp":1,"images/logo-bylux-96.webp":1,"images/moka-480.webp":1,"images/moka-800.webp":1,"images/neonpalace-480.webp":1,"images/neonpalace-800.webp":1,"images/prise-480.webp":1,"images/prise-800.webp":1,"images/realm-480.webp":1,"images/realm-800.webp":1,"images/supernova-480.webp":1,"images/supernova-800.webp":1,"images/tetesvives-480.webp":1,"images/tetesvives-800.webp":1,"images/trading-480.webp":1,"images/trading-800.webp":1,"images/voltfill-480.webp":1,"images/voltfill-800.webp":1,"images/vortexhunger-480.webp":1,"images/vortexhunger-800.webp":1,"icones/abyss.webp":1,"icones/bastion.webp":1,"icones/bazaar.webp":1,"icones/casino.webp":1,"icones/dice.webp":1,"icones/dragonnet.webp":1,"icones/evasion.webp":1,"icones/gunlight.webp":1,"icones/lockdown.webp":1,"icones/moka.webp":1,"icones/neonpalace.webp":1,"icones/prise.webp":1,"icones/realm.webp":1,"icones/supernova.webp":1,"icones/tetesvives.webp":1,"icones/trading.webp":1,"icones/voltfill.webp":1,"icones/vortexhunger.webp":1};
+var FRAICHEUR_JOURS = 7;
+var CHROME_SUR_GESTES = true;
+var ATTENTE_CHROME = 1100;
+var doc = document;
+var racine = doc.documentElement;
+var page = doc.getElementById('page');
+var NS = 'http://www.w3.org/2000/svg';
+var etat = {
+langue: 'fr',
+langueForcee: false,
+jeu: null,
+g: 0,
+c: null,
+vient: 0,
+copie: null,
+copieOu: null,
+ouverts: {},
+donnees: null
+};
+function possede(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+function ajouter(el, e) {
+var i;
+if (e === null || e === undefined || e === false || e === '') return;
+if (Array.isArray(e)) { for (i = 0; i < e.length; i++) ajouter(el, e[i]); return; }
+el.appendChild(e.nodeType ? e : doc.createTextNode(String(e)));
+}
+function h(tag, attrs) {
+var el = doc.createElement(tag), k, v, i;
+if (attrs) {
+for (k in attrs) {
+if (!possede(attrs, k)) continue;
+v = attrs[k];
+if (v === null || v === undefined || v === false) continue;
+el.setAttribute(k, v === true ? '' : String(v));
+}
+}
+for (i = 2; i < arguments.length; i++) ajouter(el, arguments[i]);
+return el;
+}
+function vider(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+function trait(l, vb, chemin) {
+var s = doc.createElementNS(NS, 'svg'), p = doc.createElementNS(NS, 'path');
+s.setAttribute('viewBox', vb);
+s.setAttribute('width', l);
+s.setAttribute('height', l);
+s.setAttribute('aria-hidden', 'true');
+s.setAttribute('focusable', 'false');
+p.setAttribute('d', chemin);
+p.setAttribute('fill', 'none');
+p.setAttribute('stroke', 'currentColor');
+p.setAttribute('stroke-width', '2.6');
+p.setAttribute('stroke-linecap', 'round');
+p.setAttribute('stroke-linejoin', 'round');
+s.appendChild(p);
+return s;
+}
+function flecheSortie() { return trait(20, '0 0 24 24', 'M7 17 17 7M9 7h8v8'); }
+function flecheHaut() { return trait(20, '0 0 24 24', 'M12 19V5m0 0-6 6m6-6 6 6'); }
+function flecheBas() { return trait(20, '0 0 24 24', 'M12 5v14m0 0-6-6m6 6 6-6'); }
+function coche(l) { return trait(l || 16, '0 0 24 24', 'm5 12.5 4.5 4.5L19 7.5'); }
+function pion(classe, legende) {
+var s = doc.createElementNS(NS, 'svg'), u = doc.createElementNS(NS, 'use');
+s.setAttribute('viewBox', '0 0 20 26');
+s.setAttribute('aria-hidden', 'true');
+s.setAttribute('focusable', 'false');
+u.setAttribute('href', '#pion');
+u.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', '#pion');
+s.appendChild(u);
+return h('span', { 'class': classe || null }, s, legende ? h('b', null, legende) : null);
+}
+function typo(s) {
+return String(s).replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+}
+function t(cle, vars) {
+var s = TEXTES[etat.langue] ? TEXTES[etat.langue][cle] : undefined;
+if (s === undefined) s = TEXTES.fr[cle];
+if (s === undefined) return '';
+if (vars) {
+s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] === undefined ? m : String(vars[k]); });
+}
+return etat.langue === 'fr' ? typo(s) : s;
+}
+function riche(s) {
+var frag = doc.createDocumentFragment(), re = /(\*\*|==)(.+?)\1/g, i = 0, m;
+while ((m = re.exec(s))) {
+if (m.index > i) frag.appendChild(doc.createTextNode(s.slice(i, m.index)));
+frag.appendChild(m[1] === '**' ? h('b', null, m[2]) : h('span', { 'class': 'fluo' }, m[2]));
+i = m.index + m[0].length;
+}
+if (i < s.length) frag.appendChild(doc.createTextNode(s.slice(i)));
+return frag;
+}
+function loc(o) {
+var s = '';
+if (typeof o === 'string') s = o;
+else if (o && typeof o === 'object') s = o[etat.langue] || o.en || o.fr || '';
+return etat.langue === 'fr' ? typo(s) : String(s);
+}
+function langueDuTelephone() {
+var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || navigator.userLanguage || ''];
+var i, c;
+for (i = 0; i < l.length; i++) {
+c = String(l[i] || '').toLowerCase();
+if (c.indexOf('fr') === 0) return 'fr';
+if (c.indexOf('en') === 0) return 'en';
+}
+return 'en';
+}
+var app = (function () {
+var ua = navigator.userAgent || '';
+var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+var android = /Android/i.test(ua);
+var appli = null;
+if (/musical_ly|BytedanceWebview|ByteLocale|TikTok|trill_/i.test(ua)) appli = 'TikTok';
+else if (/Instagram/i.test(ua)) appli = 'Instagram';
+else if (/FBAN|FBAV|FB_IAB|FB4A|FBIOS/i.test(ua)) appli = 'Facebook';
+else if (/Snapchat/i.test(ua)) appli = 'Snapchat';
+else if (/\bLine\//i.test(ua)) appli = 'Line';
+else if (/Twitter/i.test(ua)) appli = 'X';
+else if (android && /; wv\)/.test(ua)) appli = '?';
+else if (ios && /AppleWebKit/i.test(ua) && !/Safari\//i.test(ua)) appli = '?';
+return { ios: ios, android: android, mobile: ios || android || /Mobi/i.test(ua), appli: appli };
+})();
+function https(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>\\]+$/.test(u) ? u : null; }
+function local(p) { return typeof p === 'string' && /^[\w.\/-]+$/.test(p) && p.indexOf('..') < 0 && p.charAt(0) !== '/' ? p : null; }
+function cle(s) {
+s = String(s === null || s === undefined ? '' : s).toLowerCase();
+try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { /* vieux navigateur : tant pis pour les accents */ }
+return s.replace(/[^a-z0-9]+/g, '');
+}
+function dateMaj(maj) {
+var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{1,2}):(\d{2}))?/.exec(String(maj || ''));
+if (!m) return null;
+return new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 12), +(m[5] || 0));
+}
+function fusionner(d, c) {
+var jeux, majC, vus = 0;
+if (!d || !c || typeof c !== 'object' || !c.testeurs || typeof c.testeurs !== 'object') return d;
+jeux = (Array.isArray(d.jeux) ? d.jeux : []).map(function (j) {
+var n = j && j.paquet ? c.testeurs[j.paquet] : undefined, copie, k;
+if (typeof n !== 'number' || n < 0 || n > 500 || n !== Math.floor(n)) return j;
+vus++;
+copie = {};
+for (k in j) if (possede(j, k)) copie[k] = j[k];
+copie.testeurs = n;
+return copie;
+});
+if (!vus) return d;
+majC = typeof c.maj === 'string' ? c.maj : '';
+return { maj: majC && String(d.maj || '') < majC ? majC : d.maj, objectif: d.objectif, groupe: d.groupe, production: d.production, jeux: jeux };
+}
+function deux(o) {
+if (!o || typeof o !== 'object') return typeof o === 'string' ? o : '';
+return { fr: String(o.fr || o.en || ''), en: String(o.en || o.fr || '') };
+}
+function normaliser(d) {
+var jeux = [], vus = {}, d2 = d && typeof d === 'object' ? d : {};
+var maj = dateMaj(d2.maj), age = maj ? (Date.now() - maj.getTime()) / 864e5 : 1e9;
+var frais = !!maj && age >= -1 && age <= FRAICHEUR_JOURS;
+function prendre(j, sorti) {
+var m, slug, inscription, cles, paquet;
+if (!j || typeof j !== 'object' || j.masque === true || !j.nom) return;
+m = /^icones\/([\w-]+)\.webp$/.exec(j.icone || '');
+slug = m ? m[1].toLowerCase() : cle(j.nom);
+if (!slug || vus[slug]) return;
+vus[slug] = 1;
+inscription = https(j.inscription);
+paquet = typeof j.paquet === 'string' ? j.paquet : '';
+cles = [cle(slug), cle(j.nom)];
+if (paquet) { cles.push(cle(paquet)); cles.push(cle(paquet.split('.').pop())); }
+jeux.push({
+slug: slug,
+nom: String(j.nom),
+etat: sorti ? 'sorti' : (j.bientot === true || !inscription ? 'bientot' : 'test'),
+inscription: inscription,
+play: https(j.play),
+web: https(j.web),
+iphone: https(j.iphone),
+confidentialite: https(j.confidentialite),
+age: typeof j.age === 'string' && /^\d{1,2}\+$/.test(j.age) ? j.age : null,
+icone: local(j.icone),
+image: local(j.image),
+genre: deux(j.genre),
+accroche: deux(j.accroche),
+vedette: j.vedette === true,
+testeurs: frais ? Math.max(0, Math.floor(Number(j.testeurs) || 0)) : 0,
+cles: cles
+});
+}
+(Array.isArray(d2.jeux) ? d2.jeux : []).forEach(function (j) { prendre(j, false); });
+(Array.isArray(d2.production) ? d2.production : []).forEach(function (j) { prendre(j, true); });
+return {
+jeux: jeux,
+groupe: https(d2.groupe),
+objectif: Math.max(1, Math.floor(Number(d2.objectif) || 12)),
+maj: frais ? maj : null
+};
+}
+function trouver(v) {
+var k = cle(v), jeux = etat.donnees.jeux, i, n, debut = [];
+if (!k) return null;
+for (i = 0; i < jeux.length; i++) if (jeux[i].cles.indexOf(k) >= 0) return jeux[i];
+if (k.length < 4) return null;
+for (i = 0; i < jeux.length; i++) {
+for (n = 0; n < jeux[i].cles.length; n++) {
+if (jeux[i].cles[n].indexOf(k) === 0) { debut.push(jeux[i]); break; }
+}
+}
+return debut.length === 1 ? debut[0] : null;
+}
+function jeuCourant() {
+var jeux = etat.donnees.jeux, i;
+if (!etat.jeu) return null;
+for (i = 0; i < jeux.length; i++) if (jeux[i].slug === etat.jeu) return jeux[i];
+return null;
+}
+function lireUrl() {
+var p = null, l, jeu, g;
+try { p = new URLSearchParams(location.search); } catch (e) { p = null; }
+l = String((p && p.get('lang')) || '').toLowerCase().slice(0, 2);
+etat.langueForcee = l === 'fr' || l === 'en';
+etat.langue = etat.langueForcee ? l : langueDuTelephone();
+jeu = trouver(p && p.get('jeu'));
+etat.jeu = jeu ? jeu.slug : null;
+g = parseInt((p && p.get('g')) || '', 10);
+etat.g = g >= 1 && g <= 3 ? g : 0;
+etat.c = p && p.get('c') === '0' ? 0 : null;
+}
+function groupeOuvert() { return etat.g === 1 || etat.g === 3; }
+function testOuvert() { return etat.g >= 2; }
+function requete(jeu, lang, g, c) {
+var p = [];
+if (jeu) p.push('jeu=' + encodeURIComponent(jeu));
+if (lang) p.push('lang=' + lang);
+if (g) p.push('g=' + g);
+if (c === 0) p.push('c=0');
+return p.length ? '?' + p.join('&') : '';
+}
+function ecrireUrl(pousser) {
+var q = requete(etat.jeu, etat.langueForcee ? etat.langue : null, etat.g, etat.c);
+try { history[pousser ? 'pushState' : 'replaceState'](null, '', q || location.pathname); } catch (e) { /* adresse figée : pas grave */ }
+}
+function lienJeu(slug) {
+return requete(slug, etat.langueForcee ? etat.langue : null, groupeOuvert() ? 1 : 0, etat.c) || location.pathname;
+}
+function adressePartage() {
+return location.href.split(/[?#]/)[0] + requete(etat.jeu, etat.langueForcee ? etat.langue : null, 0);
+}
+function versChrome(u) {
+var m = /^(https?):\/\/([^#]+)$/.exec(String(u || ''));
+if (!m) return null;
+return 'intent://' + m[2] + '#Intent;scheme=' + m[1] + ';package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(u) + ';end';
+}
+function messageCopie(k) { return etat.copie && etat.copieOu === k ? t(etat.copie) : null; }
+function image(j, grande) {
+var src = j.image, petite, a;
+if (!src) return null;
+petite = src.replace(/-800\.webp$/, '-480.webp');
+if (petite === src || !FICHIERS[petite]) petite = null;
+a = {};
+if (grande && petite) {
+a.sizes = '(min-width: 960px) 540px, 100vw';
+a.srcset = petite + ' 480w, ' + src + ' 800w';
+}
+a.src = grande || !petite ? src : petite;
+a.alt = grande ? t('altVisuel', { nom: j.nom }) : '';
+a.width = 800;
+a.height = 391;
+a.decoding = 'async';
+if (grande) a.fetchpriority = 'high'; else a.loading = 'lazy';
+return h('img', a);
+}
+function tampon(j) {
+return h('span', { 'class': 'tampon tampon--' + j.etat },
+t(j.etat === 'test' ? 'tamponTest' : j.etat === 'bientot' ? 'tamponBientot' : 'tamponSorti'));
+}
+function lienExterne(classe, href, texte, extra) {
+var a = { 'class': classe, href: href, target: '_blank', rel: 'noopener' }, k;
+if (extra) for (k in extra) if (possede(extra, k)) a[k] = extra[k];
+return h('a', a, h('span', null, texte), flecheSortie());
+}
+function compteur(j) {
+var d = etat.donnees, date;
+if (!j || j.etat !== 'test' || !d.maj) return null;
+try { date = new Intl.DateTimeFormat(etat.langue, { day: 'numeric', month: 'long' }).format(d.maj); }
+catch (e) { date = d.maj.toLocaleDateString(); }
+return { n: Math.min(j.testeurs, d.objectif), o: d.objectif, date: date };
+}
+function rendreAvis() {
+var boite = doc.getElementById('avis'), titre, chrome = null, message;
+vider(boite);
+if (!app.appli || app.ios) return;
+titre = app.appli === '?' ? t('avisTitreAutre') : t('avisTitre', { app: app.appli });
+if (app.android) chrome = versChrome(adressePartage());
+message = messageCopie('copier-avis');
+boite.appendChild(h('div', { 'class': 'avis', role: 'region', 'aria-label': titre },
+h('div', { 'class': 'cadre' },
+h('p', { 'class': 'avis__t' }, titre),
+h('p', { 'class': 'avis__p' }, riche(t(chrome ? 'avisChrome' : 'avisAutre'))),
+h('div', { 'class': 'avis__actions' },
+chrome && h('a', { 'class': 'btn btn--encre', href: chrome, 'data-k': 'chrome' }, h('span', null, t('ouvrirChrome')), flecheSortie()),
+h('button', { type: 'button', 'class': 'btn' + (chrome ? '' : ' btn--encre'), 'data-copier': '1', 'data-k': 'copier-avis' }, t('copier'))),
+message && h('p', { 'class': 'avis__etat' }, message))));
+}
+function rendreBandeau() {
+var autre = etat.langue === 'fr' ? 'en' : 'fr', l = doc.getElementById('langue');
+var saut = doc.getElementById('saut'), sous = doc.getElementById('marque-sous');
+if (l) {
+l.textContent = t('langueAutre');
+l.setAttribute('href', requete(etat.jeu, autre, etat.g, etat.c));
+l.setAttribute('lang', autre);
+l.setAttribute('hreflang', autre);
+l.setAttribute('data-k', 'langue');
+}
+if (saut) saut.textContent = t('saut');
+if (sous) sous.textContent = t('marqueSous');
+}
+function geste(n, o) {
+var mot = o.fait ? h('span', { 'class': 'tampon tampon--fait' }, t(o.tampon || 'ouvert'))
+: (o.attente ? h('span', { 'class': 'tampon tampon--bientot' }, t('tamponBientot')) : null);
+return h('li', { 'class': 'geste' + (o.fait ? ' geste--fait' : '') + (o.fait && etat.vient === n ? ' vient' : '') },
+h('div', { 'class': 'geste__tete' },
+h('span', { 'class': 'geste__num', 'aria-hidden': 'true' }, o.fait ? coche(20) : String(n)),
+h('h3', null, h('span', { 'class': 'vh' }, t('gesteN', { n: n })), o.titre),
+mot && h('span', { 'class': 'geste__tampon' }, mot)),
+o.bouton,
+h('p', { 'class': 'geste__p' }, riche(o.texte)),
+o.apres);
+}
+function corpsGestes(c, j, replie) {
+var gp = etat.donnees.groupe, n = 0, liste, rejoint = groupeOuvert(), ouvert = testOuvert();
+var bientot = !!j && j.etat === 'bientot', message;
+if (bientot) {
+if (!replie) c.appendChild(h('h2', null, t('carteTitreBientot')));
+c.appendChild(h('div', { 'class': 'carte__actions carte__actions--haut' },
+h('a', { 'class': 'btn btn--encre', href: '#jeux', 'data-k': 'autre' }, h('span', null, t('autreJeu')), flecheBas())));
+c.appendChild(h('p', { 'class': 'carte__p' }, t(gp ? 'bientotTexte' : 'bientotTexteSeul')));
+} else if (!replie) {
+c.appendChild(h('h2', null, t(gp ? 'carteTitre' : 'carteTitreUn')));
+}
+liste = h('ol', { 'class': 'gestes', role: 'list', style: 'list-style:none;margin:0;padding:0' });
+if (gp) {
+n++;
+liste.appendChild(geste(n, {
+fait: rejoint, titre: t('g1Titre'), texte: t('g1Texte'),
+bouton: lienExterne('btn' + (rejoint || bientot ? '' : ' btn--encre'), gp, t(rejoint ? 'g1Rouvrir' : 'g1Bouton'), { 'data-geste': '1', 'data-k': 'g1' })
+}));
+}
+n++;
+if (!j) {
+liste.appendChild(geste(n, {
+titre: t('g2TitreChoix'), texte: t('g2TexteChoix'),
+bouton: h('a', { 'class': 'btn' + (rejoint || !gp ? ' btn--encre' : ''), href: '#jeux', 'data-k': 'g2' }, h('span', null, t('g2Choix')), flecheHaut())
+}));
+} else if (bientot) {
+liste.appendChild(geste(n, { titre: t('g2Titre', { nom: j.nom }), texte: t('g2Bientot'), attente: true }));
+} else {
+liste.appendChild(geste(n, {
+fait: ouvert, titre: t('g2Titre', { nom: j.nom }), texte: t('g2Texte'),
+bouton: lienExterne('btn' + ((rejoint || !gp) && !ouvert ? ' btn--encre' : ''), j.inscription, t('g2Bouton'), { 'data-geste': '2', 'data-k': 'g2' })
+}));
+}
+c.appendChild(liste);
+if (ouvert && j && j.etat === 'test') {
+if (gp && !rejoint) {
+c.appendChild(h('p', { 'class': 'note note--merci' }, t('sansGroupe')));
+} else {
+c.appendChild(h('p', { 'class': 'note note--merci' }, t('merci')));
+if (!replie) {
+message = messageCopie('partager-merci');
+c.appendChild(h('div', { 'class': 'carte__actions' },
+h('a', { 'class': 'btn btn--encre', href: '#jeux', 'data-k': 'autre-merci' }, h('span', null, t('merciAutre')), flecheBas()),
+h('button', { type: 'button', 'class': 'btn', 'data-partager': '1', 'data-k': 'partager-merci' }, h('span', null, t('merciPartage')), flecheSortie()),
+message && h('p', { 'class': 'carte__etat' }, message)));
+}
+}
+}
+c.appendChild(h('p', { 'class': 'compte' }, riche(t('compte'))));
+if (!app.mobile) {
+c.appendChild(h('p', { 'class': 'note' }, t('ordi')));
+if (j && j.web) {
+c.appendChild(h('div', { 'class': 'carte__actions' },
+h('p', { 'class': 'geste__p' }, t('ordiWeb', { nom: j.nom })),
+lienExterne('btn', j.web, t('webBouton'), { 'data-k': 'web' })));
+}
+}
+}
+function corpsIphone(c, j) {
+var boutons = h('div', { 'class': 'carte__actions' }), message = messageCopie('partager');
+c.appendChild(h('h2', null, t('iphoneTitre')));
+c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneTexte')));
+if (!j) {
+c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneChoix')));
+} else {
+if (j.web) c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneWeb', { nom: j.nom })));
+else if (!j.iphone) c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneSansWeb', { nom: j.nom })));
+if (j.iphone) boutons.appendChild(lienExterne('btn btn--encre', j.iphone, t('iphoneLien'), { 'data-k': 'iphone' }));
+if (j.web) boutons.appendChild(lienExterne('btn' + (j.iphone ? '' : ' btn--encre'), j.web, t('webBouton'), { 'data-k': 'web' }));
+if (boutons.firstChild) c.appendChild(boutons);
+if (j.web && app.appli) c.appendChild(h('p', { 'class': 'note' }, t('iphoneAppli')));
+}
+c.appendChild(h('p', { 'class': 'note' }, t('iphoneCompte')));
+c.appendChild(h('div', { 'class': 'carte__actions' },
+h('button', { type: 'button', 'class': 'btn', 'data-partager': '1', 'data-k': 'partager' }, h('span', null, t('partager')), flecheSortie()),
+message && h('p', { 'class': 'carte__etat' }, message)));
+}
+function corpsSorti(c, j) {
+var boutons = h('div', { 'class': 'carte__actions' });
+c.appendChild(h('h2', null, t('sortiTitre')));
+c.appendChild(h('p', { 'class': 'carte__p' }, t('sortiTexte')));
+if (app.ios) {
+if (j.web) {
+c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneWeb', { nom: j.nom })));
+boutons.appendChild(lienExterne('btn btn--encre', j.web, t('webBouton'), { 'data-k': 'web' }));
+} else {
+c.appendChild(h('p', { 'class': 'carte__p' }, t('sortiIphone', { nom: j.nom })));
+}
+} else {
+if (j.play) boutons.appendChild(lienExterne('btn btn--encre', j.play, t('sortiBouton'), { 'data-k': 'play' }));
+if (j.web) boutons.appendChild(lienExterne('btn', j.web, t('webBouton'), { 'data-k': 'web' }));
+}
+if (boutons.firstChild) c.appendChild(boutons);
+c.appendChild(h('p', { 'class': 'note' }, t('sortiAide')));
+c.appendChild(h('div', { 'class': 'carte__actions' },
+h('a', { 'class': 'btn', href: '#jeux', 'data-k': 'autre' }, h('span', null, t('sortiAutre')), flecheBas())));
+}
+function carte(j) {
+var c = h('div', { 'class': 'carte', id: 'carte' }), d;
+c.appendChild(h('p', { 'class': 'carte__tete' },
+h('span', { 'class': 'carte__etiquette' }, t('carteEtiquette')),
+h('span', { 'class': 'carte__studio', 'aria-hidden': 'true' }, 'Bylux Studio')));
+if (j && j.etat === 'sorti') { corpsSorti(c, j); return c; }
+if (app.ios) {
+corpsIphone(c, j);
+d = h('details', { 'data-d': 'gestes', open: etat.ouverts.gestes ? true : null }, h('summary', { 'data-k': 'voir-gestes' }, t('voirGestes')));
+corpsGestes(d, j, true);
+c.appendChild(d);
+return c;
+}
+corpsGestes(c, j, false);
+return c;
+}
+function rendrePoste(j) {
+var sec = h('section', { 'class': 'poste' + (j ? '' : ' poste--choix'), id: 'poste', 'aria-labelledby': 'titre' });
+var col = h('div', { 'class': 'poste__jeu' }), grille = h('div', { 'class': 'poste__grille' });
+var img, acc, genre, meta, n, cleTitre;
+if (j) {
+cleTitre = j.etat === 'bientot' ? 'h1Bientot' : j.etat === 'sorti' ? 'h1Sorti' : (app.ios && !j.iphone ? 'h1Iphone' : 'h1Test');
+img = image(j, true);
+if (img) {
+col.appendChild(h('div', { 'class': 'tirage' },
+h('span', { 'class': 'ruban ruban--a', 'aria-hidden': 'true' }),
+h('span', { 'class': 'ruban ruban--b', 'aria-hidden': 'true' }),
+img,
+h('p', { 'class': 'tirage__tampon' }, tampon(j))));
+} else {
+col.appendChild(h('p', { 'class': 'fiche__tampon' }, tampon(j)));
+}
+col.appendChild(h('div', { 'class': 'fiche__nom' },
+j.icone && h('img', { 'class': 'fiche__icone', src: j.icone, alt: '', width: 54, height: 54, decoding: 'async' }),
+h('h1', { id: 'titre', tabindex: '-1' }, t(cleTitre, { nom: j.nom }))));
+acc = loc(j.accroche);
+if (acc) col.appendChild(h('p', { 'class': 'fiche__accroche' }, acc));
+genre = loc(j.genre);
+n = j.age ? parseInt(j.age, 10) : 0;
+meta = h('p', { 'class': 'fiche__meta' }, genre,
+n ? h('span', { 'class': 'fiche__age', title: t('age', { n: n }) }, h('span', { 'aria-hidden': 'true' }, j.age), h('span', { 'class': 'vh' }, t('age', { n: n }))) : null,
+' ',
+h('a', { href: '#jeux', 'data-k': 'changer' }, t('changer')));
+col.appendChild(meta);
+} else {
+col.appendChild(h('h1', { id: 'titre', tabindex: '-1' }, t('h1Choix')));
+col.appendChild(h('p', { 'class': 'fiche__accroche' }, t('sousChoix') + (app.ios ? ' ' + t('jeuxIphone') : '')));
+}
+grille.appendChild(col);
+if (j) grille.appendChild(h('div', { 'class': 'poste__carte' }, carte(j)));
+sec.appendChild(h('div', { 'class': 'cadre' }, grille));
+return sec;
+}
+function rendreCarteSeule() {
+return h('section', { 'class': 'poste poste--suite', 'aria-label': t('carteEtiquette') },
+h('div', { 'class': 'cadre' }, h('div', { style: 'max-width:620px' }, carte(null))));
+}
+function rendrePourquoi(j) {
+var d = etat.donnees, c = compteur(j), pions = h('div', { 'class': 'pions', role: 'img', 'aria-label': t('pqPions') });
+var regle = h('div', { 'class': 'regle', role: 'img', 'aria-label': t('pqRegle') }), i, classe;
+for (i = 0; i < d.objectif; i++) {
+if (c) classe = i < c.n ? 'plein' : (i === c.n ? 'toi' : '');
+else classe = i === 0 ? 'toi' : 'vide';
+pions.appendChild(pion(classe, classe === 'toi' ? t('toi') : null));
+}
+for (i = 1; i <= 14; i++) regle.appendChild(h('i', { 'aria-hidden': 'true' }, String(i)));
+return h('section', { 'class': 'pourquoi', id: 'pourquoi', 'aria-labelledby': 't-pourquoi' },
+h('div', { 'class': 'cadre' },
+h('div', { 'class': 'pourquoi__grille' },
+h('div', { 'class': 'pourquoi__texte' },
+h('h2', { id: 't-pourquoi' }, t((j && j.etat !== 'test') || app.ios ? 'pqTitreAutre' : 'pqTitre')),
+h('p', { 'class': 'pourquoi__p' }, riche(t('pqTexte'))),
+h('p', { 'class': 'pourquoi__p' }, t('pqRetour'))),
+h('div', { 'class': 'pourquoi__mesures' },
+h('div', { 'class': 'mesure' }, pions,
+h('span', { 'class': 'mesure__nom', 'aria-hidden': 'true' }, d.objectif + ' ' + t('pqTesteurs')),
+c && h('p', { 'class': 'pourquoi__compte' }, t('compteur', c))),
+h('div', { 'class': 'mesure' }, regle,
+h('span', { 'class': 'mesure__nom', 'aria-hidden': 'true' }, '14 ' + t('pqJours')))))));
+}
+function etiquettes(x, avecEtat) {
+var e = [];
+if (x.slug === etat.jeu) e.push(h('span', { 'class': 'etiquette etiquette--choisi' }, t('choisi')));
+if (avecEtat && x.etat === 'bientot') e.push(h('span', { 'class': 'etiquette etiquette--bientot' }, t('etBientot')));
+if (avecEtat && x.etat === 'sorti') e.push(h('span', { 'class': 'etiquette etiquette--sorti' }, t('etSorti')));
+if (x.web && (app.ios || !app.mobile)) e.push(h('span', { 'class': 'etiquette etiquette--web' }, t('etWeb')));
+return e;
+}
+function virgule() { return h('span', { 'class': 'vh' }, ', '); }
+function avecVirgules(e) {
+var r = [], i;
+for (i = 0; i < e.length; i++) { r.push(virgule()); r.push(e[i]); }
+return r;
+}
+function rangee(x) {
+var e = etiquettes(x, true);
+return h('li', null, h('a', { 'class': 'rangee', href: lienJeu(x.slug), 'data-jeu': x.slug, 'data-k': 'jeu-' + x.slug, 'aria-current': x.slug === etat.jeu ? 'true' : null },
+x.icone && h('img', { 'class': 'rangee__icone', src: x.icone, alt: '', width: 56, height: 56, loading: 'lazy', decoding: 'async' }),
+h('span', { 'class': 'rangee__texte' },
+h('span', { 'class': 'rangee__nom' }, x.nom),
+virgule(),
+h('span', { 'class': 'rangee__genre' }, loc(x.genre))),
+h('span', { 'class': 'rangee__etats' }, avecVirgules(e))));
+}
+function tuile(x) {
+var e = etiquettes(x, true);
+return h('li', null, h('a', { 'class': 'photo', href: lienJeu(x.slug), 'data-jeu': x.slug, 'data-k': 'jeu-' + x.slug, 'aria-current': x.slug === etat.jeu ? 'true' : null },
+h('span', { 'class': 'photo__cadre' }, image(x, false)),
+h('span', { 'class': 'photo__nom' }, x.nom),
+virgule(),
+h('span', { 'class': 'photo__genre' }, loc(x.genre)),
+avecVirgules(e.slice(0, 1))));
+}
+function enAvant(x) { return x.etat === 'test' && x.vedette && !!x.image; }
+function rendreJeux(j) {
+var tous = etat.donnees.jeux;
+var vedettes = tous.filter(enAvant);
+var reste = tous.filter(function (x) { return x.etat !== 'sorti' && !enAvant(x); });
+var sortis = tous.filter(function (x) { return x.etat === 'sorti'; });
+var cadre = h('div', { 'class': 'cadre' }), ul, ouverts, rangs;
+ouverts = reste.filter(function (x) { return x.etat === 'test'; });
+if (etat.donnees.maj) {
+rangs = ouverts.map(function (x, i) { return { x: x, i: i }; });
+rangs.sort(function (a, b) { return a.x.testeurs - b.x.testeurs || a.i - b.i; });
+ouverts = rangs.map(function (r) { return r.x; });
+}
+reste = ouverts.concat(reste.filter(function (x) { return x.etat !== 'test'; }));
+if (j) {
+cadre.appendChild(h('h2', { id: 't-jeux' }, t('jeuxTitreAutres')));
+cadre.appendChild(h('p', { 'class': 'jeux__sous' }, t('jeuxSous') + (app.ios ? ' ' + t('jeuxIphone') : '')));
+}
+if (vedettes.length) {
+ul = h('ul', { 'class': 'vedettes', role: 'list' });
+vedettes.forEach(function (x) { ul.appendChild(tuile(x)); });
+cadre.appendChild(ul);
+}
+if (reste.length) {
+ul = h('ul', { 'class': 'liste', role: 'list' });
+reste.forEach(function (x) { ul.appendChild(rangee(x)); });
+cadre.appendChild(ul);
+}
+if (sortis.length) {
+cadre.appendChild(h(j ? 'h3' : 'h2', { 'class': 'jeux__sortis' }, t('sortisTitre')));
+ul = h('ul', { 'class': 'liste', role: 'list' });
+sortis.forEach(function (x) { ul.appendChild(rangee(x)); });
+cadre.appendChild(ul);
+}
+return h('section', { 'class': 'jeux' + (j ? '' : ' jeux--choix'), id: 'jeux', tabindex: '-1', 'aria-labelledby': j ? 't-jeux' : null, 'aria-label': j ? null : t('jeuxTitre') }, cadre);
+}
+function question(k, q, reponse) {
+return h('details', { 'data-d': k, open: etat.ouverts[k] ? true : null },
+h('summary', { 'data-k': 'q-' + k }, h('span', null, q)),
+h('div', { 'class': 'bloc__r' }, reponse));
+}
+function rendreAide(j) {
+var bloc = h('div', { 'class': 'bloc' });
+bloc.appendChild(question('a1', t('a1q'), h('p', null, t('a1r'))));
+bloc.appendChild(question('a2', t('a2q'), [
+h('p', null, t('a2r')),
+j && j.etat === 'test' && j.play && h('a', { href: j.play, target: '_blank', rel: 'noopener', 'data-k': 'fiche' }, t('a2lien', { nom: j.nom }))
+]));
+bloc.appendChild(question('a3', t('a3q'), h('p', null, t('a3r'))));
+bloc.appendChild(question('a4', t('a4q'), [
+h('p', null, t('a4r')),
+h('button', { type: 'button', 'class': 'btn', 'data-copier': '1', 'data-k': 'copier-aide' }, t('copier')),
+messageCopie('copier-aide') && h('p', { style: 'margin-top:8px;font-weight:700' }, messageCopie('copier-aide'))
+]));
+bloc.appendChild(question('a5', t('a5q'), h('p', null, t('a5r'))));
+bloc.appendChild(question('a6', t('a6q'), h('p', null, t('a6r'))));
+return h('section', { 'class': 'aide', id: 'aide', 'aria-labelledby': 't-aide' },
+h('div', { 'class': 'cadre' }, h('h2', { id: 't-aide' }, t('aideTitre')), bloc));
+}
+function rendrePied(j) {
+var pied = doc.getElementById('pied');
+vider(pied);
+pied.appendChild(h('div', { 'class': 'cadre' },
+h('p', null, t('piedQui')),
+h('p', null, t('piedVie')),
+h('p', null, t('piedSouci')),
+j && j.confidentialite && h('p', null, h('a', { href: j.confidentialite, target: '_blank', rel: 'noopener', 'data-k': 'conf' }, t('piedConf', { nom: j.nom }))),
+h('p', { 'class': 'pied__tapis', 'aria-hidden': 'true' }, t('piedTapis'))));
+}
+function rendre(focus) {
+var j = jeuCourant(), actif = doc.activeElement, cleFocus = focus || null, blocs, i, md, el;
+if (!cleFocus && actif && actif.getAttribute) cleFocus = actif.getAttribute('data-k');
+racine.lang = etat.langue;
+doc.title = t('titre');
+md = doc.querySelector('meta[name="description"]');
+if (md) md.setAttribute('content', t('desc'));
+rendreAvis();
+rendreBandeau();
+blocs = [rendrePoste(j)];
+if (j) { blocs.push(rendrePourquoi(j)); blocs.push(rendreJeux(j)); }
+else { blocs.push(rendreJeux(null)); blocs.push(rendreCarteSeule()); blocs.push(rendrePourquoi(null)); }
+blocs.push(rendreAide(j));
+vider(page);
+for (i = 0; i < blocs.length; i++) page.appendChild(blocs[i]);
+rendrePied(j);
+if (cleFocus) {
+el = doc.querySelector('[data-k="' + cleFocus + '"]');
+if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+}
+}
+function annoncer(texte) {
+var a = doc.getElementById('annonce');
+if (a) { a.textContent = ''; window.setTimeout(function () { a.textContent = texte; }, 60); }
+}
+function choisir(slug) {
+var j, titre, poste;
+etat.jeu = slug;
+etat.g = groupeOuvert() ? 1 : 0;
+j = jeuCourant();
+if (!j) { etat.jeu = null; return; }
+ecrireUrl(true);
+rendre('aucun');
+annoncer(t('annonceJeu', { nom: j.nom }));
+poste = doc.getElementById('poste');
+titre = doc.getElementById('titre');
+racine.style.scrollBehavior = 'auto';
+window.scrollTo(0, poste ? Math.max(0, poste.getBoundingClientRect().top + (window.pageYOffset || 0) - 60) : 0);
+window.setTimeout(function () { racine.style.scrollBehavior = ''; }, 0);
+if (titre) { try { titre.focus({ preventScroll: true }); } catch (e) { titre.focus(); } }
+}
+function marquer(n) {
+var fini = false, retour;
+function tamponner() {
+if (fini) return;
+fini = true;
+etat.vient = n;
+rendre();
+etat.vient = 0;
+}
+if (n !== 1 && n !== 2) return;
+if (n === 1 ? groupeOuvert() : testOuvert()) return;
+etat.g += n;
+ecrireUrl(false);
+window.setTimeout(tamponner, 450);
+if (n !== 1) return;
+retour = function () {
+var cible;
+if (doc.visibilityState !== 'visible') return;
+doc.removeEventListener('visibilitychange', retour);
+tamponner();
+cible = testOuvert() ? null : doc.querySelector('[data-k="g2"]');
+if (!cible) return;
+try { cible.scrollIntoView({ block: 'center' }); } catch (e) { cible.scrollIntoView(); }
+};
+doc.addEventListener('visibilitychange', retour);
+}
+function tenterChrome(url, n) {
+var parti = false, quitte = false, cible = versChrome(url);
+function vu() { if (doc.visibilityState === 'hidden') parti = true; }
+function part() { quitte = true; }
+if (!cible) { marquer(n); return; }
+etat.c = 0;
+ecrireUrl(false);
+marquer(n);
+doc.addEventListener('visibilitychange', vu);
+window.addEventListener('pagehide', part);
+window.setTimeout(function () {
+doc.removeEventListener('visibilitychange', vu);
+window.removeEventListener('pagehide', part);
+if (quitte) return;
+if (parti) { etat.c = null; ecrireUrl(false); return; }
+location.href = url;
+}, ATTENTE_CHROME);
+location.href = cible;
+}
+function changerLangue() {
+etat.langue = etat.langue === 'fr' ? 'en' : 'fr';
+etat.langueForcee = true;
+ecrireUrl(false);
+rendre('langue');
+}
+function copier(cleFocus, cleReussi) {
+var u = adressePartage();
+function fin(ok) {
+etat.copie = ok ? (cleReussi || (app.ios ? 'copieIphone' : 'copie')) : 'copieEchec';
+etat.copieOu = cleFocus;
+rendre(cleFocus);
+annoncer(t(etat.copie));
+}
+function repli() {
+var ta, ok = false;
+try {
+ta = h('textarea', { readonly: true, 'aria-hidden': 'true', tabindex: '-1', style: 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0' });
+ta.value = u;
+doc.body.appendChild(ta);
+ta.select();
+ta.setSelectionRange(0, u.length);
+ok = doc.execCommand('copy');
+doc.body.removeChild(ta);
+} catch (e) { ok = false; }
+return ok;
+}
+if (repli()) { fin(true); return; }
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(u).then(function () { fin(true); }, function () { fin(false); });
+} else {
+fin(false);
+}
+}
+function partager(cleFocus) {
+if (navigator.share) {
+navigator.share({ title: t('titre'), url: adressePartage() }).then(null, function (e) {
+if (!e || e.name !== 'AbortError') copier(cleFocus, 'copiePartage');
+});
+} else {
+copier(cleFocus, 'copiePartage');
+}
+}
+function modifie(ev) { return ev.defaultPrevented || ev.button > 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey; }
+doc.addEventListener('click', function (ev) {
+var c = ev.target, el, n;
+if (!c || !c.closest) return;
+if ((el = c.closest('a[data-jeu]'))) {
+if (modifie(ev)) return;
+ev.preventDefault();
+choisir(el.getAttribute('data-jeu'));
+return;
+}
+if ((el = c.closest('#langue'))) {
+if (modifie(ev)) return;
+ev.preventDefault();
+changerLangue();
+return;
+}
+if ((el = c.closest('[data-geste]'))) {
+n = parseInt(el.getAttribute('data-geste'), 10);
+if (CHROME_SUR_GESTES && app.appli && app.android && etat.c !== 0 && !modifie(ev)) {
+ev.preventDefault();
+tenterChrome(el.getAttribute('href'), n);
+} else {
+marquer(n);
+}
+return;
+}
+if ((el = c.closest('[data-copier]'))) { copier(el.getAttribute('data-k')); return; }
+if ((el = c.closest('[data-partager]'))) { partager(el.getAttribute('data-k')); return; }
+if ((el = c.closest('a[href="#jeux"]'))) {
+window.setTimeout(function () {
+var s = doc.getElementById('jeux');
+if (s) { try { s.focus({ preventScroll: true }); } catch (e) { /* rien */ } }
+}, 0);
+}
+});
+doc.addEventListener('toggle', function (ev) {
+var d = ev.target, k = d && d.getAttribute ? d.getAttribute('data-d') : null;
+if (k) etat.ouverts[k] = !!d.open;
+}, true);
+window.addEventListener('popstate', function () { lireUrl(); rendre('aucun'); });
+function charger() {
+function json(u) {
+return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); });
+}
+if (!window.fetch || !window.Promise) return;
+Promise.all([json('jeux.json'), json('compteurs.json').then(null, function () { return null; })]).then(function (r) {
+var neuf = normaliser(fusionner(r[0], r[1]));
+if (!neuf.jeux.length) return;
+if (JSON.stringify(neuf) === JSON.stringify(etat.donnees)) return;
+etat.donnees = neuf;
+if (etat.jeu && !jeuCourant()) etat.jeu = null;
+rendre();
+}).then(null, function () { /* hors ligne ou fichier absent : l'instantané de la page suffit */ });
+}
+try {
+etat.donnees = normaliser(INSTANTANE);
+lireUrl();
+rendre('aucun');
+window.__pageTesteurs = true;
+if (doc.readyState === 'complete') window.setTimeout(charger, 600);
+else window.addEventListener('load', function () { window.setTimeout(charger, 600); });
+} catch (e) {
+racine.className = racine.className.replace(/\bjs\b/, '');
+if (window.console && console.error) console.error(e);
+}
+})();</script>
 </body>
 </html>

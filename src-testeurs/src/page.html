@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bylux Studio : deviens testeur</title>
+<meta name="description" content="Teste les jeux mobiles de Bylux Studio avant leur sortie. Deux gestes sur Google Play, avec ton compte Google.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bylux Studio">
+<meta property="og:title" content="Bylux Studio : deviens testeur">
+<meta property="og:description" content="Teste les jeux mobiles de Bylux Studio avant leur sortie. Deux gestes sur Google Play, avec ton compte Google.">
+<!-- Image du lien partagé (WhatsApp, Discord, Snapchat) : adresse absolue obligatoire, une seule pour toute la page. -->
+<meta property="og:image" content="https://byzirtox.github.io/jeux-krimolux-pages/testeurs/images/lockdown-800.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="391">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#173d31">
+<meta name="color-scheme" content="dark">
+<link rel="icon" type="image/webp" href="images/logo-bylux-96.webp">
+<link rel="preload" href="polices/bigshoulders-800-900.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className="js";setTimeout(function(){if(!window.__pageTesteurs)document.documentElement.className=""},4000)</script>
+<style>/*@@STYLE@@*/</style>
+</head>
+<body>
+<a class="saut" id="saut" href="#carte">Aller aux deux gestes</a>
+
+<!-- Encre des tampons : bords irréguliers, petits manques. Décor seulement. -->
+<svg class="hors" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="encre" x="-4%" y="-8%" width="108%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="bord"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.15" result="manques"/>
+    <feComposite in="bord" in2="manques" operator="in"/>
+  </filter>
+  <symbol id="pion" viewBox="0 0 20 26">
+    <circle cx="10" cy="6.2" r="5"/>
+    <path d="M10 10.5C5.4 10.5 3.1 14.8 2.4 20.7 2.2 22.3 3.3 23.5 4.8 23.5H15.2C16.7 23.5 17.8 22.3 17.6 20.7 16.9 14.8 14.6 10.5 10 10.5Z"/>
+  </symbol>
+</svg>
+
+<div id="avis"></div>
+
+<header class="bandeau">
+  <div class="cadre bandeau__in">
+    <p class="marque"><span>Bylux Studio</span> <small id="marque-sous">atelier de jeux mobiles</small></p>
+    <a class="langue" id="langue" href="?lang=en" lang="en" hreflang="en">English</a>
+  </div>
+</header>
+
+<main id="page">
+  <!-- Page de secours : visible sans JavaScript, ou si le script casse. Le script la remplace. -->
+  <div class="cadre secours" id="secours">
+/*@@SECOURS@@*/
+  </div>
+</main>
+
+<footer class="pied" id="pied"></footer>
+<p class="vh" id="annonce" aria-live="polite"></p>
+
+<script>/*@@SCRIPT@@*/</script>
+</body>
+</html>
