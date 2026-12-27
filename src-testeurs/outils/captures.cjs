@@ -39,7 +39,8 @@ const TAILLES = [[360, 640, 'android'], [412, 915, 'android'], [1280, 800, 'pc']
 const ETATS = [
   ['choix', '', true],
   ['lockdown', '?jeu=lockdown', true],
-  ['bientot', '?jeu=dice', false],
+  ['nouveau', '?jeu=stonetostars', false],
+  ['casino', '?jeu=casino', false],
   ['sorti', '?jeu=dragonnet', false],
   ['groupe-rejoint', '?jeu=realm&g=1', false],
   // g=3 : les deux liens ouverts (les captures « avant » ont été prises avec l'ancienne notation, g=2).
@@ -56,7 +57,11 @@ VUES.push(
   ['390-iphone-web', 390, 844, 'iphone', 'fr-FR', '?jeu=lockdown', true],
   ['390-iphone-sans-web', 390, 844, 'iphone', 'fr-FR', '?jeu=trading', false],
   ['360-anglais', 360, 640, 'android', 'en-GB', '?jeu=trading', false],
-  ['412-bientot-en', 412, 915, 'android', 'en-US', '?jeu=dice', false],
+  ['412-scrapkings-en', 412, 915, 'android', 'en-US', '?jeu=scrapkings', false],
+  // La page n'a que le français et l'anglais : un téléphone en arabe doit recevoir l'anglais, sans rien casser.
+  ['360-arabe-choix', 360, 640, 'android', 'ar-EG', '', true],
+  ['412-arabe-stone', 412, 915, 'android', 'ar-EG', '?jeu=stonetostars', true],
+  ['1280-arabe-prise', 1280, 800, 'pc', 'ar-EG', '?jeu=prise', true],
   ['1280-sorti-en', 1280, 800, 'pc', 'en-US', '?jeu=supernova', false],
 );
 
@@ -90,7 +95,7 @@ VUES.push(
     // Compter, dès le départ, les fois où la page se dessine en entier : une fois au chargement, et il n'en faut pas d'autre.
     await page.addInitScript(() => {
       window.__rendus = 0;
-      new MutationObserver((l) => { for (const m of l) if (m.target.id === 'page' && m.removedNodes.length) window.__rendus++; })
+      new MutationObserver((l) => { if (l.some((m) => m.target.id === 'page' && m.removedNodes.length)) window.__rendus++; })
         .observe(document, { childList: true, subtree: true });
     });
     await page.goto(base + adresse, { waitUntil: 'networkidle' });
@@ -134,10 +139,13 @@ VUES.push(
     if (pleine) {
       // faire venir les images paresseuses avant la capture pleine page
       await page.evaluate(async () => {
+        document.documentElement.style.scrollBehavior = 'auto';
         for (let y = 0; y < document.documentElement.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
         window.scrollTo(0, 0);
       });
       await page.waitForLoadState('networkidle');
+      // Sur un PC chargé, les dernières images paresseuses arrivent tard : on les attend (15 s au plus) avant de les juger.
+      await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth), null, { timeout: 15000 }).catch(() => null);
       await page.waitForTimeout(200);
       await page.screenshot({ path: path.join(sortie, nom + '-page.png'), fullPage: true });
       const cassees = await page.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).map((i) => i.getAttribute('src')));
@@ -151,7 +159,8 @@ VUES.push(
     if ((await ctx.cookies()).length) note(nom, 'cookie dans le navigateur');
     if (exterieurs.length) note(nom, 'appels vers l\'extérieur : ' + exterieurs.join(', '));
     if (etat.secours) note(nom, 'la page de secours est restée affichée');
-    if (etat.lang !== langue.slice(0, 2)) note(nom, `langue ${etat.lang} au lieu de ${langue.slice(0, 2)}`);
+    const attendue = langue.startsWith('fr') ? 'fr' : 'en';
+    if (etat.lang !== attendue) note(nom, `langue ${etat.lang} au lieu de ${attendue}`);
     mesures[nom] = {
       ecran: `${w}x${hgt}`, hauteur: etat.hauteur, ecrans: +(etat.hauteur / hgt).toFixed(1), mots: etat.mots,
       basPremierBouton: etat.premierBouton, hautGeste2: etat.hautGeste2, hautPremierJeu: etat.premierJeu,
@@ -178,7 +187,7 @@ VUES.push(
     page.on('pageerror', (e) => note('gestes', 'erreur de script : ' + e.message));
     await page.goto(base, { waitUntil: 'networkidle' });
     verifier((await page.$$eval('h1, h2', (l) => l.filter((e) => /jeux? à tester/i.test(e.textContent)).length)) === 1, 'sans jeu choisi : un seul titre parle des jeux à tester');
-    verifier((await page.$$eval('.vedettes a[data-jeu]', (l) => l.map((a) => a.getAttribute('data-jeu')))).indexOf('dice') < 0, 'aucun jeu « bientôt » dans les jeux mis en avant');
+    verifier((await page.$$eval('.vedettes a[data-jeu]', (l) => l.map((a) => a.getAttribute('data-jeu')))).sort().join() === 'abyss,bastion,prise,tetesvives', 'les quatre jeux mis en avant : Abyss Angler, Têtes Vives, Last Bastion, PRISE!');
     await page.click('a[data-jeu="bastion"]');
     await page.waitForTimeout(700);
     verifier(page.url().endsWith('?jeu=bastion'), 'toucher Last Bastion met ?jeu=bastion dans l\'adresse : ' + page.url().replace(base, ''));
@@ -191,7 +200,17 @@ VUES.push(
     await page.click('#langue');
     verifier(!(await page.$('[data-bascule]')), 'plus de case « J\'ai rejoint le groupe » : un seul état à comprendre');
     await page.goto(base + '?jeu=casino', { waitUntil: 'networkidle' });
-    verifier(!(await page.textContent('h1')).includes('Casino') && !(await page.$('a[data-jeu="casino"]')), 'le jeu masqué (Casino) ne s\'affiche pas, même par lien direct');
+    verifier((await page.textContent('h1')).includes('est déjà sorti') && !(await page.$('#carte a[data-geste]')), 'Casino Bylux est présenté comme sorti, sans les gestes de test');
+    for (const [slug, paquet] of [['prise', 'com.krimolux.prise'], ['dice', 'com.byzirtox.dicerealm'], ['scrapkings', 'com.krimolux.scrapkings'], ['stonetostars', 'com.krimolux.stonetostars']]) {
+      await page.goto(base + '?jeu=' + slug, { waitUntil: 'domcontentloaded' });
+      verifier((await page.getAttribute('#carte a[data-geste="2"]', 'href')) === 'https://play.google.com/apps/testing/' + paquet, `${slug} : lien de test ouvert vers ${paquet}`);
+    }
+    for (const [slug, n] of [['abyss', 11], ['tetesvives', 9], ['scrapkings', 0], ['lockdown', 12]]) {
+      await page.goto(base + '?jeu=' + slug, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(1200);
+      const c = await page.textContent('.pourquoi__compte').catch(() => '');
+      verifier(c.startsWith(n + ' inscrits sur 12') && /26.décembre/.test(c), `${slug} : « ${c} »`);
+    }
     for (const [param, attendu] of [['realm-looters', 'Realm Looters'], ['com.byzirtox.lockdown', 'Lockdown'], ['T%C3%AAtes%20Vives', 'Têtes Vives'], ['vortex', 'Vortex Hunger'], ['supernova', 'Supernova Breaker']]) {
       await page.goto(base + '?jeu=' + param, { waitUntil: 'domcontentloaded' });
       verifier((await page.textContent('h1')).includes(attendu), `?jeu=${decodeURIComponent(param)} affiche ${attendu}`);

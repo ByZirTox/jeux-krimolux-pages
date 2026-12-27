@@ -41,7 +41,7 @@ const TIKTOK = ANDROID.replace('SM-S921B)', 'SM-S921B; wv)') + ' musical_ly Byte
       ['groupe ouvert (Android)', ANDROID, '?jeu=realm&g=1'],
       ['test ouvert (Android)', ANDROID, '?jeu=realm&g=3'],
       ['choix du jeu (Android)', ANDROID, ''],
-      ['bientôt, en anglais', ANDROID, '?jeu=dice&lang=en'],
+      ['nouveau jeu, en anglais', ANDROID, '?jeu=scrapkings&lang=en'],
       ['déjà sorti', ANDROID, '?jeu=dragonnet'],
       ['iPhone', IPHONE, '?jeu=lockdown'],
       ['TikTok', TIKTOK, '?jeu=lockdown'],
