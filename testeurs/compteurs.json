@@ -1,18 +1,22 @@
 {
-  "maj": "2026-11-23T19:35",
+  "maj": "2026-12-26T21:00",
   "testeurs": {
-    "com.krimolux.casinobylux": 12,
-    "com.krimolux.dernierbastion": 8,
-    "com.krimolux.pecheurabysses": 10,
-    "com.krimolux.evasionidle": 7,
-    "com.krimolux.mokaminou": 7,
-    "com.krimolux.gunlight": 6,
-    "com.krimolux.villagebazaar": 6,
-    "com.byzirtox.lockdown": 12,
+    "com.krimolux.pecheurabysses": 11,
     "com.krimolux.tetesvives": 9,
-    "com.krimolux.neonpalace": 1,
-    "com.krimolux.vortexhunger": 0,
-    "com.krimolux.voltfill": 1,
-    "com.krimolux.supernovabreaker": 0
+    "com.krimolux.dernierbastion": 8,
+    "com.krimolux.prise": 8,
+    "com.krimolux.mokaminou": 7,
+    "com.krimolux.evasionidle": 7,
+    "com.krimolux.villagebazaar": 6,
+    "com.krimolux.gunlight": 6,
+    "com.byzirtox.dicerealm": 6,
+    "com.krimolux.neonpalace": 4,
+    "com.krimolux.voltfill": 3,
+    "com.krimolux.vortexhunger": 2,
+    "com.krimolux.scrapkings": 0,
+    "com.krimolux.stonetostars": 0,
+    "com.byzirtox.lockdown": 12,
+    "com.byzirtox.tradingsimulator": 12,
+    "com.byzirtox.realmlooters": 12
   }
 }
