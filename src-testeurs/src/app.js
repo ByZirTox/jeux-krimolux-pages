@@ -134,6 +134,9 @@
     return etat.langue === 'fr' ? typo(s) : String(s);
   }
 
+  /* Le nom que Google Play montrera : nomEn en anglais quand le jeu en a un. */
+  function nomDe(j) { return etat.langue === 'en' && j.nomEn ? j.nomEn : j.nom; }
+
   function langueDuTelephone() {
     var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || navigator.userLanguage || ''];
     var i, c;
@@ -223,10 +226,12 @@
       inscription = https(j.inscription);
       paquet = typeof j.paquet === 'string' ? j.paquet : '';
       cles = [cle(slug), cle(j.nom)];
+      if (j.nomEn) cles.push(cle(j.nomEn));
       if (paquet) { cles.push(cle(paquet)); cles.push(cle(paquet.split('.').pop())); }
       jeux.push({
         slug: slug,
         nom: String(j.nom),
+        nomEn: typeof j.nomEn === 'string' ? j.nomEn : '',
         /* Un lien absent reste « bientôt » : on n'invente jamais un lien de test. */
         etat: sorti ? 'sorti' : (j.bientot === true || !inscription ? 'bientot' : 'test'),
         inscription: inscription,
@@ -237,10 +242,11 @@
         age: typeof j.age === 'string' && /^\d{1,2}\+$/.test(j.age) ? j.age : null,
         icone: local(j.icone),
         image: local(j.image),
+        imageEn: local(j.imageEn),
         genre: deux(j.genre),
         accroche: deux(j.accroche),
         vedette: j.vedette === true,
-        testeurs: frais ? Math.max(0, Math.floor(Number(j.testeurs) || 0)) : 0,
+        testeurs: frais && typeof j.testeurs === 'number' ? Math.max(0, Math.floor(j.testeurs)) : null,
         cles: cles
       });
     }
@@ -334,7 +340,7 @@
   /* ---------- morceaux d'affichage ---------- */
 
   function image(j, grande) {
-    var src = j.image, petite, a;
+    var src = (etat.langue === 'en' && j.imageEn) || j.image, petite, a;
     if (!src) return null;
     petite = src.replace(/-800\.webp$/, '-480.webp');
     if (petite === src || !FICHIERS[petite]) petite = null;
@@ -344,7 +350,7 @@
       a.srcset = petite + ' 480w, ' + src + ' 800w';
     }
     a.src = grande || !petite ? src : petite;
-    a.alt = grande ? t('altVisuel', { nom: j.nom }) : '';
+    a.alt = grande ? t('altVisuel', { nom: nomDe(j) }) : '';
     a.width = 800;
     a.height = 391;
     a.decoding = 'async';
@@ -365,7 +371,7 @@
 
   function compteur(j) {
     var d = etat.donnees, date;
-    if (!j || j.etat !== 'test' || !d.maj) return null;
+    if (!j || j.etat !== 'test' || !d.maj || j.testeurs === null) return null;
     try { date = new Intl.DateTimeFormat(etat.langue, { day: 'numeric', month: 'long' }).format(d.maj); }
     catch (e) { date = d.maj.toLocaleDateString(); }
     return { n: Math.min(j.testeurs, d.objectif), o: d.objectif, date: date };
@@ -452,10 +458,10 @@
         bouton: h('a', { 'class': 'btn' + (rejoint || !gp ? ' btn--encre' : ''), href: '#jeux', 'data-k': 'g2' }, h('span', null, t('g2Choix')), flecheHaut())
       }));
     } else if (bientot) {
-      liste.appendChild(geste(n, { titre: t('g2Titre', { nom: j.nom }), texte: t('g2Bientot'), attente: true }));
+      liste.appendChild(geste(n, { titre: t('g2Titre', { nom: nomDe(j) }), texte: t('g2Bientot'), attente: true }));
     } else {
       liste.appendChild(geste(n, {
-        fait: ouvert, titre: t('g2Titre', { nom: j.nom }), texte: t('g2Texte'),
+        fait: ouvert, titre: t('g2Titre', { nom: nomDe(j) }), texte: t('g2Texte'),
         bouton: lienExterne('btn' + ((rejoint || !gp) && !ouvert ? ' btn--encre' : ''), j.inscription, t('g2Bouton'), { 'data-geste': '2', 'data-k': 'g2' })
       }));
     }
@@ -481,7 +487,7 @@
       c.appendChild(h('p', { 'class': 'note' }, t('ordi')));
       if (j && j.web) {
         c.appendChild(h('div', { 'class': 'carte__actions' },
-          h('p', { 'class': 'geste__p' }, t('ordiWeb', { nom: j.nom })),
+          h('p', { 'class': 'geste__p' }, t('ordiWeb', { nom: nomDe(j) })),
           lienExterne('btn', j.web, t('webBouton'), { 'data-k': 'web' })));
       }
     }
@@ -494,8 +500,8 @@
     if (!j) {
       c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneChoix')));
     } else {
-      if (j.web) c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneWeb', { nom: j.nom })));
-      else if (!j.iphone) c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneSansWeb', { nom: j.nom })));
+      if (j.web) c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneWeb', { nom: nomDe(j) })));
+      else if (!j.iphone) c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneSansWeb', { nom: nomDe(j) })));
       if (j.iphone) boutons.appendChild(lienExterne('btn btn--encre', j.iphone, t('iphoneLien'), { 'data-k': 'iphone' }));
       if (j.web) boutons.appendChild(lienExterne('btn' + (j.iphone ? '' : ' btn--encre'), j.web, t('webBouton'), { 'data-k': 'web' }));
       if (boutons.firstChild) c.appendChild(boutons);
@@ -513,10 +519,10 @@
     c.appendChild(h('p', { 'class': 'carte__p' }, t('sortiTexte')));
     if (app.ios) {
       if (j.web) {
-        c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneWeb', { nom: j.nom })));
+        c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneWeb', { nom: nomDe(j) })));
         boutons.appendChild(lienExterne('btn btn--encre', j.web, t('webBouton'), { 'data-k': 'web' }));
       } else {
-        c.appendChild(h('p', { 'class': 'carte__p' }, t('sortiIphone', { nom: j.nom })));
+        c.appendChild(h('p', { 'class': 'carte__p' }, t('sortiIphone', { nom: nomDe(j) })));
       }
     } else {
       if (j.play) boutons.appendChild(lienExterne('btn btn--encre', j.play, t('sortiBouton'), { 'data-k': 'play' }));
@@ -566,7 +572,7 @@
       }
       col.appendChild(h('div', { 'class': 'fiche__nom' },
         j.icone && h('img', { 'class': 'fiche__icone', src: j.icone, alt: '', width: 54, height: 54, decoding: 'async' }),
-        h('h1', { id: 'titre', tabindex: '-1' }, t(cleTitre, { nom: j.nom }))));
+        h('h1', { id: 'titre', tabindex: '-1' }, t(cleTitre, { nom: nomDe(j) }))));
       acc = loc(j.accroche);
       if (acc) col.appendChild(h('p', { 'class': 'fiche__accroche' }, acc));
       genre = loc(j.genre);
@@ -644,7 +650,7 @@
     return h('li', null, h('a', { 'class': 'rangee', href: lienJeu(x.slug), 'data-jeu': x.slug, 'data-k': 'jeu-' + x.slug, 'aria-current': x.slug === etat.jeu ? 'true' : null },
       x.icone && h('img', { 'class': 'rangee__icone', src: x.icone, alt: '', width: 56, height: 56, loading: 'lazy', decoding: 'async' }),
       h('span', { 'class': 'rangee__texte' },
-        h('span', { 'class': 'rangee__nom' }, x.nom),
+        h('span', { 'class': 'rangee__nom' }, nomDe(x)),
         virgule(),
         h('span', { 'class': 'rangee__genre' }, loc(x.genre))),
       h('span', { 'class': 'rangee__etats' }, avecVirgules(e))));
@@ -654,7 +660,7 @@
     var e = etiquettes(x, true);
     return h('li', null, h('a', { 'class': 'photo', href: lienJeu(x.slug), 'data-jeu': x.slug, 'data-k': 'jeu-' + x.slug, 'aria-current': x.slug === etat.jeu ? 'true' : null },
       h('span', { 'class': 'photo__cadre' }, image(x, false)),
-      h('span', { 'class': 'photo__nom' }, x.nom),
+      h('span', { 'class': 'photo__nom' }, nomDe(x)),
       virgule(),
       h('span', { 'class': 'photo__genre' }, loc(x.genre)),
       avecVirgules(e.slice(0, 1))));
@@ -674,7 +680,7 @@
     /* Avec un relevé frais, les jeux qui manquent le plus de testeurs passent devant (à égalité : l'ordre du fichier). */
     if (etat.donnees.maj) {
       rangs = ouverts.map(function (x, i) { return { x: x, i: i }; });
-      rangs.sort(function (a, b) { return a.x.testeurs - b.x.testeurs || a.i - b.i; });
+      rangs.sort(function (a, b) { return (a.x.testeurs || 0) - (b.x.testeurs || 0) || a.i - b.i; });
       ouverts = rangs.map(function (r) { return r.x; });
     }
     reste = ouverts.concat(reste.filter(function (x) { return x.etat !== 'test'; }));
@@ -717,7 +723,7 @@
     bloc.appendChild(question('a1', t('a1q'), h('p', null, t('a1r'))));
     bloc.appendChild(question('a2', t('a2q'), [
       h('p', null, t('a2r')),
-      j && j.etat === 'test' && j.play && h('a', { href: j.play, target: '_blank', rel: 'noopener', 'data-k': 'fiche' }, t('a2lien', { nom: j.nom }))
+      j && j.etat === 'test' && j.play && h('a', { href: j.play, target: '_blank', rel: 'noopener', 'data-k': 'fiche' }, t('a2lien', { nom: nomDe(j) }))
     ]));
     bloc.appendChild(question('a3', t('a3q'), h('p', null, t('a3r'))));
     bloc.appendChild(question('a4', t('a4q'), [
@@ -739,7 +745,7 @@
       h('p', null, t('piedVie')),
       h('p', null, t('piedSouci')),
       /* Le lien mène à la confidentialité du jeu choisi. Sans jeu, ou sans page connue pour lui : pas de lien. */
-      j && j.confidentialite && h('p', null, h('a', { href: j.confidentialite, target: '_blank', rel: 'noopener', 'data-k': 'conf' }, t('piedConf', { nom: j.nom }))),
+      j && j.confidentialite && h('p', null, h('a', { href: j.confidentialite, target: '_blank', rel: 'noopener', 'data-k': 'conf' }, t('piedConf', { nom: nomDe(j) }))),
       h('p', { 'class': 'pied__tapis', 'aria-hidden': 'true' }, t('piedTapis'))));
   }
 
@@ -784,7 +790,7 @@
     if (!j) { etat.jeu = null; return; }
     ecrireUrl(true);
     rendre('aucun');
-    annoncer(t('annonceJeu', { nom: j.nom }));
+    annoncer(t('annonceJeu', { nom: nomDe(j) }));
     poste = doc.getElementById('poste');
     titre = doc.getElementById('titre');
     /* Remonter tout de suite, sans défilement animé : le visiteur doit voir le jeu choisi à l'instant. */

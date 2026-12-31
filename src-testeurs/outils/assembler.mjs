@@ -57,13 +57,15 @@ const instantane = {
   jeux: visibles.map(alleger),
 };
 for (const j of [...instantane.jeux, ...instantane.production]) {
-  for (const champ of ['icone', 'image']) {
+  for (const champ of ['icone', 'image', 'imageEn']) {
     if (j[champ] && !fichiers[j[champ]]) alertes.push(`${j.nom} : fichier ${j[champ]} introuvable`);
   }
   for (const champ of ['inscription', 'play', 'web', 'iphone']) {
     if (j[champ] && !/^https:\/\//.test(j[champ])) alertes.push(`${j.nom} : ${champ} n'est pas une adresse https (ignoré par la page)`);
   }
 }
+const enTrop = [...(donnees.jeux || []), ...(donnees.production || [])].filter((j) => ['genre', 'accroche'].some((c) => j && j[c] && typeof j[c] === 'object' && Object.keys(j[c]).some((l) => l !== 'fr' && l !== 'en')));
+if (enTrop.length) alertes.push(`jeux.json : ${enTrop.length} jeu(x) avec des langues jamais affichées, à ranger dans src-testeurs/traductions-jeux.json`);
 if (donnees.groupe && !/^https:\/\//.test(donnees.groupe)) alertes.push('groupe : adresse non https (ignorée par la page)');
 
 // ---------- page de secours (sans JavaScript, ou script cassé) ----------

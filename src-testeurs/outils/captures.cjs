@@ -205,11 +205,16 @@ VUES.push(
       await page.goto(base + '?jeu=' + slug, { waitUntil: 'domcontentloaded' });
       verifier((await page.getAttribute('#carte a[data-geste="2"]', 'href')) === 'https://play.google.com/apps/testing/' + paquet, `${slug} : lien de test ouvert vers ${paquet}`);
     }
-    for (const [slug, n] of [['abyss', 11], ['tetesvives', 9], ['scrapkings', 0], ['lockdown', 12]]) {
+    for (const [slug, n] of [['abyss', 11], ['tetesvives', 9], ['lockdown', 12]]) {
       await page.goto(base + '?jeu=' + slug, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1200);
       const c = await page.textContent('.pourquoi__compte').catch(() => '');
       verifier(c.startsWith(n + ' inscrits sur 12') && /26.décembre/.test(c), `${slug} : « ${c} »`);
+    }
+    for (const slug of ['scrapkings', 'stonetostars', 'apothicaire', 'remede', 'visetboulons']) {
+      await page.goto(base + '?jeu=' + slug, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(1200);
+      verifier(!(await page.$('.pourquoi__compte')), `${slug} : pas de compteur sans relevé`);
     }
     for (const [param, attendu] of [['realm-looters', 'Realm Looters'], ['com.byzirtox.lockdown', 'Lockdown'], ['T%C3%AAtes%20Vives', 'Têtes Vives'], ['vortex', 'Vortex Hunger'], ['supernova', 'Supernova Breaker']]) {
       await page.goto(base + '?jeu=' + param, { waitUntil: 'domcontentloaded' });
