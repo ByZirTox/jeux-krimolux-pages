@@ -201,7 +201,7 @@ VUES.push(
     verifier(!(await page.$('[data-bascule]')), 'plus de case « J\'ai rejoint le groupe » : un seul état à comprendre');
     await page.goto(base + '?jeu=casino', { waitUntil: 'networkidle' });
     verifier((await page.textContent('h1')).includes('est déjà sorti') && !(await page.$('#carte a[data-geste]')), 'Casino Bylux est présenté comme sorti, sans les gestes de test');
-    for (const [slug, paquet] of [['prise', 'com.krimolux.prise'], ['dice', 'com.byzirtox.dicerealm'], ['scrapkings', 'com.krimolux.scrapkings'], ['stonetostars', 'com.krimolux.stonetostars']]) {
+    for (const [slug, paquet] of [['prise', 'com.krimolux.prise'], ['dice', 'com.byzirtox.dicerealm'], ['scrapkings', 'com.byzirtox.scrapkings'], ['stonetostars', 'com.byzirtox.stonetostars'], ['apothicaire', 'com.byzirtox.apothicaire'], ['remede', 'com.byzirtox.remedeoulegende'], ['visetboulons', 'com.byzirtox.visetboulons']]) {
       await page.goto(base + '?jeu=' + slug, { waitUntil: 'domcontentloaded' });
       verifier((await page.getAttribute('#carte a[data-geste="2"]', 'href')) === 'https://play.google.com/apps/testing/' + paquet, `${slug} : lien de test ouvert vers ${paquet}`);
     }
