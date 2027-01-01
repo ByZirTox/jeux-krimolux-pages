@@ -332,8 +332,8 @@ VUES.push(
     verifier((await parcours(p)) === 'ios' && p.url().includes('iphone') && p.url().includes('lang=en'), 'changer de langue garde le parcours : ' + p.url().replace(base, ''));
     await p.evaluate(() => { navigator.share = (d) => { window.__partage = d; return Promise.resolve(); }; });
     await p.click('#carte [data-partager]');
-    const envoye = await p.evaluate(() => (window.__partage || {}).url || '');
-    verifier(envoye.endsWith('?jeu=lockdown&lang=en'), 'l\'adresse envoyée ne fige pas le parcours : ' + envoye.replace(base, ''));
+    const adresseEnvoyee = await p.evaluate(() => (window.__partage || {}).url || '');
+    verifier(adresseEnvoyee.endsWith('?jeu=lockdown&lang=en'), 'l\'adresse envoyée ne fige pas le parcours : ' + adresseEnvoyee.replace(base, ''));
     await c.close();
 
     for (const [ua, nomUa] of [[UA.android, 'Android'], [UA.pc, 'ordinateur']]) {
