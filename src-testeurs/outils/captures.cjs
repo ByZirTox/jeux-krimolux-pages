@@ -56,6 +56,9 @@ VUES.push(
   ['412-tiktok', 412, 915, 'tiktok', 'fr-FR', '?jeu=lockdown', false],
   ['390-iphone-web', 390, 844, 'iphone', 'fr-FR', '?jeu=lockdown', true],
   ['390-iphone-sans-web', 390, 844, 'iphone', 'fr-FR', '?jeu=trading', false],
+  ['390-iphone-choix', 390, 844, 'iphone', 'fr-FR', '', true],
+  ['390-iphone-en', 390, 844, 'iphone', 'en-US', '?jeu=lockdown', true],
+  ['1280-adresse-iphone', 1280, 800, 'pc', 'fr-FR', '?iphone', true],
   ['360-anglais', 360, 640, 'android', 'en-GB', '?jeu=trading', false],
   ['412-scrapkings-en', 412, 915, 'android', 'en-US', '?jeu=scrapkings', false],
   // La page n'a que le français et l'anglais : un téléphone en arabe doit recevoir l'anglais, sans rien casser.
@@ -68,7 +71,8 @@ VUES.push(
 (async () => {
   await new Promise((ok) => serveur.listen(0, '127.0.0.1', ok));
   const base = `http://127.0.0.1:${serveur.address().port}/`;
-  const nav = await chromium.launch({ channel: 'msedge', headless: true });
+  // CHROME_EXE=<chrome-headless-shell.exe> s'il est donné, sinon Edge sans fenêtre.
+  const nav = await chromium.launch(process.env.CHROME_EXE ? { executablePath: process.env.CHROME_EXE, headless: true } : { channel: 'msedge', headless: true });
   const soucis = [];
   const mesures = {};
   const note = (vue, texte) => { soucis.push(`${vue} : ${texte}`); };
@@ -288,6 +292,83 @@ VUES.push(
     await p2.waitForTimeout(500);
     verifier(p2.url().includes('g=1') && p2.url().includes('c=0'), 'TikTok : au retour, la page se souvient que le groupe est ouvert et que Chrome n\'a pas répondu : ' + p2.url().replace(base, ''));
     await tk.close();
+
+    // ---------- iPhone : parcours, adresses, garde-fou ----------
+    const TESTFLIGHT = 'https://apps.apple.com/app/testflight/id899247664';
+    const brut = fs.readFileSync(path.join(servi, 'jeux.json'), 'utf8');
+    const avecIos = (liens) => {
+      const d = JSON.parse(brut);
+      for (const j of [...d.jeux, ...d.production]) if (liens[j.paquet]) j.ios = { lien: liens[j.paquet], etat: 'ouvert' };
+      return JSON.stringify(d);
+    };
+    const appareil = async (ua, w, hgt, liens) => {
+      const c = await contexte({ viewport: { width: w, height: hgt }, userAgent: ua, locale: 'fr-FR', isMobile: ua !== UA.pc, hasTouch: ua !== UA.pc });
+      await dehors(c);
+      if (liens) await c.route('**/jeux.json', (r) => r.fulfill({ contentType: 'application/json', body: avecIos(liens) }));
+      const p = await c.newPage();
+      p.on('pageerror', (e) => note('gestes', 'erreur de script : ' + e.message));
+      return [c, p];
+    };
+    const aller = async (p, adresse) => { await p.goto(base + adresse, { waitUntil: 'networkidle' }); await p.waitForTimeout(1200); };
+    const parcours = (p) => p.getAttribute('.tel a[aria-current=true]', 'data-tel');
+    const hrefs = (p) => p.$$eval('#page a[href^="http"]', (l) => l.map((a) => a.getAttribute('href')));
+
+    let [c, p] = await appareil(UA.iphone, 390, 844);
+    await aller(p, '?jeu=lockdown');
+    verifier((await parcours(p)) === 'ios', 'un iPhone arrive sur le parcours iPhone');
+    verifier((await p.textContent('h1')).includes('bientôt sur iPhone'), 'test fermé : « bientôt sur iPhone » dans le titre');
+    let h = await hrefs(p);
+    verifier(h.includes(TESTFLIGHT) && h.includes('https://lockdown.dragonnet.online/') && !h.some((u) => /testflight\.apple\.com|play\.google|groups\.google/.test(u)), 'test fermé : TestFlight et Safari, aucun lien Google ni lien de test : ' + h.join(' '));
+    verifier(!(await p.$('#carte a[data-k="rejoindre"]')) && !(await p.$('#pourquoi')), 'test fermé : pas de bouton « Rejoindre », pas de « 12 testeurs »');
+    await p.click('.tel a[data-tel="android"]');
+    await p.waitForTimeout(300);
+    verifier((await parcours(p)) === 'android' && p.url().includes('?android&jeu=lockdown') && !!(await p.$('#carte a[data-geste="2"]')), '« J\'ai un Android » montre les deux gestes et le garde dans l\'adresse : ' + p.url().replace(base, ''));
+    verifier((await p.evaluate(() => document.activeElement.getAttribute('data-tel'))) === 'android', 'le focus reste sur le choix touché');
+    await p.focus('.tel a[data-tel="ios"]');
+    await p.keyboard.press('Enter');
+    await p.waitForTimeout(300);
+    verifier((await parcours(p)) === 'ios', 'au clavier (Entrée), retour au parcours iPhone');
+    await p.click('#langue');
+    verifier((await parcours(p)) === 'ios' && p.url().includes('iphone') && p.url().includes('lang=en'), 'changer de langue garde le parcours : ' + p.url().replace(base, ''));
+    await p.evaluate(() => { navigator.share = (d) => { window.__partage = d; return Promise.resolve(); }; });
+    await p.click('#carte [data-partager]');
+    const envoye = await p.evaluate(() => (window.__partage || {}).url || '');
+    verifier(envoye.endsWith('?jeu=lockdown&lang=en'), 'l\'adresse envoyée ne fige pas le parcours : ' + envoye.replace(base, ''));
+    await c.close();
+
+    for (const [ua, nomUa] of [[UA.android, 'Android'], [UA.pc, 'ordinateur']]) {
+      for (const adresse of ['?iphone', '#iphone']) {
+        [c, p] = await appareil(ua, 390, 844);
+        await aller(p, adresse);
+        verifier((await parcours(p)) === 'ios' && p.url().endsWith('?iphone'), `${nomUa} avec ${adresse} : parcours iPhone, adresse ${p.url().replace(base, '')}`);
+        await p.click('a[href="#jeux"]').catch(() => null);
+        await p.click('a[data-jeu="moka"]');
+        await p.waitForTimeout(300);
+        verifier((await parcours(p)) === 'ios', `${nomUa} avec ${adresse} : le parcours tient après une ancre et un choix de jeu : ${p.url().replace(base, '')}`);
+        await c.close();
+      }
+    }
+
+    // Tests ouverts (faux liens), et le garde-fou : un lien qui n'est pas TestFlight est refusé par la page.
+    const LIENS = { 'com.byzirtox.lockdown': 'https://testflight.apple.com/join/ESSAI1', 'com.krimolux.tetesvives': 'https://testflight.apple.com/join/ESSAI2', 'com.krimolux.gunlight': 'https://exemple.invalide/join/ESSAI3', 'com.krimolux.mokaminou': 'javascript:alert(1)', 'com.krimolux.prise': 'https://testflight.apple.com.exemple.invalide/join/X' };
+    [c, p] = await appareil(UA.iphone, 390, 844, LIENS);
+    await aller(p, '');
+    const rej = await p.$$eval('#jeux .rejoindre', (l) => l.map((a) => a.getAttribute('href')));
+    verifier(rej.join() === 'https://testflight.apple.com/join/ESSAI1,https://testflight.apple.com/join/ESSAI2', 'seuls les vrais liens TestFlight ont un bouton « Rejoindre », en tête de liste : ' + rej.join(' '));
+    await p.screenshot({ path: path.join(sortie, 'iphone-ouvert-choix.png'), fullPage: true });
+    await aller(p, '?jeu=lockdown');
+    verifier((await p.getAttribute('#carte a[data-k="rejoindre"]', 'href')) === LIENS['com.byzirtox.lockdown'] && (await p.textContent('h1')).startsWith('Teste '), 'test ouvert : le geste 2 « Rejoindre » pointe sur TestFlight');
+    await p.screenshot({ path: path.join(sortie, 'iphone-ouvert-lockdown.png'), fullPage: true });
+    for (const slug of ['gunlight', 'moka', 'prise']) {
+      await aller(p, '?jeu=' + slug);
+      verifier(!(await p.$('#carte a[data-k="rejoindre"]')) && (await p.textContent('h1')).includes('bientôt sur iPhone'), `${slug} : faux lien refusé, « bientôt sur iPhone »`);
+    }
+    await c.close();
+
+    [c, p] = await appareil(UA.iphone.replace('Version/18.1 ', '').replace('Safari/604.1', 'Instagram 300.0'), 390, 844, LIENS);
+    await aller(p, '?jeu=lockdown');
+    verifier((await p.textContent('.avis').catch(() => '')).includes('TestFlight') && !(await p.$('.avis a[data-k="chrome"]')), 'Instagram sur iPhone : avis TestFlight, sans bouton Chrome');
+    await c.close();
 
     const sans = await contexte({ viewport: { width: 360, height: 640 }, userAgent: UA.android, locale: 'fr-FR', javaScriptEnabled: false, isMobile: true, deviceScaleFactor: 2 });
     const p3 = await sans.newPage();

@@ -3,6 +3,10 @@
 //   node outils/assembler.mjs ../testeurs     (dans le dépôt : sources dans src-testeurs/, page servie dans testeurs/)
 // On ne modifie jamais index.html à la main : on modifie src/ (ou jeux.json), puis on relance ce script.
 // Aucune dépendance : Node seul.
+//
+// iPhone : chaque jeu de jeux.json a « "ios": { "lien": "", "etat": "bientot" } ». Quand le lien public
+// TestFlight du jeu marche : mettre le lien (https://testflight.apple.com/join/…) et « "etat": "ouvert" ».
+// jeux.json est relu par la page en ligne ; relancer quand même ce script (instantané et page sans script).
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { dirname, join, resolve } from 'node:path';
@@ -60,9 +64,20 @@ for (const j of [...instantane.jeux, ...instantane.production]) {
   for (const champ of ['icone', 'image', 'imageEn']) {
     if (j[champ] && !fichiers[j[champ]]) alertes.push(`${j.nom} : fichier ${j[champ]} introuvable`);
   }
-  for (const champ of ['inscription', 'play', 'web', 'iphone']) {
+  for (const champ of ['inscription', 'play', 'web']) {
     if (j[champ] && !/^https:\/\//.test(j[champ])) alertes.push(`${j.nom} : ${champ} n'est pas une adresse https (ignoré par la page)`);
   }
+}
+// ---------- liens iPhone : un lien qui n'est pas un lien public TestFlight arrête tout ----------
+const testflight = (u) => typeof u === 'string' && /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/.test(u);
+const iosOuvert = (j) => (j.ios && j.ios.etat === 'ouvert' && testflight(j.ios.lien) ? j.ios.lien : null);
+for (const j of [...(donnees.jeux || []), ...(donnees.production || [])]) {
+  if (!j) continue;
+  if ('iphone' in j) alertes.push(`${j.nom} : champ « iphone » ignoré, le remplacer par « ios »`);
+  if (!j.ios) { alertes.push(`${j.nom} : pas de champ « ios » (affiché « Bientôt sur iPhone »)`); continue; }
+  if (j.ios.lien && !testflight(j.ios.lien)) erreurs.push(`${j.nom} : lien iPhone refusé, il doit commencer par https://testflight.apple.com/join/`);
+  if (!['bientot', 'ouvert'].includes(j.ios.etat)) erreurs.push(`${j.nom} : ios.etat doit valoir « bientot » ou « ouvert »`);
+  if (j.ios.etat === 'ouvert' && !j.ios.lien) erreurs.push(`${j.nom} : test iPhone « ouvert » sans lien`);
 }
 const enTrop = [...(donnees.jeux || []), ...(donnees.production || [])].filter((j) => ['genre', 'accroche'].some((c) => j && j[c] && typeof j[c] === 'object' && Object.keys(j[c]).some((l) => l !== 'fr' && l !== 'en')));
 if (enTrop.length) alertes.push(`jeux.json : ${enTrop.length} jeu(x) avec des langues jamais affichées, à ranger dans src-testeurs/traductions-jeux.json`);
@@ -89,6 +104,16 @@ for (const j of visibles) {
 lignes.push('    </ul>');
 lignes.push(`    <p>${typo('Garde le jeu installé 14 jours : Google ne nous laisse le sortir que si 12 testeurs restent inscrits 14 jours de suite.')}</p>`);
 lignes.push('    <p lang="en">In English: on your Android phone, with the same Google account, join the testers group (first link), then open a game\'s test link, tap “Become a tester” and install it from Google Play. Keep it installed for 14 days.</p>');
+lignes.push('    <h2>Sur iPhone ou iPad</h2>');
+lignes.push('    <ol>');
+lignes.push('      <li><a href="https://apps.apple.com/app/testflight/id899247664">Installe TestFlight</a>, l\'appli de test d\'Apple.</li>');
+const surIos = [...visibles, ...(donnees.production || [])].filter(iosOuvert);
+lignes.push(surIos.length
+  ? `      <li>${typo('Rejoins le test d\'un jeu : ')}${surIos.map((j) => `<a href="${ech(iosOuvert(j))}">${ech(j.nom)}</a>`).join(', ')}.</li>`
+  : `      <li>${typo('Rejoins le test d\'un jeu : bientôt, aucun test iPhone n\'est encore ouvert.')}</li>`);
+lignes.push('      <li>Joue et donne ton avis.</li>');
+lignes.push('    </ol>');
+lignes.push('    <p lang="en">On iPhone or iPad: install TestFlight, then join a game\'s test (soon if no link is listed), play and send your feedback.</p>');
 const secours = lignes.join('\n');
 
 // ---------- assemblage ----------

@@ -91,6 +91,12 @@ h1:focus,h1:focus-visible{outline:none}
 .marque small{display:none;font:400 .8125rem/1 var(--texte);letter-spacing:.02em;text-transform:none;color:var(--blanc-2);margin-left:10px}
 .langue{display:inline-flex;align-items:center;min-height:44px;padding:0 2px;font-weight:700;font-size:1rem;text-underline-offset:4px}
 
+/* ---------- « J'ai un iPhone » / « J'ai un Android » : deux cases d'un même cadre ---------- */
+.tel{padding:2px 0 0}
+.tel__in{display:flex;max-width:420px;border:2px solid var(--jaune);border-radius:4px}
+.tel__choix{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 8px;text-align:center;font-weight:700;line-height:1.2;text-decoration:none;color:var(--blanc)}
+.tel__choix[aria-current=true]{background:var(--jaune);color:var(--encre)}
+
 /* ---------- Le poste : le jeu choisi (tirage photo scotché) et son titre ---------- */
 .poste{padding:6px 0 0}
 .tirage{position:relative;margin:8px 5px 0;padding:6px;background:var(--tirage);box-shadow:var(--ombre);transform:rotate(-1deg)}
@@ -236,6 +242,11 @@ h1{font-size:2.05rem;line-height:.95;overflow-wrap:break-word;min-width:0}
   clip-path:polygon(3% 0,97% 0,100% 25%,97% 50%,100% 75%,97% 100%,3% 100%,0 75%,3% 50%,0 25%);
 }
 .etiquette--bientot{background:#b9c4b4}
+.rangee__sous{display:flex;flex-wrap:wrap;margin-top:5px}
+.rangee__sous .etiquette{margin:2px 10px 0 0}
+.rangee-ios{display:flex;align-items:center}
+.rangee-ios .rangee{flex:1;min-width:0}
+.rejoindre{flex:none;display:flex;align-items:center;justify-content:center;min-height:46px;margin-left:10px;padding:8px 14px;border-radius:3px;background:var(--jaune);color:var(--encre);font-weight:700;text-decoration:none}
 .etiquette--sorti{background:var(--tirage)}
 .etiquette--web{background:var(--jaune);transform:rotate(1.5deg)}
 .etiquette--choisi{background:var(--encre);color:var(--jaune)}
@@ -275,7 +286,7 @@ a[aria-current=true] .rangee__nom,a[aria-current=true] .photo__nom{color:var(--j
 
 /* Petit écran peu haut : le visuel est recadré pour que le premier geste tienne à l'écran. */
 @media (max-height:720px) and (max-width:699px){
-  .tirage img{height:118px;object-fit:cover;object-position:50% 30%}
+  .tirage img{height:84px;object-fit:cover;object-position:50% 30%}
 }
 
 /* ---------- Plus large qu'un téléphone ---------- */

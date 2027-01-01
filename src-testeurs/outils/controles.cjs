@@ -28,7 +28,8 @@ const TIKTOK = ANDROID.replace('SM-S921B)', 'SM-S921B; wv)') + ' musical_ly Byte
 (async () => {
   await new Promise((ok) => serveur.listen(0, '127.0.0.1', ok));
   const base = `http://127.0.0.1:${serveur.address().port}/`;
-  const nav = await chromium.launch({ channel: 'msedge', headless: true });
+  // CHROME_EXE=<chrome-headless-shell.exe> s'il est donné, sinon Edge sans fenêtre.
+  const nav = await chromium.launch(process.env.CHROME_EXE ? { executablePath: process.env.CHROME_EXE, headless: true } : { channel: 'msedge', headless: true });
   let soucis = 0;
   // Sur un PC chargé, le premier affichage d'Edge peut dépasser 30 s : on en laisse 90 à chaque page.
   const contexte = async (o) => { const c = await nav.newContext(o); c.setDefaultNavigationTimeout(90000); return c; };
@@ -44,12 +45,19 @@ const TIKTOK = ANDROID.replace('SM-S921B)', 'SM-S921B; wv)') + ' musical_ly Byte
       ['nouveau jeu, en anglais', ANDROID, '?jeu=scrapkings&lang=en'],
       ['déjà sorti', ANDROID, '?jeu=dragonnet'],
       ['iPhone', IPHONE, '?jeu=lockdown'],
+      ['iPhone, choix du jeu', IPHONE, ''],
+      ['iPhone, en anglais', IPHONE, '?jeu=trading&lang=en'],
+      ['iPhone, tests ouverts', IPHONE, '?jeu=lockdown', true],
+      ['iPhone, liste ouverte', IPHONE, '', true],
       ['TikTok', TIKTOK, '?jeu=lockdown'],
     ];
-    for (const [nom, ua, adresse] of etats) {
+    for (const [nom, ua, adresse, iosOuvert] of etats) {
       const ctx = await contexte({ viewport: { width: 390, height: 844 }, userAgent: ua, locale: 'fr-FR', isMobile: true, hasTouch: true });
+      // Faux liens TestFlight, donnés à la page par un jeux.json modifié : rien n'est écrit dans le dépôt.
+      if (iosOuvert) await ctx.route('**/jeux.json', (r) => r.fulfill({ contentType: 'application/json', body: fs.readFileSync(path.join(servi, 'jeux.json'), 'utf8').replace(/"lien": "", "etat": "bientot"/g, '"lien": "https://testflight.apple.com/join/ESSAI", "etat": "ouvert"') }));
       const page = await ctx.newPage();
       await page.goto(base + adresse, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(1300);
       await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
       await page.addScriptTag({ content: axe });
       const r = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] } }));

@@ -2,7 +2,9 @@
    Écrit pour de vieux navigateurs intégrés (TikTok, Instagram) : pas de « ?. », pas de « ?? »,
    pas de .at(), pas de replaceChildren. Aucun cookie, aucun stockage : l'état tient dans l'adresse
    (?jeu=lockdown, ?lang=en, ?g=1 quand le lien du groupe a été ouvert, 2 quand le lien de test l'a été,
-   3 pour les deux, ?c=0 quand Chrome n'a pas répondu depuis le navigateur d'une appli). */
+   3 pour les deux, ?c=0 quand Chrome n'a pas répondu depuis le navigateur d'une appli).
+   Deux parcours : Android (Google Play) et iPhone ou iPad (TestFlight). La page suit l'appareil ;
+   ?iphone ou #iphone (?android ou #android) impose un parcours, comme le choix en haut de page. */
 (function () {
   'use strict';
 
@@ -19,6 +21,11 @@
   var CHROME_SUR_GESTES = true;
   var ATTENTE_CHROME = 1100;
 
+  /* La seule appli à installer sur iPhone. Un lien de test iPhone qui n'est pas un lien public TestFlight
+     est refusé : le jeu reste « Bientôt sur iPhone ». */
+  var APPLI_TESTFLIGHT = 'https://apps.apple.com/app/testflight/id899247664';
+  var LIEN_TESTFLIGHT = /^https:\/\/testflight\.apple\.com\/join\/[A-Za-z0-9]+$/;
+
   var doc = document;
   var racine = doc.documentElement;
   var page = doc.getElementById('page');
@@ -28,6 +35,9 @@
     langue: 'fr',
     langueForcee: false,
     jeu: null,
+    /* « ios » ou « android » : le parcours affiché. telImpose : le même, quand le visiteur ou l'adresse l'a choisi. */
+    tel: 'android',
+    telImpose: null,
     g: 0,
     c: null,
     vient: 0,
@@ -169,6 +179,10 @@
   /* ---------- données ---------- */
 
   function https(u) { return typeof u === 'string' && /^https:\/\/[^\s"'<>\\]+$/.test(u) ? u : null; }
+  /* jeux.json : "ios": { "lien": "", "etat": "bientot" | "ouvert" }. Ouvert seulement avec un vrai lien. */
+  function lienIos(o) {
+    return o && o.etat === 'ouvert' && typeof o.lien === 'string' && LIEN_TESTFLIGHT.test(o.lien) ? o.lien : null;
+  }
   function local(p) { return typeof p === 'string' && /^[\w.\/-]+$/.test(p) && p.indexOf('..') < 0 && p.charAt(0) !== '/' ? p : null; }
 
   /* « Lockdown: Extraction » → « lockdownextraction » ; « Têtes Vives » → « tetesvives ». */
@@ -237,7 +251,7 @@
         inscription: inscription,
         play: https(j.play),
         web: https(j.web),
-        iphone: https(j.iphone),
+        ios: lienIos(j.ios),
         confidentialite: https(j.confidentialite),
         age: typeof j.age === 'string' && /^\d{1,2}\+$/.test(j.age) ? j.age : null,
         icone: local(j.icone),
@@ -293,17 +307,28 @@
     etat.langue = etat.langueForcee ? l : langueDuTelephone();
     jeu = trouver(p && p.get('jeu'));
     etat.jeu = jeu ? jeu.slug : null;
+    lireTel();
     g = parseInt((p && p.get('g')) || '', 10);
     etat.g = g >= 1 && g <= 3 ? g : 0;
     etat.c = p && p.get('c') === '0' ? 0 : null;
   }
 
+  /* L'adresse (#iphone, ?iphone) passe avant l'appareil détecté. */
+  function lireTel() {
+    var m = /^#(iphone|ios|android)$/i.exec(location.hash || '') || /[?&](iphone|ios|android)(?=[=&]|$)/i.exec(location.search || '');
+    etat.telImpose = m ? (m[1].toLowerCase() === 'android' ? 'android' : 'ios') : null;
+    etat.tel = etat.telImpose || (app.ios ? 'ios' : 'android');
+  }
+  function parIphone() { return etat.tel === 'ios'; }
+  function iosOuverts() { return etat.donnees.jeux.filter(function (x) { return !!x.ios; }); }
+
   /* g : 1 = lien du groupe ouvert, 2 = lien de test ouvert, 3 = les deux. */
   function groupeOuvert() { return etat.g === 1 || etat.g === 3; }
   function testOuvert() { return etat.g >= 2; }
 
-  function requete(jeu, lang, g, c) {
+  function requete(jeu, lang, g, c, tel) {
     var p = [];
+    if (tel) p.push(tel === 'ios' ? 'iphone' : 'android');
     if (jeu) p.push('jeu=' + encodeURIComponent(jeu));
     if (lang) p.push('lang=' + lang);
     if (g) p.push('g=' + g);
@@ -312,16 +337,17 @@
   }
 
   function ecrireUrl(pousser) {
-    var q = requete(etat.jeu, etat.langueForcee ? etat.langue : null, etat.g, etat.c);
+    var q = requete(etat.jeu, etat.langueForcee ? etat.langue : null, etat.g, etat.c, etat.telImpose);
     try { history[pousser ? 'pushState' : 'replaceState'](null, '', q || location.pathname); } catch (e) { /* adresse figée : pas grave */ }
   }
 
   /* Lien vers un autre jeu : on garde « groupe ouvert », pas « test ouvert » (propre à un jeu). */
   function lienJeu(slug) {
-    return requete(slug, etat.langueForcee ? etat.langue : null, groupeOuvert() ? 1 : 0, etat.c) || location.pathname;
+    return requete(slug, etat.langueForcee ? etat.langue : null, groupeOuvert() ? 1 : 0, etat.c, etat.telImpose) || location.pathname;
   }
 
-  /* L'adresse à copier ou à envoyer : le jeu et la langue choisie, jamais l'état des gestes. */
+  /* L'adresse à copier ou à envoyer : le jeu et la langue choisie, jamais l'état des gestes ni le
+     parcours : une seule adresse pour tout le monde, chaque téléphone reçoit le sien. */
   function adressePartage() {
     return location.href.split(/[?#]/)[0] + requete(etat.jeu, etat.langueForcee ? etat.langue : null, 0);
   }
@@ -359,8 +385,10 @@
   }
 
   function tampon(j) {
-    return h('span', { 'class': 'tampon tampon--' + j.etat },
-      t(j.etat === 'test' ? 'tamponTest' : j.etat === 'bientot' ? 'tamponBientot' : 'tamponSorti'));
+    /* Sur iPhone, le tampon dit où en est le test TestFlight, pas celui de Google Play. */
+    var e = parIphone() ? (j.ios ? 'test' : 'bientot') : j.etat;
+    return h('span', { 'class': 'tampon tampon--' + e },
+      t(e === 'test' ? 'tamponTest' : e === 'bientot' ? 'tamponBientot' : 'tamponSorti'));
   }
 
   function lienExterne(classe, href, texte, extra) {
@@ -382,16 +410,19 @@
   function rendreAvis() {
     var boite = doc.getElementById('avis'), titre, chrome = null, message;
     vider(boite);
-    /* Sur iPhone le test n'existe pas : l'avis ne servirait à rien, la carte dit déjà quoi faire. */
-    if (!app.appli || app.ios) return;
+    var j = jeuCourant();
+    if (!app.appli) return;
+    /* Un iPhone n'a pas besoin de cet avis tant qu'il n'y a aucun lien TestFlight à ouvrir ; un iPhone
+       sur le parcours Android non plus : le compte Google n'y change rien. */
+    if (parIphone() ? !(app.ios && (j ? j.ios : iosOuverts().length)) : app.ios) return;
     titre = app.appli === '?' ? t('avisTitreAutre') : t('avisTitre', { app: app.appli });
-    if (app.android) chrome = versChrome(adressePartage());
+    if (app.android && !parIphone()) chrome = versChrome(adressePartage());
     message = messageCopie('copier-avis');
     /* Un toucher suffit pour « Ouvrir dans Chrome » : il passe devant. « Copier le lien » reste le secours. */
     boite.appendChild(h('div', { 'class': 'avis', role: 'region', 'aria-label': titre },
       h('div', { 'class': 'cadre' },
         h('p', { 'class': 'avis__t' }, titre),
-        h('p', { 'class': 'avis__p' }, riche(t(chrome ? 'avisChrome' : 'avisAutre'))),
+        h('p', { 'class': 'avis__p' }, riche(t(parIphone() ? 'avisIos' : chrome ? 'avisChrome' : 'avisAutre'))),
         h('div', { 'class': 'avis__actions' },
           chrome && h('a', { 'class': 'btn btn--encre', href: chrome, 'data-k': 'chrome' }, h('span', null, t('ouvrirChrome')), flecheSortie()),
           h('button', { type: 'button', 'class': 'btn' + (chrome ? '' : ' btn--encre'), 'data-copier': '1', 'data-k': 'copier-avis' }, t('copier'))),
@@ -403,13 +434,30 @@
     var saut = doc.getElementById('saut'), sous = doc.getElementById('marque-sous');
     if (l) {
       l.textContent = t('langueAutre');
-      l.setAttribute('href', requete(etat.jeu, autre, etat.g, etat.c));
+      l.setAttribute('href', requete(etat.jeu, autre, etat.g, etat.c, etat.telImpose));
       l.setAttribute('lang', autre);
       l.setAttribute('hreflang', autre);
       l.setAttribute('data-k', 'langue');
     }
-    if (saut) saut.textContent = t('saut');
+    if (saut) saut.textContent = t(parIphone() ? 'sautIos' : 'saut');
     if (sous) sous.textContent = t('marqueSous');
+  }
+
+  /* « J'ai un iPhone » / « J'ai un Android » : le parcours affiché est toujours visible, et se change. */
+  function rendreChoixTel() {
+    var nav = doc.getElementById('tel'), boite;
+    function choix(tel, cleTexte) {
+      return h('a', {
+        'class': 'tel__choix', href: requete(etat.jeu, etat.langueForcee ? etat.langue : null, etat.g, etat.c, tel),
+        'data-tel': tel, 'data-k': 'tel-' + tel, 'aria-current': etat.tel === tel ? 'true' : null
+      }, t(cleTexte));
+    }
+    if (!nav) return;
+    vider(nav);
+    nav.setAttribute('aria-label', t('telAria'));
+    boite = h('div', { 'class': 'tel__in' }, choix('ios', 'telIos'), choix('android', 'telAndroid'));
+    nav.appendChild(h('div', { 'class': 'cadre' }, boite));
+    nav.hidden = false;
   }
 
   /* ---------- la carte de testeur ---------- */
@@ -428,16 +476,16 @@
       o.apres);
   }
 
-  function corpsGestes(c, j, replie) {
+  function corpsGestes(c, j) {
     var gp = etat.donnees.groupe, n = 0, liste, rejoint = groupeOuvert(), ouvert = testOuvert();
     var bientot = !!j && j.etat === 'bientot', message;
     if (bientot) {
       /* Le visiteur venait tester ce jeu : on lui en propose un autre tout de suite, avant toute explication. */
-      if (!replie) c.appendChild(h('h2', null, t('carteTitreBientot')));
+      c.appendChild(h('h2', null, t('carteTitreBientot')));
       c.appendChild(h('div', { 'class': 'carte__actions carte__actions--haut' },
         h('a', { 'class': 'btn btn--encre', href: '#jeux', 'data-k': 'autre' }, h('span', null, t('autreJeu')), flecheBas())));
       c.appendChild(h('p', { 'class': 'carte__p' }, t(gp ? 'bientotTexte' : 'bientotTexteSeul')));
-    } else if (!replie) {
+    } else {
       c.appendChild(h('h2', null, t(gp ? 'carteTitre' : 'carteTitreUn')));
     }
     liste = h('ol', { 'class': 'gestes', role: 'list', style: 'list-style:none;margin:0;padding:0' });
@@ -473,13 +521,11 @@
       } else {
         c.appendChild(h('p', { 'class': 'note note--merci' }, t('merci')));
         /* Ce testeur est déjà dans le groupe : un autre jeu ne lui coûte plus qu'un toucher, et il peut passer la page à un ami. */
-        if (!replie) {
-          message = messageCopie('partager-merci');
-          c.appendChild(h('div', { 'class': 'carte__actions' },
-            h('a', { 'class': 'btn btn--encre', href: '#jeux', 'data-k': 'autre-merci' }, h('span', null, t('merciAutre')), flecheBas()),
-            h('button', { type: 'button', 'class': 'btn', 'data-partager': '1', 'data-k': 'partager-merci' }, h('span', null, t('merciPartage')), flecheSortie()),
-            message && h('p', { 'class': 'carte__etat' }, message)));
-        }
+        message = messageCopie('partager-merci');
+        c.appendChild(h('div', { 'class': 'carte__actions' },
+          h('a', { 'class': 'btn btn--encre', href: '#jeux', 'data-k': 'autre-merci' }, h('span', null, t('merciAutre')), flecheBas()),
+          h('button', { type: 'button', 'class': 'btn', 'data-partager': '1', 'data-k': 'partager-merci' }, h('span', null, t('merciPartage')), flecheSortie()),
+          message && h('p', { 'class': 'carte__etat' }, message)));
       }
     }
     c.appendChild(h('p', { 'class': 'compte' }, riche(t('compte'))));
@@ -493,21 +539,59 @@
     }
   }
 
-  function corpsIphone(c, j) {
-    var boutons = h('div', { 'class': 'carte__actions' }), message = messageCopie('partager');
-    c.appendChild(h('h2', null, t('iphoneTitre')));
-    c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneTexte')));
-    if (!j) {
-      c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneChoix')));
+  /* Les trois gestes iPhone : TestFlight, rejoindre, jouer et donner son avis.
+     Un test fermé n'a pas de bouton : un tampon « Bientôt », jamais un bouton mort. */
+  function gestesIphone(j, ouverts) {
+    var liste = h('ol', { 'class': 'gestes', role: 'list', style: 'list-style:none;margin:0;padding:0' });
+    var ouvert = j ? !!j.ios : ouverts > 0, g2;
+    liste.appendChild(geste(1, {
+      titre: t('i1Titre'), texte: t('i1Texte'),
+      bouton: lienExterne('btn' + (ouvert ? ' btn--encre' : ''), APPLI_TESTFLIGHT, t('i1Bouton'), { 'data-k': 'testflight' })
+    }));
+    if (!ouvert) {
+      g2 = { titre: j ? t('i2Titre', { nom: nomDe(j) }) : t('i2TitreChoix'), texte: t('i2Bientot'), attente: true };
+    } else if (j) {
+      g2 = {
+        titre: t('i2Titre', { nom: nomDe(j) }), texte: t('i2Texte'),
+        bouton: lienExterne('btn btn--encre', j.ios, t('i2Bouton'), { 'data-k': 'rejoindre' })
+      };
     } else {
-      if (j.web) c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneWeb', { nom: nomDe(j) })));
-      else if (!j.iphone) c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneSansWeb', { nom: nomDe(j) })));
-      if (j.iphone) boutons.appendChild(lienExterne('btn btn--encre', j.iphone, t('iphoneLien'), { 'data-k': 'iphone' }));
-      if (j.web) boutons.appendChild(lienExterne('btn' + (j.iphone ? '' : ' btn--encre'), j.web, t('webBouton'), { 'data-k': 'web' }));
-      if (boutons.firstChild) c.appendChild(boutons);
-      if (j.web && app.appli) c.appendChild(h('p', { 'class': 'note' }, t('iphoneAppli')));
+      g2 = {
+        titre: t('i2TitreChoix'), texte: t('i2TexteChoix'),
+        bouton: h('a', { 'class': 'btn', href: '#jeux', 'data-k': 'g2' }, h('span', null, t('g2Choix')), flecheBas())
+      };
     }
-    c.appendChild(h('p', { 'class': 'note' }, t('iphoneCompte')));
+    liste.appendChild(geste(2, g2));
+    liste.appendChild(geste(3, { titre: t('i3Titre'), texte: t('i3Texte') }));
+    return liste;
+  }
+
+  function corpsIphone(c, j) {
+    var message = messageCopie('partager'), ouverts = iosOuverts().length;
+    var ouvert = j ? !!j.ios : ouverts > 0;
+    c.appendChild(h('h2', null, t(ouvert ? 'iosCarteTitre' : 'iosCarteTitreBientot')));
+    if (!ouvert) {
+      c.appendChild(h('p', { 'class': 'carte__p' }, j ? t('iosBientotJeu', { nom: nomDe(j) }) : t('iosBientotTous')));
+      if (j && j.web) {
+        c.appendChild(h('p', { 'class': 'carte__p' }, t('iosWeb', { nom: nomDe(j) })));
+        c.appendChild(h('div', { 'class': 'carte__actions' },
+          lienExterne('btn btn--encre', j.web, t('safariBouton'), { 'data-k': 'web' })));
+        if (app.appli) c.appendChild(h('p', { 'class': 'note' }, t('iphoneAppli')));
+      }
+      if (j && ouverts) {
+        c.appendChild(h('div', { 'class': 'carte__actions' },
+          h('a', { 'class': 'btn', href: '#jeux', 'data-k': 'autre' }, h('span', null, t('iosAutres')), flecheBas())));
+      }
+      c.appendChild(h('p', { 'class': 'carte__p' }, t('iosAvance')));
+    }
+    c.appendChild(gestesIphone(j, ouverts));
+    if (ouvert && j && j.web) {
+      c.appendChild(h('div', { 'class': 'carte__actions' },
+        h('p', { 'class': 'geste__p' }, t('iosWeb', { nom: nomDe(j) })),
+        lienExterne('btn', j.web, t('safariBouton'), { 'data-k': 'web' })));
+    }
+    if (!app.ios) c.appendChild(h('p', { 'class': 'note' }, t('iosOrdi')));
+    c.appendChild(h('p', { 'class': 'note' }, t('iosCompte')));
     c.appendChild(h('div', { 'class': 'carte__actions' },
       h('button', { type: 'button', 'class': 'btn', 'data-partager': '1', 'data-k': 'partager' }, h('span', null, t('partager')), flecheSortie()),
       message && h('p', { 'class': 'carte__etat' }, message)));
@@ -517,17 +601,8 @@
     var boutons = h('div', { 'class': 'carte__actions' });
     c.appendChild(h('h2', null, t('sortiTitre')));
     c.appendChild(h('p', { 'class': 'carte__p' }, t('sortiTexte')));
-    if (app.ios) {
-      if (j.web) {
-        c.appendChild(h('p', { 'class': 'carte__p' }, t('iphoneWeb', { nom: nomDe(j) })));
-        boutons.appendChild(lienExterne('btn btn--encre', j.web, t('webBouton'), { 'data-k': 'web' }));
-      } else {
-        c.appendChild(h('p', { 'class': 'carte__p' }, t('sortiIphone', { nom: nomDe(j) })));
-      }
-    } else {
-      if (j.play) boutons.appendChild(lienExterne('btn btn--encre', j.play, t('sortiBouton'), { 'data-k': 'play' }));
-      if (j.web) boutons.appendChild(lienExterne('btn', j.web, t('webBouton'), { 'data-k': 'web' }));
-    }
+    if (j.play) boutons.appendChild(lienExterne('btn btn--encre', j.play, t('sortiBouton'), { 'data-k': 'play' }));
+    if (j.web) boutons.appendChild(lienExterne('btn', j.web, t('webBouton'), { 'data-k': 'web' }));
     if (boutons.firstChild) c.appendChild(boutons);
     c.appendChild(h('p', { 'class': 'note' }, t('sortiAide')));
     c.appendChild(h('div', { 'class': 'carte__actions' },
@@ -535,19 +610,13 @@
   }
 
   function carte(j) {
-    var c = h('div', { 'class': 'carte', id: 'carte' }), d;
+    var c = h('div', { 'class': 'carte', id: 'carte' });
     c.appendChild(h('p', { 'class': 'carte__tete' },
       h('span', { 'class': 'carte__etiquette' }, t('carteEtiquette')),
       h('span', { 'class': 'carte__studio', 'aria-hidden': 'true' }, 'Bylux Studio')));
+    if (parIphone()) { corpsIphone(c, j); return c; }
     if (j && j.etat === 'sorti') { corpsSorti(c, j); return c; }
-    if (app.ios) {
-      corpsIphone(c, j);
-      d = h('details', { 'data-d': 'gestes', open: etat.ouverts.gestes ? true : null }, h('summary', { 'data-k': 'voir-gestes' }, t('voirGestes')));
-      corpsGestes(d, j, true);
-      c.appendChild(d);
-      return c;
-    }
-    corpsGestes(c, j, false);
+    corpsGestes(c, j);
     return c;
   }
 
@@ -559,7 +628,7 @@
     var img, acc, genre, meta, n, cleTitre;
     if (j) {
       /* Sur iPhone, le titre ne promet pas un test que la carte refuse juste en dessous. */
-      cleTitre = j.etat === 'bientot' ? 'h1Bientot' : j.etat === 'sorti' ? 'h1Sorti' : (app.ios && !j.iphone ? 'h1Iphone' : 'h1Test');
+      cleTitre = parIphone() ? (j.ios ? 'h1Test' : 'h1IosBientot') : j.etat === 'bientot' ? 'h1Bientot' : j.etat === 'sorti' ? 'h1Sorti' : 'h1Test';
       img = image(j, true);
       if (img) {
         col.appendChild(h('div', { 'class': 'tirage' },
@@ -583,8 +652,9 @@
         h('a', { href: '#jeux', 'data-k': 'changer' }, t('changer')));
       col.appendChild(meta);
     } else {
-      col.appendChild(h('h1', { id: 'titre', tabindex: '-1' }, t('h1Choix')));
-      col.appendChild(h('p', { 'class': 'fiche__accroche' }, t('sousChoix') + (app.ios ? ' ' + t('jeuxIphone') : '')));
+      n = parIphone() ? iosOuverts().length : 1;
+      col.appendChild(h('h1', { id: 'titre', tabindex: '-1' }, t(n ? 'h1Choix' : 'h1IosChoixBientot')));
+      col.appendChild(h('p', { 'class': 'fiche__accroche' }, t(!parIphone() ? 'sousChoix' : n ? 'sousChoixIos' : 'sousChoixIosBientot')));
     }
     grille.appendChild(col);
     if (j) grille.appendChild(h('div', { 'class': 'poste__carte' }, carte(j)));
@@ -628,12 +698,13 @@
   /* ---------- les jeux ---------- */
 
   function etiquettes(x, avecEtat) {
-    var e = [];
+    var e = [], ios = parIphone();
     if (x.slug === etat.jeu) e.push(h('span', { 'class': 'etiquette etiquette--choisi' }, t('choisi')));
-    if (avecEtat && x.etat === 'bientot') e.push(h('span', { 'class': 'etiquette etiquette--bientot' }, t('etBientot')));
-    if (avecEtat && x.etat === 'sorti') e.push(h('span', { 'class': 'etiquette etiquette--sorti' }, t('etSorti')));
+    /* Sur iPhone, un test ouvert se voit à son bouton « Rejoindre » : seul « Bientôt » a une étiquette. */
+    if (avecEtat && (ios ? !x.ios : x.etat === 'bientot')) e.push(h('span', { 'class': 'etiquette etiquette--bientot' }, t(ios ? 'etIosBientot' : 'etBientot')));
+    if (avecEtat && !ios && x.etat === 'sorti') e.push(h('span', { 'class': 'etiquette etiquette--sorti' }, t('etSorti')));
     /* « Version web » n'aide que ceux qui ne peuvent pas installer : iPhone et ordinateur. */
-    if (x.web && (app.ios || !app.mobile)) e.push(h('span', { 'class': 'etiquette etiquette--web' }, t('etWeb')));
+    if (x.web && (ios || !app.mobile)) e.push(h('span', { 'class': 'etiquette etiquette--web' }, t('etWeb')));
     return e;
   }
 
@@ -646,14 +717,22 @@
   }
 
   function rangee(x) {
-    var e = etiquettes(x, true);
-    return h('li', null, h('a', { 'class': 'rangee', href: lienJeu(x.slug), 'data-jeu': x.slug, 'data-k': 'jeu-' + x.slug, 'aria-current': x.slug === etat.jeu ? 'true' : null },
-      x.icone && h('img', { 'class': 'rangee__icone', src: x.icone, alt: '', width: 56, height: 56, loading: 'lazy', decoding: 'async' }),
-      h('span', { 'class': 'rangee__texte' },
-        h('span', { 'class': 'rangee__nom' }, nomDe(x)),
-        virgule(),
-        h('span', { 'class': 'rangee__genre' }, loc(x.genre))),
-      h('span', { 'class': 'rangee__etats' }, avecVirgules(e))));
+    var e = etiquettes(x, true), ios = parIphone();
+    /* Sur iPhone, « Bientôt sur iPhone » est long : les étiquettes passent sous le genre, et un test
+       ouvert a son bouton « Rejoindre » à côté de la rangée. */
+    return h('li', { 'class': ios && x.ios ? 'rangee-ios' : null },
+      h('a', { 'class': 'rangee', href: lienJeu(x.slug), 'data-jeu': x.slug, 'data-k': 'jeu-' + x.slug, 'aria-current': x.slug === etat.jeu ? 'true' : null },
+        x.icone && h('img', { 'class': 'rangee__icone', src: x.icone, alt: '', width: 56, height: 56, loading: 'lazy', decoding: 'async' }),
+        h('span', { 'class': 'rangee__texte' },
+          h('span', { 'class': 'rangee__nom' }, nomDe(x)),
+          virgule(),
+          h('span', { 'class': 'rangee__genre' }, loc(x.genre)),
+          ios && e.length ? h('span', { 'class': 'rangee__sous' }, avecVirgules(e)) : null),
+        ios ? null : h('span', { 'class': 'rangee__etats' }, avecVirgules(e))),
+      ios && x.ios ? h('a', {
+        'class': 'rejoindre', href: x.ios, target: '_blank', rel: 'noopener', 'data-k': 'rejoindre-' + x.slug,
+        'aria-label': t('i2Aria', { nom: nomDe(x) })
+      }, t('i2Court')) : null);
   }
 
   function tuile(x) {
@@ -668,8 +747,22 @@
 
   function enAvant(x) { return x.etat === 'test' && x.vedette && !!x.image; }
 
+  /* iPhone : une seule liste, les tests ouverts d'abord, puis les jeux jouables dans Safari, puis le reste. */
+  function rendreJeuxIphone(j) {
+    var tous = etat.donnees.jeux, cadre = h('div', { 'class': 'cadre' }), ul = h('ul', { 'class': 'liste', role: 'list' });
+    function rang(x) { return x.ios ? 0 : x.web ? 1 : 2; }
+    tous.map(function (x, i) { return { x: x, i: i }; })
+      .sort(function (a, b) { return rang(a.x) - rang(b.x) || a.i - b.i; })
+      .forEach(function (r) { ul.appendChild(rangee(r.x)); });
+    cadre.appendChild(h('h2', { id: 't-jeux' }, t(j ? 'jeuxTitreAutres' : 'jeuxTitreIos')));
+    cadre.appendChild(h('p', { 'class': 'jeux__sous' }, t('jeuxSousIos')));
+    cadre.appendChild(ul);
+    return h('section', { 'class': 'jeux', id: 'jeux', tabindex: '-1', 'aria-labelledby': 't-jeux' }, cadre);
+  }
+
   function rendreJeux(j) {
     var tous = etat.donnees.jeux;
+    if (parIphone()) return rendreJeuxIphone(j);
     /* En avant : seulement des jeux qu'on peut tester tout de suite. Un « bientôt » n'y prend pas une place. */
     var vedettes = tous.filter(enAvant);
     var reste = tous.filter(function (x) { return x.etat !== 'sorti' && !enAvant(x); });
@@ -688,7 +781,7 @@
     /* Sans jeu choisi, le grand titre de la page (« Choisis un jeu à tester ») suffit : pas de second titre. */
     if (j) {
       cadre.appendChild(h('h2', { id: 't-jeux' }, t('jeuxTitreAutres')));
-      cadre.appendChild(h('p', { 'class': 'jeux__sous' }, t('jeuxSous') + (app.ios ? ' ' + t('jeuxIphone') : '')));
+      cadre.appendChild(h('p', { 'class': 'jeux__sous' }, t('jeuxSous')));
     }
     if (vedettes.length) {
       ul = h('ul', { 'class': 'vedettes', role: 'list' });
@@ -720,21 +813,34 @@
 
   function rendreAide(j) {
     var bloc = h('div', { 'class': 'bloc' });
+    function copierIci() {
+      return [
+        h('button', { type: 'button', 'class': 'btn', 'data-copier': '1', 'data-k': 'copier-aide' }, t('copier')),
+        messageCopie('copier-aide') && h('p', { style: 'margin-top:8px;font-weight:700' }, messageCopie('copier-aide'))
+      ];
+    }
+    function section() {
+      return h('section', { 'class': 'aide', id: 'aide', 'aria-labelledby': 't-aide' },
+        h('div', { 'class': 'cadre' }, h('h2', { id: 't-aide' }, t('aideTitre')), bloc));
+    }
+    if (parIphone()) {
+      bloc.appendChild(question('i1', t('ai1q'), h('p', null, t('ai1r'))));
+      bloc.appendChild(question('i2', t('ai2q'), h('p', null, t('ai2r'))));
+      bloc.appendChild(question('i3', t('a4q'), [h('p', null, t('ai3r')), copierIci()]));
+      bloc.appendChild(question('i4', t('a5q'), h('p', null, t('ai4r'))));
+      bloc.appendChild(question('i5', t('a6q'), h('p', null, t('a6r'))));
+      return section();
+    }
     bloc.appendChild(question('a1', t('a1q'), h('p', null, t('a1r'))));
     bloc.appendChild(question('a2', t('a2q'), [
       h('p', null, t('a2r')),
       j && j.etat === 'test' && j.play && h('a', { href: j.play, target: '_blank', rel: 'noopener', 'data-k': 'fiche' }, t('a2lien', { nom: nomDe(j) }))
     ]));
     bloc.appendChild(question('a3', t('a3q'), h('p', null, t('a3r'))));
-    bloc.appendChild(question('a4', t('a4q'), [
-      h('p', null, t('a4r')),
-      h('button', { type: 'button', 'class': 'btn', 'data-copier': '1', 'data-k': 'copier-aide' }, t('copier')),
-      messageCopie('copier-aide') && h('p', { style: 'margin-top:8px;font-weight:700' }, messageCopie('copier-aide'))
-    ]));
+    bloc.appendChild(question('a4', t('a4q'), [h('p', null, t('a4r')), copierIci()]));
     bloc.appendChild(question('a5', t('a5q'), h('p', null, t('a5r'))));
     bloc.appendChild(question('a6', t('a6q'), h('p', null, t('a6r'))));
-    return h('section', { 'class': 'aide', id: 'aide', 'aria-labelledby': 't-aide' },
-      h('div', { 'class': 'cadre' }, h('h2', { id: 't-aide' }, t('aideTitre')), bloc));
+    return section();
   }
 
   function rendrePied(j) {
@@ -761,8 +867,14 @@
 
     rendreAvis();
     rendreBandeau();
+    rendreChoixTel();
     blocs = [rendrePoste(j)];
-    if (j) { blocs.push(rendrePourquoi(j)); blocs.push(rendreJeux(j)); }
+    /* « 12 testeurs, 14 jours » est une règle de Google : le parcours iPhone n'en parle pas, et sans jeu
+       choisi il montre ses trois gestes avant la liste. */
+    if (parIphone()) {
+      if (!j) blocs.push(rendreCarteSeule());
+      blocs.push(rendreJeux(j));
+    } else if (j) { blocs.push(rendrePourquoi(j)); blocs.push(rendreJeux(j)); }
     else { blocs.push(rendreJeux(null)); blocs.push(rendreCarteSeule()); blocs.push(rendrePourquoi(null)); }
     blocs.push(rendreAide(j));
     vider(page);
@@ -853,6 +965,13 @@
     location.href = cible;
   }
 
+  function changerTel(tel) {
+    etat.tel = etat.telImpose = tel;
+    ecrireUrl(false);
+    rendre('tel-' + tel);
+    annoncer(t(tel === 'ios' ? 'annonceIos' : 'annonceAndroid'));
+  }
+
   function changerLangue() {
     etat.langue = etat.langue === 'fr' ? 'en' : 'fr';
     etat.langueForcee = true;
@@ -913,6 +1032,12 @@
       choisir(el.getAttribute('data-jeu'));
       return;
     }
+    if ((el = c.closest('a[data-tel]'))) {
+      if (modifie(ev)) return;
+      ev.preventDefault();
+      changerTel(el.getAttribute('data-tel'));
+      return;
+    }
     if ((el = c.closest('#langue'))) {
       if (modifie(ev)) return;
       ev.preventDefault();
@@ -946,7 +1071,10 @@
     if (k) etat.ouverts[k] = !!d.open;
   }, true);
 
-  window.addEventListener('popstate', function () { lireUrl(); rendre('aucun'); });
+  /* #iphone est rangé en ?iphone dès la lecture : sinon la première ancre suivie (#jeux) l'effacerait. */
+  function rangerAncre() { if (/^#(iphone|ios|android)$/i.test(location.hash || '')) ecrireUrl(false); }
+
+  window.addEventListener('popstate', function () { lireUrl(); rangerAncre(); rendre('aucun'); });
 
   /* ---------- données à jour, sans reconstruire la page ---------- */
 
@@ -970,6 +1098,7 @@
   try {
     etat.donnees = normaliser(INSTANTANE);
     lireUrl();
+    rangerAncre();
     rendre('aucun');
     window.__pageTesteurs = true;
     /* Les données à jour passent après l'affichage : elles ne doivent rien ralentir. */
